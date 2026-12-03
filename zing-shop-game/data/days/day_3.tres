@@ -1,21 +1,20 @@
-[gd_resource type="Resource" script_class="DayData" format=3]
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://43u0svg25qfr"]
 
 [ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
-[ext_resource type="Script" path="res://data/customer_arrival.gd" id="2_arrival"]
-[ext_resource type="Resource" path="res://data/customers/bruno.tres" id="c_bruno"]
+[ext_resource type="Script" uid="uid://br1hv5j6xq54f" path="res://data/customer_arrival.gd" id="2_arrival"]
+[ext_resource type="Resource" uid="uid://ctr01iupj36xb" path="res://data/customers/bruno.tres" id="c_bruno"]
 [ext_resource type="Resource" path="res://data/customers/carla.tres" id="c_carla"]
 [ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="c_dona_marta"]
 [ext_resource type="Resource" path="res://data/customers/lia.tres" id="c_lia"]
-[ext_resource type="Resource" path="res://data/customers/marcos.tres" id="c_marcos"]
-[ext_resource type="Resource" path="res://data/customers/paulo.tres" id="c_paulo"]
-[ext_resource type="Resource" path="res://data/customers/sandra.tres" id="c_sandra"]
+[ext_resource type="Resource" uid="uid://c610hayftm421" path="res://data/customers/marcos.tres" id="c_marcos"]
+[ext_resource type="Resource" uid="uid://d10r6hsco1ng1" path="res://data/customers/paulo.tres" id="c_paulo"]
+[ext_resource type="Resource" uid="uid://jxcj81n4kbx5" path="res://data/customers/sandra.tres" id="c_sandra"]
+[ext_resource type="Resource" uid="uid://8g3y2qy6yg1i" path="res://data/customers/seu_arlindo.tres" id="c_seu_arlindo"]
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
-[ext_resource type="Resource" path="res://data/customers/tereza.tres" id="c_tereza"]
-[ext_resource type="Resource" path="res://data/days/day_4.tres" id="next_day"]
-[ext_resource type="Resource" path="res://data/customers/seu_arlindo.tres" id="c_seu_arlindo"]
-
-[ext_resource type="Resource" path="res://data/customers/zorg.tres" id="c_zorg"]
-[ext_resource type="AudioStream" path="res://assets/music/poppy_shop_cutoff.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://cygxj2w06drna" path="res://data/customers/tereza.tres" id="c_tereza"]
+[ext_resource type="Resource" uid="uid://bs656cm83wuoa" path="res://data/customers/zorg.tres" id="c_zorg"]
+[ext_resource type="AudioStream" uid="uid://cbpmmqjpiu2kj" path="res://assets/music/poppy_shop_cutoff.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://cuouelok5twpf" path="res://data/days/day_4.tres" id="next_day"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -73,12 +72,12 @@ arrival_time = 102.0
 
 [resource]
 script = ExtResource("1_day")
-music = ExtResource("music")
 day_number = 3
 date_day = 18
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9"), SubResource("Resource_arrival10")])
 next_day = ExtResource("next_day")
 boss_intro = "Dia 3! Tem gente escondendo mercadoria na bolsa. Quem está suando, tremendo ou gaguejando merece uma revista: use Revistar a bolsa. Achou algo escondido, chame o segurança."
+music = ExtResource("music")
 patience_multiplier = 1.6
 inspection_enabled = true
 active_rules = Array[int]([0, 1])

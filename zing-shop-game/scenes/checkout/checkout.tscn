@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bsrkuvrhk1w24"]
 
-[ext_resource type="Texture2D" path="res://assets/items/paper_bag.png" id="20_bag"]
-[ext_resource type="Texture2D" path="res://assets/checkout/card_machine.png" id="21_machine"]
-[ext_resource type="Script" path="res://scenes/checkout/checkout.gd" id="1_checkout"]
+[ext_resource type="Script" uid="uid://r1l7sn1l87ue" path="res://scenes/checkout/checkout.gd" id="1_checkout"]
 [ext_resource type="PackedScene" path="res://scenes/checkout/pos_monitor.tscn" id="2_monitor"]
 [ext_resource type="Script" uid="uid://bj2j5fa7ok7k2" path="res://scenes/checkout/scanner.gd" id="3_scanner"]
 [ext_resource type="Script" uid="uid://bbc7rgsvkb7pd" path="res://scenes/checkout/card_machine.gd" id="4_card"]
-[ext_resource type="AudioStream" path="res://assets/sounds/card_swipe.wav" id="40_swipe"]
 [ext_resource type="PackedScene" path="res://scenes/checkout/cash_drawer.tscn" id="5_drawer"]
 [ext_resource type="PackedScene" path="res://scenes/checkout/change_tray.tscn" id="6_tray"]
+[ext_resource type="Texture2D" uid="uid://xh2b3v42ajo7" path="res://assets/items/paper_bag.png" id="20_bag"]
+[ext_resource type="Texture2D" uid="uid://iekeh3sa6jrq" path="res://assets/checkout/card_machine.png" id="21_machine"]
+[ext_resource type="AudioStream" uid="uid://c5yxkdok4gpe1" path="res://assets/sounds/card_swipe.wav" id="40_swipe"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
 content_margin_left = 6.0
@@ -33,7 +33,7 @@ content_margin_bottom = 70.0
 texture = ExtResource("21_machine")
 modulate_color = Color(0.82, 0.82, 0.88, 1)
 
-[node name="Checkout" type="Control"]
+[node name="Checkout" type="Control" unique_id=1680108573]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +43,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_checkout")
 
-[node name="Desk" type="ColorRect" parent="."]
+[node name="Desk" type="ColorRect" parent="." unique_id=975743725]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 480.0
@@ -52,7 +52,7 @@ offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0.27668175, 0.27295706, 0.2785458, 1)
 
-[node name="DeskEdge" type="ColorRect" parent="."]
+[node name="DeskEdge" type="ColorRect" parent="." unique_id=1175240137]
 layout_mode = 0
 offset_top = 474.0
 offset_right = 1280.0
@@ -60,7 +60,7 @@ offset_bottom = 482.0
 mouse_filter = 2
 color = Color(0.029903969, 0.036248565, 0.027910054, 1)
 
-[node name="Monitor" parent="." instance=ExtResource("2_monitor")]
+[node name="Monitor" parent="." unique_id=1389729419 instance=ExtResource("2_monitor")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 900.0
@@ -68,7 +68,7 @@ offset_top = 140.0
 offset_right = 1264.0
 offset_bottom = 490.0
 
-[node name="ItemLandingArea" type="Control" parent="."]
+[node name="ItemLandingArea" type="Control" parent="." unique_id=684690135]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 16.0
@@ -77,7 +77,7 @@ offset_right = 384.0
 offset_bottom = 704.0
 mouse_filter = 2
 
-[node name="Scanner" type="Control" parent="."]
+[node name="Scanner" type="Control" parent="." unique_id=1407714672]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 400.0
@@ -87,16 +87,16 @@ offset_bottom = 662.0
 mouse_filter = 2
 script = ExtResource("3_scanner")
 
-[node name="Bag" type="Control" parent="."]
+[node name="Bag" type="Control" parent="." unique_id=1248953021]
 unique_name_in_owner = true
-layout_mode = 0
+anchors_preset = 0
 offset_left = 516.0
 offset_top = 534.0
 offset_right = 636.0
 offset_bottom = 690.0
 mouse_filter = 2
 
-[node name="BagSprite" type="TextureRect" parent="Bag"]
+[node name="BagSprite" type="TextureRect" parent="Bag" unique_id=166444780]
 layout_mode = 0
 offset_left = -33.0
 offset_top = -24.0
@@ -107,7 +107,7 @@ texture = ExtResource("20_bag")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CardMachine" type="Button" parent="."]
+[node name="CardMachine" type="Button" parent="." unique_id=1551804068]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 652.0
@@ -126,11 +126,12 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_card_off")
 script = ExtResource("4_card")
 
-[node name="SwipeSound" type="AudioStreamPlayer" parent="CardMachine"]
+[node name="SwipeSound" type="AudioStreamPlayer" parent="CardMachine" unique_id=840536765]
 unique_name_in_owner = true
 stream = ExtResource("40_swipe")
+volume_db = -14.769
 
-[node name="CashDrawer" parent="." instance=ExtResource("5_drawer")]
+[node name="CashDrawer" parent="." unique_id=1954751036 instance=ExtResource("5_drawer")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 792.0
@@ -138,7 +139,7 @@ offset_top = 496.0
 offset_right = 1264.0
 offset_bottom = 600.0
 
-[node name="ChangeTray" parent="." instance=ExtResource("6_tray")]
+[node name="ChangeTray" parent="." unique_id=354120142 instance=ExtResource("6_tray")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 792.0
@@ -146,7 +147,7 @@ offset_top = 608.0
 offset_right = 1264.0
 offset_bottom = 704.0
 
-[node name="ItemLayer" type="Control" parent="."]
+[node name="ItemLayer" type="Control" parent="." unique_id=2011093229]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15

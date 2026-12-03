@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CustomerData" format=3]
+[gd_resource type="Resource" script_class="CustomerData" format=3 uid="uid://dc473ppy8mjsg"]
 
 [ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
 [ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
@@ -13,7 +13,6 @@
 script = ExtResource("3_identity")
 holder_name = "Helena Duarte"
 birth_day = 25
-birth_month = 1
 birth_year = 1995
 
 [sub_resource type="Resource" id="Resource_q0"]

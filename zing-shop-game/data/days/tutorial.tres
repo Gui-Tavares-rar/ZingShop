@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
 [ext_resource type="Script" uid="uid://br1hv5j6xq54f" path="res://data/customer_arrival.gd" id="2_arrival"]
-[ext_resource type="Resource" path="res://data/customers/tutorial_cida.tres" id="c_cida"]
-[ext_resource type="Resource" path="res://data/customers/tutorial_valdir.tres" id="c_valdir"]
-[ext_resource type="Resource" path="res://data/customers/tutorial_diego.tres" id="c_diego"]
-[ext_resource type="Resource" path="res://data/customers/tutorial_junior.tres" id="c_junior"]
-[ext_resource type="Resource" path="res://data/days/day_1.tres" id="next_day"]
-[ext_resource type="AudioStream" path="res://assets/music/poppy_shop_midpass.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://dl5m71lf30yf6" path="res://data/customers/tutorial_cida.tres" id="c_cida"]
+[ext_resource type="Resource" uid="uid://dkhw7dw3xpak" path="res://data/customers/tutorial_diego.tres" id="c_diego"]
+[ext_resource type="Resource" uid="uid://cshwg6o6axlra" path="res://data/customers/tutorial_junior.tres" id="c_junior"]
+[ext_resource type="Resource" uid="uid://duwkl6lu77ql3" path="res://data/customers/tutorial_valdir.tres" id="c_valdir"]
+[ext_resource type="AudioStream" uid="uid://c75m0trm3wdo" path="res://assets/music/poppy_shop_midpass.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://b0mfkflnvbusi" path="res://data/days/day_1.tres" id="next_day"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -27,13 +27,13 @@ customer = ExtResource("c_junior")
 
 [resource]
 script = ExtResource("1_day")
-music = ExtResource("music")
 day_number = 0
 title = "Tutorial"
 tutorial = true
 date_day = 15
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3")])
 next_day = ExtResource("next_day")
+music = ExtResource("music")
 inspection_enabled = true
 active_rules = Array[int]([0])
 verify_age_for_alcohol = true

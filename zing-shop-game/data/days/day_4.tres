@@ -1,19 +1,19 @@
-[gd_resource type="Resource" script_class="DayData" format=3]
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://cuouelok5twpf"]
 
 [ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
-[ext_resource type="Script" path="res://data/customer_arrival.gd" id="2_arrival"]
+[ext_resource type="Script" uid="uid://br1hv5j6xq54f" path="res://data/customer_arrival.gd" id="2_arrival"]
 [ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="c_dona_marta"]
-[ext_resource type="Resource" path="res://data/customers/helena.tres" id="c_helena"]
+[ext_resource type="Resource" uid="uid://dc473ppy8mjsg" path="res://data/customers/helena.tres" id="c_helena"]
 [ext_resource type="Resource" path="res://data/customers/lia.tres" id="c_lia"]
-[ext_resource type="Resource" path="res://data/customers/marcos.tres" id="c_marcos"]
-[ext_resource type="Resource" path="res://data/customers/otavio.tres" id="c_otavio"]
-[ext_resource type="Resource" path="res://data/customers/pedro.tres" id="c_pedro"]
-[ext_resource type="Resource" path="res://data/customers/rogerio.tres" id="c_rogerio"]
-[ext_resource type="Resource" path="res://data/customers/ronaldo.tres" id="c_ronaldo"]
-[ext_resource type="Resource" path="res://data/customers/seu_antonio.tres" id="c_seu_antonio"]
-[ext_resource type="Resource" path="res://data/customers/valeria.tres" id="c_valeria"]
-[ext_resource type="Resource" path="res://data/days/day_5.tres" id="next_day"]
-[ext_resource type="AudioStream" path="res://assets/music/jazzy_shop.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://c610hayftm421" path="res://data/customers/marcos.tres" id="c_marcos"]
+[ext_resource type="Resource" uid="uid://bivuqmwskwepf" path="res://data/customers/otavio.tres" id="c_otavio"]
+[ext_resource type="Resource" uid="uid://borerfqkeo2td" path="res://data/customers/pedro.tres" id="c_pedro"]
+[ext_resource type="Resource" uid="uid://b0gb7pusr37qy" path="res://data/customers/rogerio.tres" id="c_rogerio"]
+[ext_resource type="Resource" uid="uid://dmqwmb85hidmr" path="res://data/customers/ronaldo.tres" id="c_ronaldo"]
+[ext_resource type="Resource" uid="uid://p7fmfiq8pua" path="res://data/customers/seu_antonio.tres" id="c_seu_antonio"]
+[ext_resource type="Resource" uid="uid://becs7fovpnwlf" path="res://data/customers/valeria.tres" id="c_valeria"]
+[ext_resource type="AudioStream" uid="uid://bbfavoarlkq4y" path="res://assets/music/jazzy_shop.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://dsl4x8a7ookj" path="res://data/days/day_5.tres" id="next_day"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -66,12 +66,12 @@ arrival_time = 90.0
 
 [resource]
 script = ExtResource("1_day")
-music = ExtResource("music")
 day_number = 4
 date_day = 19
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9")])
 next_day = ExtResource("next_day")
 boss_intro = "Dia 4! O cartão de alguns clientes vai ser recusado. Calma: eles pagam em dinheiro, e você dá o troco."
+music = ExtResource("music")
 patience_multiplier = 1.6
 inspection_enabled = true
 active_rules = Array[int]([0, 1])

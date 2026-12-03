@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
 [ext_resource type="Script" uid="uid://br1hv5j6xq54f" path="res://data/customer_arrival.gd" id="2_arrival"]
-[ext_resource type="Resource" path="res://data/days/day_3.tres" id="next_day"]
 [ext_resource type="Resource" uid="uid://ctr01iupj36xb" path="res://data/customers/bruno.tres" id="c_bruno"]
 [ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="c_dona_marta"]
+[ext_resource type="Resource" uid="uid://vr678i56wd8p" path="res://data/customers/dona_neide.tres" id="c_dona_neide"]
 [ext_resource type="Resource" uid="uid://vfu7w2knottj" path="res://data/customers/fernanda.tres" id="c_fernanda"]
 [ext_resource type="Resource" uid="uid://cxe75c8gu2s2s" path="res://data/customers/kaua.tres" id="c_kaua"]
 [ext_resource type="Resource" path="res://data/customers/lia.tres" id="c_lia"]
@@ -13,10 +13,9 @@
 [ext_resource type="Resource" uid="uid://b0gb7pusr37qy" path="res://data/customers/rogerio.tres" id="c_rogerio"]
 [ext_resource type="Resource" uid="uid://p7fmfiq8pua" path="res://data/customers/seu_antonio.tres" id="c_seu_antonio"]
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
-[ext_resource type="Resource" path="res://data/customers/dona_neide.tres" id="c_dona_neide"]
-
-[ext_resource type="Resource" path="res://data/customers/zorg_disfarcado.tres" id="c_zorg_disfarcado"]
-[ext_resource type="AudioStream" path="res://assets/music/quircky_shop.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://c8oyg7bly1kh4" path="res://data/customers/zorg_disfarcado.tres" id="c_zorg_disfarcado"]
+[ext_resource type="AudioStream" uid="uid://veunotsu7as6" path="res://assets/music/quircky_shop.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://43u0svg25qfr" path="res://data/days/day_3.tres" id="next_day"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -79,14 +78,14 @@ arrival_time = 98.0
 
 [resource]
 script = ExtResource("1_day")
-music = ExtResource("music")
 day_number = 2
 date_day = 17
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9"), SubResource("Resource_arrival11"), SubResource("Resource_arrival12")])
-week_goal_cents = 10000
+next_day = ExtResource("next_day")
 boss_intro = "Dia 2! A partir de hoje, confira o documento de todo cliente. Foto de outra pessoa ou menor comprando bebida: chame o segurança."
+music = ExtResource("music")
+week_goal_cents = 10000
 patience_multiplier = 1.6
 inspection_enabled = true
 active_rules = Array[int]([0])
 verify_age_for_alcohol = true
-next_day = ExtResource("next_day")
