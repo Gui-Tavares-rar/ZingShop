@@ -48,6 +48,19 @@ Os arquivos do jogo foram cortados, normalizados e (a água) emendados para repe
 | Alarme de erro | `alarm.wav` | [Incorrect Buzzer](https://freesound.org/s/700641/) por Producing_RayLite | CC0 |
 | Jato de água (mangueira) | `water_spray.wav` | [20060727.kitchen.jet.wav](https://freesound.org/s/21198/) por dobroide | CC BY 4.0, crédito: `20060727.kitchen.jet.wav by dobroide - https://freesound.org/s/21198/ - CC BY 4.0` |
 
+## Música e efeitos do Convenience Store Audio Pack
+
+Pacote de Tim Reichert ([fulminisictus.itch.io](https://fulminisictus.itch.io), site [tim-reichert.com](https://tim-reichert.com)).
+Crédito pedido pelo autor: **Tim Reichert**, com link para o site dele.
+
+| O quê | Arquivo | Licença |
+|---|---|---|
+| Músicas (menu, Tutorial e Dias 1 a 5; escolhidas em `DayData.music`) | `assets/music/*.ogg` (Poppy Shop, Poppy Shop Midpass, PoppyShop Cutoff, Quircky Shop, Jazzy Shop) | CC BY-NC 4.0 (**uso não comercial**: ok para o trabalho da faculdade; se o jogo for vendido, trocar as músicas) |
+| Gaveta do caixa abrindo e fechando | `assets/sounds/drawer_open.wav`, `drawer_close.wav` | CC0 |
+
+As faixas já trazem a cauda do reverb no começo para o loop emendar; o autor manda entrar com fade (o autoload
+`Music`, em `scenes/audio/music.gd`, faz isso). PoppyShop Cutoff só vinha em .wav e foi convertida para .ogg.
+
 ## Arte própria
 
 Desenhada pelo script [tools/gerar_arte.py](../tools/gerar_arte.py) (`python3 tools/gerar_arte.py`), pixel a pixel, e
@@ -72,5 +85,5 @@ ler datas de nascimento e valores.
 
 A aba **Créditos** do menu (`scenes/menu/credits.tscn`) lista só os assets de terceiros (sem nomes da equipe nem arte própria): Pixel Mart,
 Coins Asset (CC BY 4.0), Dollar, foto do banheiro, fundo do mercado, vozes (CC BY 4.0), jato de água (CC BY 4.0),
-sino e alarme (CC0) e a fonte Jersey 15 (OFL). O texto está no nó `Text` da cena, em BBCode. Ao incluir um asset
+sino e alarme (CC0), músicas e gaveta (Tim Reichert) e a fonte Jersey 15 (OFL). O texto está no nó `Text` da cena, em BBCode. Ao incluir um asset
 novo, acrescente a linha lá e neste arquivo.

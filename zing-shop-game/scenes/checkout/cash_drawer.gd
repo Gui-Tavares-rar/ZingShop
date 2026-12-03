@@ -15,6 +15,8 @@ const MONEY_TEXT_COLOR := Color("1c1030")
 
 var enabled := false:
 	set(value):
+		if value != enabled and is_node_ready():
+			(_open_sound if value else _close_sound).play()
 		enabled = value
 		for button in _buttons:
 			button.disabled = not value
@@ -29,6 +31,8 @@ var _held_quantity := 0
 @onready var _coins_row: HBoxContainer = %CoinsRow
 @onready var _bills_row: HBoxContainer = %BillsRow
 @onready var _hold_label: Label = %HoldLabel
+@onready var _open_sound: AudioStreamPlayer = %OpenSound
+@onready var _close_sound: AudioStreamPlayer = %CloseSound
 
 
 ## Aplica a aparência de moeda ou nota a um botão. Também usado pela mesa de troco.

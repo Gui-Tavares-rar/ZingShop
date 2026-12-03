@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://data/customers/seu_antonio.tres" id="c_seu_antonio"]
 [ext_resource type="Resource" path="res://data/customers/valeria.tres" id="c_valeria"]
 [ext_resource type="Resource" path="res://data/days/day_5.tres" id="next_day"]
+[ext_resource type="AudioStream" path="res://assets/music/jazzy_shop.ogg" id="music"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -65,6 +66,7 @@ arrival_time = 90.0
 
 [resource]
 script = ExtResource("1_day")
+music = ExtResource("music")
 day_number = 4
 date_day = 19
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9")])
