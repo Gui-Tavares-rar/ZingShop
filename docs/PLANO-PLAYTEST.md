@@ -22,14 +22,14 @@ Marque `[x]` quando o PR for mesclado.
 - "-R$ X" flutuante no HUD quando há desconto.
 - Medidor do banheiro pisca quando sobe.
 
-### [ ] 2. `feat/transicao-faxina` (item 1)
+### [x] 2. `feat/transicao-faxina` (item 1)
 
 - Nova cena `bathroom_intro` antes do `_bathroom.start()` em `main.gd::_reprimand`:
   "Hora da faxina!", o motivo, como jogar, botão "Pegar a mangueira".
 - Texto completo só na 1ª vez (flag no `GameSession`); depois, versão curta.
 - Paciência dos clientes congelada enquanto o cartão está na tela.
 
-### [ ] 3. `feat/troco-intuitivo` (itens 2 e 5)
+### [x] 3. `feat/troco-intuitivo` (itens 2 e 5)
 
 - Clique simples adiciona 1 unidade da nota/moeda (segurar + scroll vira atalho).
 - Monitor mostra RECEBIDO / TOTAL / TROCO ?; botão "Entregar troco" em destaque.

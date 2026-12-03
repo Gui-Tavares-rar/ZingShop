@@ -176,10 +176,10 @@ func _teach_cash_sale() -> void:
 			_part(_part(_checkout, "Monitor"), "ChargeButton")])
 	await _checkout.payment_started
 	var change := customer.cash_given_cents - customer.get_total_cents()
-	await _explain("Ele vai pagar em [b]dinheiro[/b]. O monitor mostra o [b]TOTAL[/b] e quanto você [b]RECEBEU[/b].\n\nTroco = recebido − total\n%s − %s = [b]%s[/b]" % [
+	await _explain("Ele vai pagar em [b]dinheiro[/b]. O monitor mostra o [b]TOTAL[/b] e quanto você [b]RECEBEU[/b]; o [b]TROCO[/b] é você quem calcula.\n\nTroco = recebido − total\n%s − %s = [b]%s[/b]" % [
 			Money.format(customer.cash_given_cents), Money.format(customer.get_total_cents()), Money.format(change)],
 		[_part(_checkout, "Monitor")])
-	_instruct("Monte o troco de [b]%s[/b]:\n\n• Na gaveta, [b]segure[/b] uma nota ou moeda.\n• Use o [b]scroll[/b] ou as [b]setas[/b] para mudar a quantidade.\n• [b]Solte[/b] na mesa de troco.\n\nClique numa pilha para devolver uma. Quando estiver certo, clique em [b]Entregar troco[/b]." % Money.format(change),
+	_instruct("Monte o troco de [b]%s[/b]:\n\n• Na gaveta, [b]clique[/b] numa nota ou moeda: cada clique põe [b]1[/b] na mesa de troco.\n• Para pôr várias de uma vez, [b]segure[/b] o clique e use o [b]scroll[/b] ou as [b]setas[/b].\n\nClique numa pilha da mesa para devolver uma. Quando estiver certo, clique em [b]Entregar troco[/b]." % Money.format(change),
 		[_part(_checkout, "CashDrawer"), _part(_checkout, "ChangeTray")])
 	await _checkout.sale_finished
 	await _explain("Troco certinho! A partir de amanhã, troco errado sai do seu salário. Então confira antes de entregar.")
