@@ -39,8 +39,6 @@ func _draw() -> void:
 	draw_line(center + Vector2(-half.x, half.y), center + Vector2(half.x, -half.y), _laser_color, 2.0)
 	# A moldura de metal vai por cima, com a janela transparente deixando ver o vidro e o laser.
 	draw_texture_rect(FRAME, Rect2(Vector2.ZERO, size), false)
-	draw_string(get_theme_default_font(), Vector2(0.0, size.y + 20.0), "SCANNER",
-		HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, Color.WHITE)
 
 
 ## Bipe gerado por código, para não depender de arquivo de áudio por enquanto.

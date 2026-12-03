@@ -169,7 +169,7 @@ def make_bill(value, color_hex):
 def make_card_machine():
     w, h = 60, 72
     img = canvas(w, h)
-    body = (62, 62, 76, 255)
+    body = (244, 196, 48, 255)   # amarela, como as maquininhas de verdade
     rect(img, 2, 2, w - 3, h - 3, body)
     rect(img, 2, 2, w - 3, 3, shade(body, 1.35))        # luz em cima
     rect(img, w - 5, 4, w - 3, h - 3, shade(body, 0.75))  # sombra no lado
@@ -183,8 +183,8 @@ def make_card_machine():
         for col in range(3):
             x = 9 + col * 15
             y = 51 + row * 5
-            rect(img, x, y, x + 11, y + 3, (150, 150, 165, 255))
-            rect(img, x, y + 3, x + 11, y + 3, (95, 95, 112, 255))
+            rect(img, x, y, x + 11, y + 3, (250, 246, 232, 255))
+            rect(img, x, y + 3, x + 11, y + 3, (176, 150, 80, 255))
     # Botão verde e vermelho.
     rect(img, 9, 68, 20, 68, (70, 196, 110, 255))
     rect(img, 40, 68, 51, 68, (229, 72, 77, 255))
