@@ -7,11 +7,11 @@ extends PanelContainer
 
 enum Kind { INFO, REPRIMAND, PRAISE }
 
-const MIN_TIME := 2.0
+const MIN_TIME := 1.5
 const BASE_TIME := 0.0
 ## Segundos de leitura por caractere.
-const TIME_PER_CHAR := 0.08
-const MAX_TIME := 10.0
+const TIME_PER_CHAR := 0.055
+const MAX_TIME := 7.0
 ## Máximo de recados esperando; passando disso, o mais antigo da fila é descartado.
 const MAX_PENDING := 3
 const FADE_IN := 0.15
