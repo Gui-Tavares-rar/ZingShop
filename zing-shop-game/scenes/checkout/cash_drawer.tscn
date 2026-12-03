@@ -1,8 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/checkout/cash_drawer.gd" id="1_drawer"]
-[ext_resource type="AudioStream" path="res://assets/sounds/drawer_open.wav" id="2_open"]
-[ext_resource type="AudioStream" path="res://assets/sounds/drawer_close.wav" id="3_close"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drawer"]
 content_margin_left = 10.0
@@ -60,13 +58,3 @@ z_index = 100
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_hold")
 text = "1 × R$ 1 = R$ 1,00"
-
-[node name="OpenSound" type="AudioStreamPlayer" parent="."]
-unique_name_in_owner = true
-stream = ExtResource("2_open")
-volume_db = 4.0
-
-[node name="CloseSound" type="AudioStreamPlayer" parent="."]
-unique_name_in_owner = true
-stream = ExtResource("3_close")
-volume_db = 4.0
