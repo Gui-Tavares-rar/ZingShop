@@ -1,4 +1,4 @@
-"""Gera a arte em pixel do Zing Shop (moedas, notas, clientes, maquininha, lata de cerveja e o céu do menu).
+"""Gera a arte em pixel do Zing Shop (moedas e notas recoloridas, clientes, maquininha, scanner, lata de cerveja e o céu do menu).
 
 Tudo é desenhado em baixa resolução, pixel a pixel, e salvo em zing-shop-game/assets/. O jogo
 escala as imagens com filtro "nearest", então os pixels ficam nítidos. Rode de novo depois de
@@ -8,6 +8,8 @@ mudar qualquer desenho:
 
 Os produtos (maçã, ovos, peixe, carne, sacola) vêm do pack Pixel Mart e só são copiados para
 assets/items/; aqui só se recolore a lata de cerveja a partir da lata amarela do pack.
+As moedas vêm do Coins Asset (GreenBear8) e as notas do Dollar (Havran), lidos de
+extras/originais/money/; as notas são recoloridas para parecerem com o real.
 """
 import colorsys
 import random
@@ -72,58 +74,94 @@ def outline_pass(img, color=OUTLINE):
     return out
 
 
-# --- Moedas e notas ----------------------------------------------------------------------------
+# --- Moedas e notas (Coins Asset e Dollar, recoloridos) -----------------------------------------
 
-COIN_COLORS = {1: "#c97b4a", 10: "#d9b44a", 25: "#e0c25a", 50: "#c8c8d0", 100: "#e6d27a"}
+ORIGINAIS = Path(__file__).resolve().parent.parent / "extras" / "originais" / "money"
+COIN_FRAMES = 8
+# Cor de cada nota de real (a mesma da mesa de troco, em Money.color_of).
 BILL_COLORS = {200: "#7fa8c9", 500: "#b48ad1", 1000: "#e0846f", 2000: "#f2c14e", 5000: "#d9955a", 10000: "#5aa3d9"}
 
 
-def make_coin(value, color_hex):
-    size = 24
-    img = canvas(size, size)
-    base = hex_to_rgb(color_hex) + (255,)
-    cx = cy = (size - 1) / 2.0
-    for y in range(size):
-        for x in range(size):
-            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-            if d <= size / 2 - 0.4:
-                img[y, x] = base
-                if d >= size / 2 - 3.0:
-                    img[y, x] = shade(base, 0.78)  # borda mais escura
-                if x + y < size - 4 and d < size / 2 - 3.0 and d > size / 2 - 5.2:
-                    img[y, x] = shade(base, 1.18)  # brilho em cima à esquerda
-    # Bimetal na moeda de R$ 1: miolo dourado dentro de anel prateado.
-    if value == 100:
-        for y in range(size):
-            for x in range(size):
-                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-                if d <= 7.2:
-                    img[y, x] = (214, 178, 78, 255)
-                elif d <= size / 2 - 3.0:
-                    img[y, x] = (205, 205, 214, 255)
-    return outline_pass(img)
+def load_coin_frames(name):
+    """As 8 imagens (16x16) de uma moeda girando, do GIF do pack Coins Asset."""
+    from PIL import ImageSequence
+    gif = Image.open(ORIGINAIS / f"{name}-animated.gif")
+    return [np.array(frame.convert("RGBA")) for frame in ImageSequence.Iterator(gif)][:COIN_FRAMES]
+
+
+def tinted(frames, factor):
+    out = []
+    for fr in frames:
+        f = fr.copy()
+        mask = f[:, :, 3] > 0
+        f[:, :, :3][mask] = np.clip(f[:, :, :3][mask].astype(float) * factor, 0, 255).astype(np.uint8)
+        out.append(f)
+    return out
+
+
+def bimetal(silver, gold):
+    """Moeda de R$ 1: anel prateado com miolo dourado, em cada quadro do giro."""
+    out = []
+    for s_fr, g_fr in zip(silver, gold):
+        cols = np.where(s_fr[:, :, 3].max(axis=0) > 0)[0]
+        half = max((cols.max() - cols.min() + 1) / 2.0, 0.5)
+        cx = (cols.max() + cols.min()) / 2.0
+        f = s_fr.copy()
+        for y in range(16):
+            for x in range(16):
+                if f[y, x, 3] == 0:
+                    continue
+                radius = (((x - cx) / half) * 8.0) ** 2 + (y - 7.5) ** 2
+                if radius < 4.6 ** 2:
+                    f[y, x] = g_fr[y, x]
+        out.append(f)
+    return out
+
+
+def coin_frames_for(value):
+    bronze, silver, gold = (load_coin_frames(n) for n in ("bronze", "silver", "gold"))
+    return {1: bronze, 10: tinted(gold, 0.88), 25: gold, 50: silver, 100: bimetal(silver, gold)}[value]
+
+
+def save_coin(value, frames):
+    save(frames[0], ROOT / "money" / f"coin_{value}.png")
+    sheet = np.concatenate(frames, axis=1)  # os 8 quadros lado a lado, para girar ao passar o mouse
+    save(sheet, ROOT / "money" / f"coin_{value}_spin.png")
+
+
+DIGITS = {  # fonte minúscula 3x5 para o valor da nota
+    "0": ("111", "101", "101", "101", "111"),
+    "1": ("010", "110", "010", "010", "111"),
+    "2": ("111", "001", "111", "100", "111"),
+    "5": ("111", "100", "111", "001", "111"),
+}
 
 
 def make_bill(value, color_hex):
-    w, h = 32, 20
-    img = canvas(w, h)
-    base = hex_to_rgb(color_hex) + (255,)
-    rect(img, 0, 0, w - 1, h - 1, base)
-    rect(img, 1, 1, w - 2, h - 2, shade(base, 0.85))   # moldura
-    rect(img, 2, 2, w - 3, h - 3, base)                 # miolo
-    # Fundo com listras sutis, como o papel-moeda.
-    for y in range(3, h - 3, 2):
-        rect(img, 3, y, w - 4, y, shade(base, 1.06))
-    # Medalhão central e cantos.
-    cx, cy = w // 2, h // 2
-    for y in range(h):
-        for x in range(w):
-            d = ((x - cx) ** 2 + ((y - cy) * 1.3) ** 2) ** 0.5
-            if d <= 5.5:
-                img[y, x] = shade(base, 0.7) if d > 4.4 else shade(base, 1.2)
-    for corner in ((4, 4), (w - 5, 4), (4, h - 5), (w - 5, h - 5)):
-        rect(img, corner[0], corner[1], corner[0] + 1, corner[1] + 1, shade(base, 0.7))
-    return outline_pass(img)
+    """Nota do pack Dollar (23x10 pixels de arte) recolorida: o verde vira a cor da nota de real
+    e o "$" do meio vira o valor (2, 5, 10, 20, 50 ou 100)."""
+    src = np.array(Image.open(ORIGINAIS / "single_dollar.png").convert("RGBA").resize((23, 10), Image.NEAREST))
+    base = hex_to_rgb(color_hex)
+    dark, light = shade(base + (255,), 0.84), shade(base + (255,), 1.1)
+    out = src.copy()
+    for y in range(10):
+        for x in range(23):
+            r, g, b, a = src[y, x]
+            if a == 0:
+                continue
+            if r > 240 and g > 240 and b > 240:
+                out[y, x] = dark if 7 <= x <= 15 else (255, 255, 255, 255)  # cantos ficam brancos; o "$" some
+            else:
+                out[y, x] = dark if g < 200 else light
+    text = str(value // 100)
+    width = len(text) * 4 - 1
+    x0, y0 = (23 - width) // 2, 3
+    for i, ch in enumerate(text):
+        for row, bits in enumerate(DIGITS[ch]):
+            for col, bit in enumerate(bits):
+                if bit == "1":
+                    put(out, x0 + i * 4 + col, y0 + row, (255, 255, 255, 255))
+    return out
 
 
 # --- Maquininha de cartão ----------------------------------------------------------------------
@@ -381,8 +419,8 @@ def make_menu_sky():
 # --- Principal -----------------------------------------------------------------------------------
 
 def main():
-    for value, color in COIN_COLORS.items():
-        save(make_coin(value, color), ROOT / "money" / f"coin_{value}.png")
+    for value in (1, 10, 25, 50, 100):
+        save_coin(value, coin_frames_for(value))
     for value, color in BILL_COLORS.items():
         save(make_bill(value, color), ROOT / "money" / f"bill_{value}.png")
     save(make_card_machine(), ROOT / "checkout" / "card_machine.png")
