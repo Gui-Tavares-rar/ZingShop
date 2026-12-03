@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/checkout/pos_monitor.tscn" id="2_monitor"]
 [ext_resource type="Script" uid="uid://bj2j5fa7ok7k2" path="res://scenes/checkout/scanner.gd" id="3_scanner"]
 [ext_resource type="Script" uid="uid://bbc7rgsvkb7pd" path="res://scenes/checkout/card_machine.gd" id="4_card"]
+[ext_resource type="AudioStream" path="res://assets/sounds/card_swipe.wav" id="40_swipe"]
 [ext_resource type="PackedScene" path="res://scenes/checkout/cash_drawer.tscn" id="5_drawer"]
 [ext_resource type="PackedScene" path="res://scenes/checkout/change_tray.tscn" id="6_tray"]
 
@@ -124,6 +125,10 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_card")
 theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_card_off")
 script = ExtResource("4_card")
+
+[node name="SwipeSound" type="AudioStreamPlayer" parent="CardMachine"]
+unique_name_in_owner = true
+stream = ExtResource("40_swipe")
 
 [node name="CashDrawer" parent="." instance=ExtResource("5_drawer")]
 unique_name_in_owner = true

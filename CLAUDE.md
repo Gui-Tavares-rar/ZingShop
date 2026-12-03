@@ -59,6 +59,12 @@ Teclas no jogo: **P** pausa, **M** volta ao menu, **T** liga e desliga a ajuda d
 `user://progresso.cfg`). Clientes absurdos usam `CustomerData.late_items` (não para de pôr itens), `Problem.ALIEN`
 (sempre caso de segurança), `removed_lines` e `praise_lines` (falas próprias ao serem barrados).
 
+## Música
+
+Autoload `Music` (`zing-shop-game/scenes/audio/music.gd`): uma faixa em loop, com fade ao trocar. Cada dia escolhe a sua em
+`DayData.music` (`assets/music/*.ogg`, do Convenience Store Audio Pack, CC BY-NC 4.0); o menu usa a Poppy Shop. Em
+`--headless` o `Music` não toca (evita o aviso de recurso em uso ao fechar).
+
 ## Arte
 
 Os desenhos próprios saem de `tools/gerar_arte.py` (rode de novo ao mudar um desenho); produtos vêm do

@@ -18,6 +18,8 @@ var _active := false
 var _will_decline := false
 var _pulse: Tween
 
+@onready var _swipe_sound: AudioStreamPlayer = %SwipeSound
+
 
 func _ready() -> void:
 	pressed.connect(_on_pressed)
@@ -56,6 +58,7 @@ func _stop_pulse() -> void:
 func _on_pressed() -> void:
 	if not _active:
 		return
+	_swipe_sound.play()
 	_stop_pulse()
 	disabled = true
 	text = TITLE + "Processando..."

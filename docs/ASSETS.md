@@ -46,7 +46,22 @@ Os arquivos do jogo foram cortados, normalizados e (a água) emendados para repe
 |---|---|---|---|
 | Sino de balcão (chegada do cliente) | `bell.wav` | [Reception Bell](https://freesound.org/s/398281/) por FlashTrauma | CC0 |
 | Alarme de erro | `alarm.wav` | [Incorrect Buzzer](https://freesound.org/s/700641/) por Producing_RayLite | CC0 |
+| Moeda caindo na mesa de troco | `coin_drop.wav` | [coin drop 26](https://freesound.org/s/699521/) por valenspire | CC0 |
+| Nota na mesa de troco (volume subido 20 dB) | `bill.wav` | [Dollar out of wallet](https://freesound.org/s/444414/) por mtjohnson | CC0 |
+| Cartão passando na maquininha | `card_swipe.wav` | [6-o](https://freesound.org/s/159368/) por huminaatio | CC0 |
 | Jato de água (mangueira) | `water_spray.wav` | [20060727.kitchen.jet.wav](https://freesound.org/s/21198/) por dobroide | CC BY 4.0, crédito: `20060727.kitchen.jet.wav by dobroide - https://freesound.org/s/21198/ - CC BY 4.0` |
+
+## Música do Convenience Store Audio Pack
+
+Pacote de Tim Reichert ([fulminisictus.itch.io](https://fulminisictus.itch.io), site [tim-reichert.com](https://tim-reichert.com)).
+Crédito pedido pelo autor: **Tim Reichert**, com link para o site dele.
+
+| O quê | Arquivo | Licença |
+|---|---|---|
+| Músicas (menu, Tutorial e Dias 1 a 5; escolhidas em `DayData.music`) | `assets/music/*.ogg` (Poppy Shop, Poppy Shop Midpass, PoppyShop Cutoff, Quircky Shop, Jazzy Shop) | CC BY-NC 4.0 (**uso não comercial**: ok para o trabalho da faculdade; se o jogo for vendido, trocar as músicas) |
+
+As faixas já trazem a cauda do reverb no começo para o loop emendar; o autor manda entrar com fade (o autoload
+`Music`, em `scenes/audio/music.gd`, faz isso). PoppyShop Cutoff só vinha em .wav e foi convertida para .ogg.
 
 ## Arte própria
 
@@ -72,5 +87,5 @@ ler datas de nascimento e valores.
 
 A aba **Créditos** do menu (`scenes/menu/credits.tscn`) lista só os assets de terceiros (sem nomes da equipe nem arte própria): Pixel Mart,
 Coins Asset (CC BY 4.0), Dollar, foto do banheiro, fundo do mercado, vozes (CC BY 4.0), jato de água (CC BY 4.0),
-sino e alarme (CC0) e a fonte Jersey 15 (OFL). O texto está no nó `Text` da cena, em BBCode. Ao incluir um asset
+sino, alarme, moeda, nota e cartão (CC0), músicas (Tim Reichert) e a fonte Jersey 15 (OFL). O texto está no nó `Text` da cena, em BBCode. Ao incluir um asset
 novo, acrescente a linha lá e neste arquivo.

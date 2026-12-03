@@ -78,6 +78,7 @@ func _ready() -> void:
 	_pause_menu.leave_requested.connect(_leave_to_menu)
 	_pause_menu.change_assist_toggled.connect(_on_change_assist_toggled)
 	_checkout.set_change_assist(GameSession.is_change_assist_on())
+	Music.play(day.music)
 	_bathroom.hide()
 	_day_summary.hide()
 	_refresh_hud()

@@ -6,6 +6,7 @@ extends Control
 ## direto para o Dia 1, mas pode jogar o Tutorial de novo.
 
 const GAME_SCENE := "res://scenes/main.tscn"
+const MUSIC_PATH := "res://assets/music/poppy_shop.ogg"
 
 @onready var _start_button: Button = %StartButton
 @onready var _tutorial_button: Button = %TutorialButton
@@ -15,6 +16,7 @@ const GAME_SCENE := "res://scenes/main.tscn"
 
 
 func _ready() -> void:
+	Music.play(load(MUSIC_PATH))
 	var tutorial_done := GameSession.is_tutorial_done()
 	_start_button.pressed.connect(_start_game.bind(tutorial_done))
 	_tutorial_button.pressed.connect(_start_game.bind(false))

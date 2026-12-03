@@ -20,6 +20,8 @@ extends Resource
 ## Recado do chefe ao abrir o dia, para anunciar uma regra nova. Vazio usa uma das falas
 ## genéricas de boss_day_start (data/dialogues.tres).
 @export_multiline var boss_intro: String = ""
+## Música de fundo do dia. Vazio deixa a que já estiver tocando.
+@export var music: AudioStream
 
 @export_group("Economia")
 ## Fração do valor de cada venda que vira comissão para o jogador.
