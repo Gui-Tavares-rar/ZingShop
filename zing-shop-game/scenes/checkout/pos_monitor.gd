@@ -11,14 +11,13 @@ var _total_cents := 0
 @onready var _received_label: Label = %ReceivedLabel
 @onready var _change_label: Label = %ChangeLabel
 @onready var _missing_label: Label = %MissingLabel
-@onready var _status_label: Label = %StatusLabel
 
 
 func _ready() -> void:
 	reset()
 
 
-func reset(status: String = "Aguardando cliente...") -> void:
+func reset() -> void:
 	for line in _lines.get_children():
 		line.queue_free()
 	_total_cents = 0
@@ -26,7 +25,6 @@ func reset(status: String = "Aguardando cliente...") -> void:
 	_received_label.hide()
 	_change_label.hide()
 	_missing_label.hide()
-	_status_label.text = status
 
 
 func add_item(item: ItemData) -> void:
@@ -69,10 +67,6 @@ func hide_missing() -> void:
 ## Dica: escreve o valor do troco no lugar do "?".
 func reveal_change(cents: int) -> void:
 	_change_label.text = "TROCO  " + Money.format(cents)
-
-
-func set_status(text: String) -> void:
-	_status_label.text = text
 
 
 func _make_label(text: String) -> Label:
