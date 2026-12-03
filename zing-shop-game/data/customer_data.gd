@@ -7,14 +7,22 @@ extends Resource
 enum PaymentMethod { CARD, CASH }
 ## Quanta pressa o cliente tem. Define a paciência dele no caixa (ver DayData).
 enum Haste { CALMO, NORMAL, APRESSADO }
+## Penteado do boneco. O jogador reconhece o cliente (e a foto do documento) pelo rosto.
+enum HairStyle { NONE, SHORT, LONG, BUN }
 ## Problemas que um cliente pode ter. O dia decide quais deles o jogador deve barrar
 ## (ver DayData.active_rules).
 enum Problem { FAKE_ID, HIDDEN_ITEM }
 
 @export var display_name: String = ""
 @export_multiline var greeting: String = "Boa tarde!"
+## Outras saudações possíveis; o jogo sorteia entre elas e a `greeting`.
+@export var greeting_variants: Array[String] = []
 ## Cor da roupa do boneco provisório, até termos sprites de clientes.
 @export var body_color: Color = Color("8f6ae6")
+## Rosto do boneco: é o que a foto do documento mostra (a roupa não aparece na foto).
+@export var skin_color: Color = Color("f2c4a0")
+@export var hair_color: Color = Color("5a3825")
+@export var hair_style: HairStyle = HairStyle.SHORT
 ## Sprite do cliente. Quando definido, substitui o boneco provisório.
 @export var portrait: Texture2D
 @export var items: Array[ItemData] = []
@@ -23,6 +31,8 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 @export var payment_method: PaymentMethod = PaymentMethod.CARD
 ## Quanto o cliente entrega em dinheiro, em centavos. Ignorado no cartão.
 @export var cash_given_cents: int = 0
+## O cartão deste cliente é recusado: ele troca para dinheiro (ver Checkout).
+@export var card_declined: bool = false
 
 @export_group("Tempo")
 ## Calmo espera bastante, apressado desiste logo. Os segundos de cada um ficam no dia
@@ -40,6 +50,9 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 @export var id_card: IdentityData
 ## Se o cliente já entrega o documento ao chegar. Senão, o jogador precisa pedir.
 @export var hands_over_id: bool = true
+## Itens que o cliente esconde na bolsa e não pôs no carrinho. O jogador só descobre ao revistar
+## (DayData.search_enabled). Quem esconde algo deve ter HIDDEN_ITEM em `problems`.
+@export var hidden_items: Array[ItemData] = []
 ## Perguntas que o jogador pode fazer a este cliente.
 @export var questions: Array[Question] = []
 ## Problemas reais deste cliente. O jogador só descobre investigando.
@@ -66,3 +79,12 @@ func has_violation(active_rules: Array[Problem]) -> bool:
 		if problem in active_rules:
 			return true
 	return false
+
+
+## Saudação sorteada entre `greeting` e as variações.
+func pick_greeting() -> String:
+	if greeting_variants.is_empty():
+		return greeting
+	var options: Array[String] = [greeting]
+	options.append_array(greeting_variants)
+	return options[randi() % options.size()]

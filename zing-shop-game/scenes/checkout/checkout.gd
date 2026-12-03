@@ -7,6 +7,8 @@ extends Control
 ## Todos os itens foram registrados e o jogador cobrou; o pagamento começou.
 signal payment_started
 ## A venda terminou. No dinheiro, traz o troco dado e o esperado; no cartão, os dois são 0.
+## O cartão do cliente foi recusado; em seguida ele paga em dinheiro (vem outro payment_started).
+signal card_declined
 signal sale_finished(correct: bool, given_cents: int, expected_cents: int)
 ## Todos os itens do cliente passaram pelo scanner.
 signal all_items_scanned
@@ -20,6 +22,8 @@ const ITEM_SPACING := Vector2(84.0, 84.0)
 const ITEM_THROW_INTERVAL := 0.15
 const ITEM_FLIGHT_TIME := 0.6
 const BAG_FLIGHT_TIME := 0.35
+## Tempo que "RECUSADO!" fica na máquina antes de o cliente pagar em dinheiro.
+const DECLINED_TIME := 1.6
 
 ## Troco errado não encerra a venda: o troco volta para a mesa e o jogador corrige.
 ## Usado no treinamento (Prólogo).
@@ -29,6 +33,11 @@ var _state := State.IDLE
 var _customer: CustomerData
 var _items: Array[ScannableItem] = []
 var _scanned_count := 0
+## Itens já soltos na sacola. Quando todos estão lá, o pagamento começa sozinho.
+var _bagged_count := 0
+## Quanto o cliente entrega em dinheiro nesta venda (o que está nos dados, ou a nota do plano B).
+var _cash_received := 0
+var _paying_cash := false
 
 @onready var _monitor: PosMonitor = %Monitor
 @onready var _desk: Control = %Desk
@@ -42,8 +51,8 @@ var _scanned_count := 0
 
 
 func _ready() -> void:
-	_monitor.charge_requested.connect(_on_charge_requested)
 	_card_machine.payment_approved.connect(_on_card_payment_approved)
+	_card_machine.payment_declined.connect(_on_card_payment_declined)
 	_cash_drawer.money_taken.connect(_change_tray.add_money)
 	_cash_drawer.money_returned.connect(_change_tray.remove_money)
 	_change_tray.change_delivered.connect(_on_change_delivered)
@@ -53,6 +62,9 @@ func _ready() -> void:
 func serve(customer: CustomerData, throw_from: Vector2) -> void:
 	_customer = customer
 	_scanned_count = 0
+	_bagged_count = 0
+	_cash_received = 0
+	_paying_cash = false
 	_monitor.reset("Escaneie os itens")
 	_spawn_items(throw_from)
 	_state = State.SCANNING
@@ -120,8 +132,7 @@ func _on_item_scanned(item: ScannableItem) -> void:
 	_monitor.add_item(item.data)
 	_scanned_count += 1
 	if _scanned_count == _items.size():
-		_monitor.set_status("Todos os itens registrados")
-		_monitor.set_charge_enabled(true)
+		_monitor.set_status("Todos os itens registrados. Solte o último na sacola.")
 		all_items_scanned.emit()
 
 
@@ -136,29 +147,50 @@ func _on_item_released(item: ScannableItem) -> void:
 		randf_range(bag.position.x + 8.0, bag.end.x - item.size.x - 8.0),
 		randf_range(bag.position.y + 36.0, bag.end.y - item.size.y - 8.0))
 	item.throw_to(item.position, target, BAG_FLIGHT_TIME)
+	_bagged_count += 1
+	if _bagged_count == _items.size():
+		_start_payment()
 
 
-func _on_charge_requested() -> void:
-	if _state != State.SCANNING or _scanned_count < _items.size():
+## Todos os itens foram escaneados e estão na sacola: já cobra, no cartão ou no dinheiro.
+func _start_payment() -> void:
+	if _state != State.SCANNING:
 		return
-	_monitor.set_charge_enabled(false)
 	match _customer.payment_method:
 		CustomerData.PaymentMethod.CARD:
-			_monitor.set_status("Pagamento: cartão")
-			_card_machine.activate()
+			_monitor.set_status("Pagamento: cartão. Clique na maquininha.")
+			_card_machine.activate(_customer.card_declined)
 			_state = State.AWAITING_CARD
+			payment_started.emit()
 		CustomerData.PaymentMethod.CASH:
-			_monitor.show_received(_customer.cash_given_cents)
-			_monitor.set_status("Dinheiro: clique nas notas e moedas da gaveta para montar o troco.")
-			_set_cash_enabled(true)
-			_state = State.MAKING_CHANGE
+			_begin_cash_payment(_customer.cash_given_cents)
+
+
+## Começa a montar o troco de um pagamento em dinheiro de `received_cents`.
+func _begin_cash_payment(received_cents: int) -> void:
+	_paying_cash = true
+	_cash_received = received_cents
+	_monitor.show_received(received_cents)
+	_monitor.set_status("Dinheiro: clique nas notas e moedas da gaveta para montar o troco.")
+	_set_cash_enabled(true)
+	_state = State.MAKING_CHANGE
 	payment_started.emit()
 
 
-## Dica de troco: escreve o valor certo no monitor (só durante um pagamento em dinheiro).
+## O pagamento em dinheiro está em andamento (ou o cartão foi recusado e o cliente trocou para dinheiro).
+func is_paying_cash() -> bool:
+	return _paying_cash
+
+
+## Quanto o cliente entregou em dinheiro nesta venda.
+func get_received_cents() -> int:
+	return _cash_received
+
+
+## Escreve o valor certo do troco no monitor (só durante um pagamento em dinheiro).
 func reveal_change() -> void:
 	if _state == State.MAKING_CHANGE:
-		_monitor.reveal_change(_customer.cash_given_cents - _customer.get_total_cents())
+		_monitor.reveal_change(_cash_received - _customer.get_total_cents())
 
 
 func _on_card_payment_approved() -> void:
@@ -166,10 +198,32 @@ func _on_card_payment_approved() -> void:
 		_finish(true, 0, 0)
 
 
+## Cartão recusado: o cliente avisa e, depois de um instante, paga em dinheiro.
+func _on_card_payment_declined() -> void:
+	if _state != State.AWAITING_CARD:
+		return
+	card_declined.emit()
+	_monitor.set_status("Cartão recusado!")
+	await get_tree().create_timer(DECLINED_TIME, false).timeout
+	if _state != State.AWAITING_CARD:
+		return
+	_card_machine.reset()
+	_begin_cash_payment(_bill_covering(_customer.get_total_cents()))
+
+
+## A menor nota que cobre `total_cents` (ou a de R$ 100 múltiplas vezes, para compras enormes).
+static func _bill_covering(total_cents: int) -> int:
+	for bill in Money.BILLS:
+		if bill >= total_cents:
+			return bill
+	var biggest: int = Money.BILLS[Money.BILLS.size() - 1]
+	return ceili(float(total_cents) / biggest) * biggest
+
+
 func _on_change_delivered(given_cents: int) -> void:
 	if _state != State.MAKING_CHANGE:
 		return
-	var expected := _customer.cash_given_cents - _customer.get_total_cents()
+	var expected := _cash_received - _customer.get_total_cents()
 	if retry_wrong_change and given_cents != expected:
 		change_rejected.emit(given_cents, expected)
 		return

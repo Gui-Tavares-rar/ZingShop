@@ -13,7 +13,11 @@
 script = ExtResource("1_customer")
 display_name = "Carla"
 greeting = "Boa noite! Fecha a conta pra mim?"
+greeting_variants = Array[String](["Oi! Tudo bem por aqui?", "Boa tarde! Vim fazer umas comprinhas."])
 body_color = Color(0.8980392, 0.28235295, 0.3019608, 1)
+skin_color = Color(0.8784, 0.6745, 0.4118, 1)
+hair_color = Color(0.3529, 0.2196, 0.1451, 1)
+hair_style = 2
 items = Array[ExtResource("2_item")]([ExtResource("item_carne"), ExtResource("item_peixe"), ExtResource("item_ovos"), ExtResource("item_cenoura"), ExtResource("item_maca")])
 payment_method = 1
 cash_given_cents = 10000

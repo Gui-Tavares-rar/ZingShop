@@ -1,9 +1,7 @@
 class_name PosMonitor
 extends PanelContainer
 
-## Tela do computador do caixa: itens registrados, total, valor recebido e botão de cobrar.
-
-signal charge_requested
+## Tela do computador do caixa: itens registrados, total, valor recebido e troco.
 
 const TEXT_COLOR := Color("7dffa8")
 
@@ -15,11 +13,9 @@ var _total_cents := 0
 @onready var _received_label: Label = %ReceivedLabel
 @onready var _change_label: Label = %ChangeLabel
 @onready var _status_label: Label = %StatusLabel
-@onready var _charge_button: Button = %ChargeButton
 
 
 func _ready() -> void:
-	_charge_button.pressed.connect(charge_requested.emit)
 	reset()
 
 
@@ -31,7 +27,6 @@ func reset(status: String = "Aguardando cliente...") -> void:
 	_received_label.hide()
 	_change_label.hide()
 	_status_label.text = status
-	_charge_button.disabled = true
 
 
 func add_item(item: ItemData) -> void:
@@ -63,10 +58,6 @@ func reveal_change(cents: int) -> void:
 
 func set_status(text: String) -> void:
 	_status_label.text = text
-
-
-func set_charge_enabled(enabled: bool) -> void:
-	_charge_button.disabled = not enabled
 
 
 func _make_label(text: String) -> Label:

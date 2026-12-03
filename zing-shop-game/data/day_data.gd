@@ -43,6 +43,15 @@ extends Resource
 @export var hurried_tip_cents: int = 50
 @export_range(0.0, 1.0, 0.05) var tip_patience_ratio: float = 0.5
 
+## Segundos de paciência extra para o próximo cliente quando este foi atendido depressa:
+## terminou com pelo menos esta fração da paciência sobrando. Zero desliga o bônus.
+@export_range(0.0, 1.0, 0.05) var fast_service_ratio: float = 0.6
+@export var fast_service_bonus_seconds: float = 5.0
+
+@export_group("Pagamento")
+## O monitor escreve o troco certo (senão mostra "?" e o jogador calcula).
+@export var show_change_amount: bool = true
+
 @export_group("Inspeção")
 ## Liga a fase de inspeção: antes de escanear, o jogador conversa com o cliente,
 ## vê o documento e decide entre atender ou chamar o segurança.
@@ -53,6 +62,11 @@ extends Resource
 ## Quem compra bebida alcoólica precisa ter 18 anos ou mais. O jogador pede o documento se o
 ## cliente não entregou; menor de idade deve ser barrado.
 @export var verify_age_for_alcohol: bool = false
+## Liga "Revistar a bolsa": mostra o que o cliente esconde. Esconder mercadoria (HIDDEN_ITEM) só vale
+## como problema se estiver em `active_rules`.
+@export var search_enabled: bool = false
+## Segundos de paciência que revistar a bolsa custa.
+@export var search_cost_seconds: float = 4.0
 ## Desconto no ganho do dia ao decidir errado, em centavos.
 @export var wrong_decision_penalty_cents: int = 500
 ## Quanto o medidor do banheiro sobe (de 0 a 100) ao decidir errado.

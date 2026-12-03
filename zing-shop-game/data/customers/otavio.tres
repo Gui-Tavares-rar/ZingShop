@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CustomerData" format=3]
+
+[ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
+[ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
+[ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
+[ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
+[ext_resource type="Resource" path="res://data/items/carne.tres" id="item_carne"]
+[ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
+[ext_resource type="Resource" path="res://addons/dialogue_blips/voices/square/square.tres" id="voice"]
+
+[sub_resource type="Resource" id="Resource_identity"]
+script = ExtResource("3_identity")
+holder_name = "Otávio Reis"
+birth_day = 3
+birth_month = 3
+birth_year = 1970
+
+[sub_resource type="Resource" id="Resource_q0"]
+script = ExtResource("4_question")
+prompt = "Qual o seu nome?"
+answer = "Otávio Reis, anda logo!"
+
+[resource]
+script = ExtResource("1_customer")
+display_name = "Otávio"
+greeting = "Rápido, tenho reunião!"
+greeting_variants = Array[String](["Opa! Passa logo, por favor."])
+body_color = Color(0.9, 0.7, 0.2, 1)
+skin_color = Color(0.5529, 0.3333, 0.1412, 1)
+hair_color = Color(0.1686, 0.1059, 0.06275, 1)
+items = Array[ExtResource("2_item")]([ExtResource("item_carne"), ExtResource("item_ovos")])
+card_declined = true
+haste = 2
+voice = ExtResource("voice")
+voice_pitch = 0.8
+id_card = SubResource("Resource_identity")
+questions = Array[ExtResource("4_question")]([SubResource("Resource_q0")])

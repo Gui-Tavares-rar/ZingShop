@@ -43,6 +43,22 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.05, 0.3, 0.16, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_today"]
+content_margin_left = 12.0
+content_margin_top = 2.0
+content_margin_right = 12.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.85, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.11, 0.063, 0.188, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="InspectionPanel" type="PanelContainer"]
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 script = ExtResource("1_panel")
@@ -55,11 +71,27 @@ theme_override_constants/separation = 24
 custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 
-[node name="DocumentTitle" type="Label" parent="Row/DocumentColumn"]
+[node name="TitleRow" type="HBoxContainer" parent="Row/DocumentColumn"]
+layout_mode = 2
+
+[node name="DocumentTitle" type="Label" parent="Row/DocumentColumn/TitleRow"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 text = "DOCUMENTO"
+
+[node name="TodayBadge" type="PanelContainer" parent="Row/DocumentColumn/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_today")
+
+[node name="TodayLabel" type="Label" parent="Row/DocumentColumn/TitleRow/TodayBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.063, 0.188, 1)
+theme_override_font_sizes/font_size = 18
+text = "HOJE: 16/03/2026"
 
 [node name="Document" type="PanelContainer" parent="Row/DocumentColumn"]
 unique_name_in_owner = true
@@ -100,6 +132,7 @@ custom_minimum_size = Vector2(84, 96)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("2_figure")
+neutral_clothes = true
 
 [node name="PhotoTexture" type="TextureRect" parent="Row/DocumentColumn/Document/CardLayout/Body/PhotoFrame"]
 unique_name_in_owner = true
@@ -169,6 +202,28 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "-"
 autowrap_mode = 3
+
+[node name="BagTitle" type="Label" parent="Row/QuestionColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+text = "NA BOLSA"
+
+[node name="BagRow" type="HBoxContainer" parent="Row/QuestionColumn"]
+layout_mode = 2
+
+[node name="BagLabel" type="Label" parent="Row/QuestionColumn/BagRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ainda não revistada."
+autowrap_mode = 3
+
+[node name="SearchButton" type="Button" parent="Row/QuestionColumn/BagRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Revistar a bolsa"
 
 [node name="QuestionsTitle" type="Label" parent="Row/QuestionColumn"]
 layout_mode = 2

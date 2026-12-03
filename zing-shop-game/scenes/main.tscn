@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/bathroom/bathroom.tscn" id="9_bathroom"]
 [ext_resource type="PackedScene" path="res://scenes/ui/day_summary.tscn" id="10_summary"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/day_title.tscn" id="18_daytitle"]
 [ext_resource type="PackedScene" path="res://scenes/bathroom/bathroom_intro.tscn" id="17_intro"]
 [ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="15_end"]
 [ext_resource type="PackedScene" path="res://scenes/tutorial/tutorial.tscn" id="16_tutorial"]
@@ -97,6 +98,10 @@ layout_mode = 1
 [node name="DaySummary" parent="." unique_id=1658793022 instance=ExtResource("10_summary")]
 unique_name_in_owner = true
 visible = false
+layout_mode = 1
+
+[node name="DayTitle" parent="." instance=ExtResource("18_daytitle")]
+unique_name_in_owner = true
 layout_mode = 1
 
 [node name="EndScreen" parent="." instance=ExtResource("15_end")]

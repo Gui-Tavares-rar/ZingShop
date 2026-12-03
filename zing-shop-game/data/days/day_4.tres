@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="DayData" format=3]
+
+[ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
+[ext_resource type="Script" path="res://data/customer_arrival.gd" id="2_arrival"]
+[ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="c_dona_marta"]
+[ext_resource type="Resource" path="res://data/customers/helena.tres" id="c_helena"]
+[ext_resource type="Resource" path="res://data/customers/lia.tres" id="c_lia"]
+[ext_resource type="Resource" path="res://data/customers/marcos.tres" id="c_marcos"]
+[ext_resource type="Resource" path="res://data/customers/otavio.tres" id="c_otavio"]
+[ext_resource type="Resource" path="res://data/customers/pedro.tres" id="c_pedro"]
+[ext_resource type="Resource" path="res://data/customers/rogerio.tres" id="c_rogerio"]
+[ext_resource type="Resource" path="res://data/customers/ronaldo.tres" id="c_ronaldo"]
+[ext_resource type="Resource" path="res://data/customers/seu_antonio.tres" id="c_seu_antonio"]
+[ext_resource type="Resource" path="res://data/customers/valeria.tres" id="c_valeria"]
+[ext_resource type="Resource" path="res://data/days/day_5.tres" id="next_day"]
+
+[sub_resource type="Resource" id="Resource_arrival0"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_dona_marta")
+
+[sub_resource type="Resource" id="Resource_arrival1"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_valeria")
+arrival_time = 10.0
+
+[sub_resource type="Resource" id="Resource_arrival2"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_seu_antonio")
+arrival_time = 20.0
+
+[sub_resource type="Resource" id="Resource_arrival3"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_otavio")
+arrival_time = 30.0
+
+[sub_resource type="Resource" id="Resource_arrival4"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_helena")
+arrival_time = 40.0
+
+[sub_resource type="Resource" id="Resource_arrival5"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_marcos")
+arrival_time = 50.0
+
+[sub_resource type="Resource" id="Resource_arrival6"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_ronaldo")
+arrival_time = 60.0
+
+[sub_resource type="Resource" id="Resource_arrival7"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_rogerio")
+arrival_time = 70.0
+
+[sub_resource type="Resource" id="Resource_arrival8"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_lia")
+arrival_time = 80.0
+
+[sub_resource type="Resource" id="Resource_arrival9"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_pedro")
+arrival_time = 90.0
+
+[resource]
+script = ExtResource("1_day")
+day_number = 4
+date_day = 19
+arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9")])
+next_day = ExtResource("next_day")
+boss_intro = "Dia 4! O cartão de alguns clientes vai ser recusado. Calma: eles pagam em dinheiro, e você dá o troco."
+patience_multiplier = 1.6
+inspection_enabled = true
+active_rules = Array[int]([0, 1])
+verify_age_for_alcohol = true
+search_enabled = true

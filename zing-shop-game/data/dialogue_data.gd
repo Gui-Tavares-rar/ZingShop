@@ -29,6 +29,11 @@ extends Resource
 @export var customer_nervous_hurried: Array[String] = []
 @export var customer_nervous_normal: Array[String] = []
 @export var customer_nervous_calm: Array[String] = []
+## Revistaram a bolsa e não havia nada escondido (ele se ofende) ou havia (ele se atrapalha).
+@export var customer_searched_innocent: Array[String] = []
+@export var customer_searched_caught: Array[String] = []
+## O cartão foi recusado e ele vai pagar em dinheiro.
+@export var customer_card_declined: Array[String] = []
 ## Agradece a gorjeta ao ser atendido depressa. {tip} = valor da gorjeta.
 @export var customer_tip: Array[String] = []
 
