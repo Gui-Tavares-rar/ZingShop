@@ -2,7 +2,7 @@ extends Control
 
 ## Controla um dia de expediente: chama os clientes da fila, acompanha a paciência de quem
 ## está no caixa e aplica as broncas do chefe. A venda em si fica com o Checkout e a
-## conversa com o cliente, com o InspectionPanel. No Prólogo (DayData.tutorial), o Tutorial
+## conversa com o cliente, com o InspectionPanel. No dia de tutorial (DayData.tutorial), o nó Tutorial
 ## decide quando cada cliente entra e o que o jogador aprende com ele.
 
 ## Um cliente foi chamado ao caixa (já aparece no balcão e na inspeção).
@@ -114,7 +114,7 @@ func _process(delta: float) -> void:
 				_drain_patience(delta)
 
 
-## No Prólogo, o próximo cliente só entra quando o Tutorial pede.
+## No tutorial, o próximo cliente só entra quando o Tutorial pede.
 func _may_call_customer() -> bool:
 	return _tutorial == null or _tutorial.wants_customer()
 
@@ -394,7 +394,7 @@ func _customer_says(lines: Array[String], values: Dictionary = {}) -> void:
 		_customer_view.say(text)
 
 
-## No Prólogo quem fala é o Tutorial, então os recados soltos do chefe ficam de fora.
+## No tutorial quem fala é o Tutorial, então os recados soltos do chefe ficam de fora.
 func _boss_says(lines: Array[String], values: Dictionary = {}, kind := BossToast.Kind.INFO) -> void:
 	if day.tutorial:
 		return
@@ -403,7 +403,7 @@ func _boss_says(lines: Array[String], values: Dictionary = {}, kind := BossToast
 		_boss.say(text, kind)
 
 
-## Treino do banheiro no Prólogo: suja o banheiro sem ninguém ter errado.
+## Treino do banheiro no tutorial: suja o banheiro sem ninguém ter errado.
 func start_bathroom_drill() -> void:
 	_bathroom.set_customer_patience(-1.0)
 	_bathroom.start()
@@ -421,7 +421,7 @@ func _end_day() -> void:
 	var lines := _results.summary_lines(day.customer_count())
 	if day.tutorial:
 		GameSession.mark_prologue_done()
-		lines.append("O Prólogo é treino: o ganho não conta para a meta.")
+		lines.append("O Tutorial é treino: o ganho não conta para a meta.")
 		if day.next_day:
 			button_text = "Começar o " + day.next_day.display_title()
 	else:
@@ -438,7 +438,7 @@ func _on_next_day_pressed() -> void:
 		_end_screen.present(_week_cents() >= day.week_goal())
 
 
-## "Pular treino": conta o Prólogo como feito e vai direto para o dia seguinte.
+## "Pular treino": conta o tutorial como feito e vai direto para o dia seguinte.
 func _skip_prologue() -> void:
 	GameSession.mark_prologue_done()
 	GameSession.finish(day, 0)
@@ -451,7 +451,7 @@ func _leave_to_menu() -> void:
 	get_tree().change_scene_to_file(MENU_SCENE)
 
 
-## Dinheiro da semana até agora: dias anteriores mais o dia em andamento (o Prólogo não conta).
+## Dinheiro da semana até agora: dias anteriores mais o dia em andamento (o tutorial não conta).
 func _week_cents() -> int:
 	if day.tutorial:
 		return GameSession.banked_cents

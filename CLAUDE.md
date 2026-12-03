@@ -34,7 +34,9 @@ Ao salvar cenas/recursos novos o Godot gera ou troca `uid`; commite essas mudan�
   Foi dividido em partes (`scenes/checkout/`, `scenes/day/`, `scenes/bathroom/`, `scenes/ui/`);
   mantenha ele como orquestrador e ponha lógica nova na parte correspondente.
 - **`GameSession`** (`data/game_session.gd`, estático) guarda o dia atual e o dinheiro da semana
-  entre recargas da cena, e salva em `user://progresso.cfg` se o Prólogo já foi concluído.
+  entre recargas da cena, e salva em `user://progresso.cfg` se o tutorial já foi concluído.
+- **O tutorial** é o dia `data/days/prologue.tres` (os arquivos `prologue.tres`, `prologo_*.tres` e as
+  variáveis `skip_prologue` guardam o nome antigo, Prólogo; o nome que o jogador vê é "Tutorial").
 - **Chefe fala pelo `BossToast`** (`scenes/ui/boss_toast.gd`).
 
 ## Regra de design: uma mecânica por dia
@@ -44,7 +46,7 @@ tutorial já a mostre. Ordem atual:
 
 | Dia | Data no jogo | O que entra |
 |---|---|---|
-| Prólogo | 15/03 | Tutorial curto (`DayData.tutorial`): 2 clientes (cartão e dinheiro) e o banheiro; sem paciência, sem desconto, não conta para a meta; botão "Pular treino" |
+| Tutorial | 15/03 | Tutorial curto (`DayData.tutorial`): 2 clientes (cartão e dinheiro) e o banheiro; sem paciência, sem desconto, não conta para a meta; botão "Pular treino" |
 | Dia 1 | 16/03 | Caixa: escanear (soltar na sacola inicia o pagamento), receber (cartão ou dinheiro), troco. Sem documentos |
 | Dia 2 | 17/03 | Inspeção de documentos: foto, idade para bebida alcoólica |
 | Dia 3 | 18/03 | Mercadoria escondida: "Revistar a bolsa" (`DayData.search_enabled`, `CustomerData.hidden_items`) |
@@ -67,7 +69,7 @@ textos já foram multiplicados por 1,3 em relação à fonte antiga).
 3. O usuário testa e faz o merge. Ajuste pequeno vai direto na `main` só se ele autorizar.
 
 Histórico: PR #1 Dia 1 · #2 inspeção, Dias 1 e 2, menu, falas, sons, meta da semana, pausa ·
-#3 Prólogo com tutorial interativo · #4 Dia 1 sem documentos, inspeção só no Dia 2.
+#3 Tutorial interativo (então chamado de Prólogo) · #4 Dia 1 sem documentos, inspeção só no Dia 2.
 
 ## Próximo trabalho
 

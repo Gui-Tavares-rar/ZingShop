@@ -1,6 +1,6 @@
 # Plano do playtest (23/11/2026)
 
-Playtest da build com Prólogo, Dia 1 e Dia 2, feito pelos colegas na semana de 16/11/2026.
+Playtest da build com o Tutorial (então Prólogo), Dia 1 e Dia 2, feito pelos colegas na semana de 16/11/2026.
 
 ## O que apontaram
 
@@ -47,6 +47,6 @@ Marque `[x]` quando o PR for mesclado.
 
 ## Decisões em aberto (perguntar ao usuário)
 
-- Contador de erros atravessando os dias, ou permitir corrigir o troco como no Prólogo?
+- Contador de erros atravessando os dias, ou permitir corrigir o troco como no Tutorial?
 - O "TROCO ?" no monitor facilita demais?
 - Perguntar aos colegas se a confusão foi o gesto (segurar + scroll) ou a conta.

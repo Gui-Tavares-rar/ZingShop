@@ -17,7 +17,7 @@ customer = ExtResource("c_valdir")
 [resource]
 script = ExtResource("1_day")
 day_number = 0
-title = "Prólogo"
+title = "Tutorial"
 tutorial = true
 date_day = 15
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1")])

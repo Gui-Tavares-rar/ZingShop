@@ -2,8 +2,8 @@ class_name MainMenu
 extends Control
 
 ## Tela inicial: começa a semana de trabalho ou fecha o jogo.
-## Quem nunca jogou começa pelo Prólogo, o treinamento guiado. Quem já terminou o Prólogo vai
-## direto para o Dia 1, mas pode jogar o Prólogo de novo.
+## Quem nunca jogou começa pelo Tutorial, o treinamento guiado. Quem já terminou o Tutorial vai
+## direto para o Dia 1, mas pode jogar o Tutorial de novo.
 
 const GAME_SCENE := "res://scenes/main.tscn"
 

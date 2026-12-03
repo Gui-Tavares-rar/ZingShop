@@ -6,7 +6,7 @@ extends Resource
 @export var day_number: int = 1
 ## Nome do dia no HUD e no resumo. Vazio mostra "Dia N".
 @export var title: String = ""
-## Dia de treinamento (o Prólogo): o chefe guia o jogador passo a passo (ver Tutorial).
+## Dia de treinamento (o Tutorial): o chefe guia o jogador passo a passo (ver Tutorial).
 ## Ninguém perde a paciência, erros não descontam do salário e o ganho não conta para a meta.
 @export var tutorial: bool = false
 ## Data do dia no jogo; o jogador usa para calcular a idade nos documentos.
@@ -112,7 +112,7 @@ func week_goal() -> int:
 	return last.week_goal_cents
 
 
-## Ex.: "Prólogo" ou "Dia 1".
+## Ex.: "Tutorial" ou "Dia 1".
 func display_title() -> String:
 	return title if not title.is_empty() else "Dia %d" % day_number
 

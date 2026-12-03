@@ -2,7 +2,7 @@ class_name GameSession
 extends RefCounted
 
 ## Guarda em que dia da semana o jogador está, para a cena do dia poder ser recarregada.
-## Também lembra, entre uma vez e outra que o jogo é aberto, se o Prólogo já foi concluído.
+## Também lembra, entre uma vez e outra que o jogo é aberto, se o tutorial já foi concluído.
 
 const SAVE_PATH := "user://progresso.cfg"
 const SAVE_SECTION := "progresso"
@@ -13,7 +13,7 @@ const WRONG_CHANGE_BEFORE_HINT := 3
 static var _current_day: DayData
 ## Dinheiro ganho nos dias já terminados desta semana.
 static var banked_cents := 0
-## O próximo jogo começa direto no dia depois do Prólogo. O menu liga isso antes de começar.
+## O próximo jogo começa direto no dia depois do tutorial. O menu liga isso antes de começar.
 static var skip_prologue := false
 ## O jogador já viu a explicação completa do cartão da faxina nesta partida.
 static var bathroom_intro_seen := false
@@ -24,7 +24,7 @@ static var change_hint_pending := false
 
 
 ## Chamada pela cena do dia ao abrir: devolve o dia que deve ser jogado.
-## Na primeira vez usa o dia configurado na cena (o Prólogo), ou o seguinte se for para pular.
+## Na primeira vez usa o dia configurado na cena (o tutorial), ou o seguinte se for para pular.
 static func start(configured_day: DayData) -> DayData:
 	if _current_day == null:
 		_current_day = configured_day
@@ -68,7 +68,7 @@ static func reset() -> void:
 	change_hint_pending = false
 
 
-## O jogador já terminou o Prólogo alguma vez (fica salvo no computador).
+## O jogador já terminou o tutorial alguma vez (fica salvo no computador).
 static func is_prologue_done() -> bool:
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) != OK:
