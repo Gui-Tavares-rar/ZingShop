@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CustomerData" format=3]
+
+[ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
+[ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
+[ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
+[ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
+[ext_resource type="Resource" path="res://data/items/maca.tres" id="item_maca"]
+[ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
+[ext_resource type="Resource" path="res://data/items/peixe.tres" id="item_peixe"]
+[ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bright/bright.tres" id="voice"]
+
+[sub_resource type="Resource" id="Resource_identity"]
+script = ExtResource("3_identity")
+holder_name = "Tereza Gomes"
+birth_day = 4
+birth_month = 2
+birth_year = 1980
+
+[sub_resource type="Resource" id="Resource_q0"]
+script = ExtResource("4_question")
+prompt = "Tem mais alguma coisa na bolsa?"
+answer = "Na bolsa? Só minha carteira, pode confiar."
+
+[sub_resource type="Resource" id="Resource_q1"]
+script = ExtResource("4_question")
+prompt = "Qual o seu nome?"
+answer = "Tereza Gomes, como está no documento."
+
+[resource]
+script = ExtResource("1_customer")
+display_name = "Tereza"
+greeting = "Oi! Só vim buscar umas coisinhas."
+greeting_variants = Array[String](["Boa tarde! Vai ser rápido."])
+body_color = Color(0.9, 0.5, 0.7, 1)
+skin_color = Color(0.8784, 0.6745, 0.4118, 1)
+hair_color = Color(0.3529, 0.2196, 0.1451, 1)
+hair_style = 2
+items = Array[ExtResource("2_item")]([ExtResource("item_maca"), ExtResource("item_maca"), ExtResource("item_ovos")])
+hidden_items = Array[ExtResource("2_item")]([ExtResource("item_peixe")])
+voice = ExtResource("voice")
+voice_pitch = 1.05
+id_card = SubResource("Resource_identity")
+problems = Array[int]([1])
+questions = Array[ExtResource("4_question")]([SubResource("Resource_q0"), SubResource("Resource_q1")])

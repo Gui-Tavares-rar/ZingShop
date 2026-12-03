@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CustomerData" format=3]
+
+[ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
+[ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
+[ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
+[ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
+[ext_resource type="Resource" path="res://data/items/cenoura.tres" id="item_cenoura"]
+[ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
+[ext_resource type="Resource" path="res://addons/dialogue_blips/voices/calm/calm.tres" id="voice"]
+
+[sub_resource type="Resource" id="Resource_identity"]
+script = ExtResource("3_identity")
+holder_name = "Paulo Neves"
+birth_day = 10
+birth_month = 7
+birth_year = 1975
+
+[sub_resource type="Resource" id="Resource_q0"]
+script = ExtResource("4_question")
+prompt = "Está nervoso?"
+answer = "É que tô atrasado pra buscar minha filha na escola."
+
+[sub_resource type="Resource" id="Resource_q1"]
+script = ExtResource("4_question")
+prompt = "O que tem na bolsa?"
+answer = "Só o lanche dela e a mochila. Pode olhar!"
+
+[resource]
+script = ExtResource("1_customer")
+display_name = "Paulo"
+greeting = "Hum... boa tarde. (olha para os lados)"
+greeting_variants = Array[String](["Boa tarde. Vim rapidinho."])
+body_color = Color(0.6, 0.6, 0.7, 1)
+skin_color = Color(0.949, 0.7686, 0.6275, 1)
+hair_color = Color(0.5412, 0.5412, 0.5725, 1)
+hair_style = 0
+items = Array[ExtResource("2_item")]([ExtResource("item_ovos"), ExtResource("item_ovos"), ExtResource("item_cenoura")])
+voice = ExtResource("voice")
+voice_pitch = 0.85
+id_card = SubResource("Resource_identity")
+questions = Array[ExtResource("4_question")]([SubResource("Resource_q0"), SubResource("Resource_q1")])

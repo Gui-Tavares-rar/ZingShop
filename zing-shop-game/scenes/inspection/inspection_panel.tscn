@@ -203,6 +203,28 @@ layout_mode = 2
 text = "-"
 autowrap_mode = 3
 
+[node name="BagTitle" type="Label" parent="Row/QuestionColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+text = "NA BOLSA"
+
+[node name="BagRow" type="HBoxContainer" parent="Row/QuestionColumn"]
+layout_mode = 2
+
+[node name="BagLabel" type="Label" parent="Row/QuestionColumn/BagRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ainda não revistada."
+autowrap_mode = 3
+
+[node name="SearchButton" type="Button" parent="Row/QuestionColumn/BagRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Revistar a bolsa"
+
 [node name="QuestionsTitle" type="Label" parent="Row/QuestionColumn"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)

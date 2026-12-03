@@ -35,6 +35,8 @@ var _patience_left := 0.0
 var _patience_total := 1.0
 ## O cliente do caixa já reclamou da demora (uma vez só, no ponto de cada pressa).
 var _complained := false
+## Segundos extras de paciência para o próximo cliente (bônus de quem foi atendido depressa).
+var _bonus_seconds := 0.0
 ## Erro de decisão ao atender (aviso e motivo), cobrado só quando o atendimento termina.
 var _pending_mistake := {}
 var _bathroom_meter := 0.0
@@ -64,6 +66,8 @@ func _ready() -> void:
 	_inspection.serve_chosen.connect(_on_serve_chosen)
 	_inspection.security_called.connect(_on_security_called)
 	_inspection.document_requested.connect(_on_document_requested)
+	_inspection.bag_searched.connect(_on_bag_searched)
+	_checkout.card_declined.connect(_on_card_declined)
 	_checkout.payment_started.connect(_on_payment_started)
 	_checkout.sale_finished.connect(_on_sale_finished)
 	_bathroom.cleaned.connect(_on_bathroom_cleaned)
@@ -77,6 +81,7 @@ func _ready() -> void:
 	if day.tutorial:
 		_checkout.retry_wrong_change = true
 		_boss.hide()
+		_tutorial.skipped.connect(_skip_prologue)
 		_tutorial.begin(self, day)
 	else:
 		_tutorial.queue_free()
@@ -147,14 +152,17 @@ func _complain_if_impatient(ratio: float) -> void:
 func _call_next_customer() -> void:
 	_current = _queue.next()
 	_bell_sound.play()
-	_patience_total = day.patience_for(_current)
+	_patience_total = day.patience_for(_current) + _bonus_seconds
 	_patience_left = _patience_total
 	_complained = false
 	_customer_view.present(_current)
 	_customer_view.set_patience(1.0)
-	_customer_view.say(_current.greeting)
+	_customer_view.say(_current.pick_greeting())
+	if _bonus_seconds > 0.0:
+		_customer_view.show_bonus_time(_bonus_seconds)
+		_bonus_seconds = 0.0
 	if day.inspection_enabled:
-		_inspection.open(_current, day.today_text())
+		_inspection.open(_current, day.today_text(), day.search_cost_seconds if day.search_enabled else 0.0)
 		_state = State.INSPECTING
 	else:
 		_start_serving()
@@ -166,8 +174,25 @@ func _start_serving() -> void:
 	_state = State.SERVING
 
 
+## A resposta custa paciência; pergunta fútil ainda irrita o cliente.
 func _on_question_asked(question: Question) -> void:
 	_customer_view.say(question.answer)
+	if day.tutorial:
+		return
+	_patience_left = maxf(_patience_left - question.cost_seconds, 0.0)
+	if question.annoying:
+		_customer_view.set_mood(PersonFigure.Mood.ANGRY)
+
+
+## Revistar a bolsa custa paciência; o cliente reage conforme tinha algo escondido ou não.
+func _on_bag_searched() -> void:
+	if not day.tutorial:
+		_patience_left = maxf(_patience_left - day.search_cost_seconds, 0.0)
+	if _current.hidden_items.is_empty():
+		_customer_view.set_mood(PersonFigure.Mood.ANGRY)
+		_customer_says(dialogues.customer_searched_innocent)
+	else:
+		_customer_says(dialogues.customer_searched_caught)
 
 
 func _on_document_requested() -> void:
@@ -246,12 +271,20 @@ func _settle_service(message: String, bathroom_amount: float, reason: String = "
 
 
 func _on_payment_started() -> void:
-	match _current.payment_method:
-		CustomerData.PaymentMethod.CARD:
-			_customer_says(dialogues.customer_pays_card)
-		CustomerData.PaymentMethod.CASH:
-			_customer_says(dialogues.customer_pays_cash, {"cash": Money.format(_current.cash_given_cents)})
-			_offer_change_hint()
+	if not _checkout.is_paying_cash():
+		_customer_says(dialogues.customer_pays_card)
+		return
+	_customer_says(dialogues.customer_pays_cash, {"cash": Money.format(_checkout.get_received_cents())})
+	if day.show_change_amount:
+		_checkout.reveal_change()
+	else:
+		_offer_change_hint()
+
+
+## O cartão foi recusado: o cliente reclama e troca para dinheiro (o Checkout cuida do resto).
+func _on_card_declined() -> void:
+	_customer_view.set_mood(PersonFigure.Mood.ANGRY)
+	_customer_says(dialogues.customer_card_declined)
 
 
 ## Depois de erros seguidos de troco, mostra o valor no monitor e o chefe explica a conta.
@@ -259,10 +292,11 @@ func _offer_change_hint() -> void:
 	if day.tutorial or not GameSession.take_change_hint():
 		return
 	_checkout.reveal_change()
-	var change := _current.cash_given_cents - _current.get_total_cents()
+	var received := _checkout.get_received_cents()
+	var change := received - _current.get_total_cents()
 	_boss_says(dialogues.boss_change_hint, {
 		"change": Money.format(change),
-		"received": Money.format(_current.cash_given_cents),
+		"received": Money.format(received),
 		"total": Money.format(_current.get_total_cents()),
 	})
 
@@ -275,17 +309,21 @@ func _tip_for_current(correct: bool) -> int:
 
 
 func _on_sale_finished(correct: bool, given_cents: int, expected_cents: int) -> void:
-	if _current.payment_method == CustomerData.PaymentMethod.CASH and not day.tutorial:
+	var paid_cash := _checkout.is_paying_cash()
+	if paid_cash and not day.tutorial:
 		GameSession.register_cash_change(correct)
 	_results.add_sale(_current.get_total_cents(), day.commission_rate)
 	var tip := _tip_for_current(correct)
 	_customer_view.set_mood(PersonFigure.Mood.HAPPY if correct else PersonFigure.Mood.ANGRY)
-	if _current.payment_method == CustomerData.PaymentMethod.CARD:
+	if not paid_cash:
 		_customer_says(dialogues.customer_thanks_card)
 	elif correct:
 		_customer_says(dialogues.customer_thanks_cash)
 	else:
 		_customer_says(dialogues.customer_change_short if given_cents < expected_cents else dialogues.customer_change_wrong)
+	if correct and not day.tutorial and day.fast_service_ratio > 0.0 and day.fast_service_bonus_seconds > 0.0 \
+			and _patience_left / _patience_total >= day.fast_service_ratio:
+		_bonus_seconds = day.fast_service_bonus_seconds
 	if tip > 0:
 		_results.add_tip(tip)
 		_hud.show_bonus(tip)
@@ -398,6 +436,13 @@ func _on_next_day_pressed() -> void:
 	else:
 		_day_summary.hide()
 		_end_screen.present(_week_cents() >= day.week_goal())
+
+
+## "Pular treino": conta o Prólogo como feito e vai direto para o dia seguinte.
+func _skip_prologue() -> void:
+	GameSession.mark_prologue_done()
+	GameSession.finish(day, 0)
+	get_tree().reload_current_scene()
 
 
 func _leave_to_menu() -> void:

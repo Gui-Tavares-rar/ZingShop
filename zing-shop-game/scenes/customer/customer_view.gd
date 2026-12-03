@@ -15,6 +15,8 @@ const COMMA_PAUSE := 0.12
 const STOP_PAUSE := 0.3
 ## Blips se sobrepõem na velocidade de digitação, então tocam em players alternados.
 const BLIP_PLAYER_COUNT := 4
+const FLOATING_TEXT := preload("res://scenes/ui/floating_text.tscn")
+const BONUS_COLOR := Color("7dffa8")
 
 var _patience_fill := StyleBoxFlat.new()
 var _fade_tween: Tween
@@ -73,6 +75,14 @@ func present(customer: CustomerData) -> void:
 	show()
 	modulate.a = 0.0
 	_restart_fade().tween_property(self, "modulate:a", 1.0, 0.25)
+
+
+## "+5 s" caindo perto da barra de paciência: este cliente chegou com tempo extra.
+func show_bonus_time(seconds: float) -> void:
+	var floating: FloatingText = FLOATING_TEXT.instantiate()
+	add_child(floating)
+	floating.position = Vector2(44.0, 0.0)
+	floating.begin("+%d s de bônus" % roundi(seconds), BONUS_COLOR)
 
 
 ## De onde o cliente arremessa os itens.

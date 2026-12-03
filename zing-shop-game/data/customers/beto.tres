@@ -10,6 +10,7 @@
 script = ExtResource("1_customer")
 display_name = "Beto"
 greeting = "Opa."
+greeting_variants = Array[String](["E aí! Vamos que eu tô atrasado.", "Opa, só passar aí rapidinho!"])
 body_color = Color(0.27450982, 0.76862746, 0.43137255, 1)
 skin_color = Color(0.5529, 0.3333, 0.1412, 1)
 hair_color = Color(0.1098, 0.06275, 0.1882, 1)

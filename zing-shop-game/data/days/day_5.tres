@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="DayData" format=3]
+
+[ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
+[ext_resource type="Script" path="res://data/customer_arrival.gd" id="2_arrival"]
+[ext_resource type="Resource" path="res://data/customers/beto.tres" id="c_beto"]
+[ext_resource type="Resource" path="res://data/customers/bruno.tres" id="c_bruno"]
+[ext_resource type="Resource" path="res://data/customers/carla.tres" id="c_carla"]
+[ext_resource type="Resource" path="res://data/customers/helena.tres" id="c_helena"]
+[ext_resource type="Resource" path="res://data/customers/marcos.tres" id="c_marcos"]
+[ext_resource type="Resource" path="res://data/customers/mariana.tres" id="c_mariana"]
+[ext_resource type="Resource" path="res://data/customers/otavio.tres" id="c_otavio"]
+[ext_resource type="Resource" path="res://data/customers/rogerio.tres" id="c_rogerio"]
+[ext_resource type="Resource" path="res://data/customers/sandra.tres" id="c_sandra"]
+[ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
+[ext_resource type="Resource" path="res://data/customers/tereza.tres" id="c_tereza"]
+[ext_resource type="Resource" path="res://data/customers/valeria.tres" id="c_valeria"]
+
+[sub_resource type="Resource" id="Resource_arrival0"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_beto")
+
+[sub_resource type="Resource" id="Resource_arrival1"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_tereza")
+arrival_time = 9.0
+
+[sub_resource type="Resource" id="Resource_arrival2"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_valeria")
+arrival_time = 18.0
+
+[sub_resource type="Resource" id="Resource_arrival3"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_rogerio")
+arrival_time = 27.0
+
+[sub_resource type="Resource" id="Resource_arrival4"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_seu_jorge")
+arrival_time = 36.0
+
+[sub_resource type="Resource" id="Resource_arrival5"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_otavio")
+arrival_time = 45.0
+
+[sub_resource type="Resource" id="Resource_arrival6"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_bruno")
+arrival_time = 54.0
+
+[sub_resource type="Resource" id="Resource_arrival7"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_sandra")
+arrival_time = 63.0
+
+[sub_resource type="Resource" id="Resource_arrival8"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_helena")
+arrival_time = 72.0
+
+[sub_resource type="Resource" id="Resource_arrival9"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_marcos")
+arrival_time = 81.0
+
+[sub_resource type="Resource" id="Resource_arrival10"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_mariana")
+arrival_time = 90.0
+
+[sub_resource type="Resource" id="Resource_arrival11"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_carla")
+arrival_time = 99.0
+
+[resource]
+script = ExtResource("1_day")
+day_number = 5
+date_day = 20
+arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9"), SubResource("Resource_arrival10"), SubResource("Resource_arrival11")])
+week_goal_cents = 20000
+boss_intro = "Sexta-feira! Movimento forte e o caixa não mostra mais o troco: você calcula. Junte o aluguel hoje!"
+patience_multiplier = 1.5
+show_change_amount = false
+inspection_enabled = true
+active_rules = Array[int]([0, 1])
+verify_age_for_alcohol = true
+search_enabled = true
