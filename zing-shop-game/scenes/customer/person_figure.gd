@@ -18,6 +18,7 @@ const HAIRS := {
 	CustomerData.HairStyle.SHORT: preload("res://assets/characters/hair_short.png"),
 	CustomerData.HairStyle.LONG: preload("res://assets/characters/hair_long.png"),
 	CustomerData.HairStyle.BUN: preload("res://assets/characters/hair_bun.png"),
+	CustomerData.HairStyle.ANTENNA: preload("res://assets/characters/hair_antenna.png"),
 }
 
 @export var body_color: Color = Color("8f6ae6"):

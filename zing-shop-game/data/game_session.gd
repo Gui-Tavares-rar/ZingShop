@@ -9,6 +9,8 @@ const SAVE_SECTION := "progresso"
 const SAVE_TUTORIAL_KEY := "tutorial_concluido"
 ## Nome antigo da chave (quando o tutorial se chamava Prólogo): quem já tinha concluído continua valendo.
 const SAVE_OLD_TUTORIAL_KEY := "prologo_concluido"
+const SAVE_OPTIONS_SECTION := "opcoes"
+const SAVE_CHANGE_ASSIST_KEY := "ajuda_troco"
 ## Erros de troco seguidos que ativam a dica.
 const WRONG_CHANGE_BEFORE_HINT := 3
 
@@ -58,6 +60,30 @@ static func take_change_hint() -> bool:
 	var pending := change_hint_pending
 	change_hint_pending = false
 	return pending
+
+
+## Ajuda do troco (tecla T): o caixa mostra quanto falta (ou sobra) na mesa de troco. Fica desligada
+## por padrão, é uma opção do jogador e continua salva entre uma vez e outra que o jogo é aberto.
+static var _change_assist := false
+static var _change_assist_loaded := false
+
+
+static func is_change_assist_on() -> bool:
+	if not _change_assist_loaded:
+		var config := ConfigFile.new()
+		if config.load(SAVE_PATH) == OK:
+			_change_assist = config.get_value(SAVE_OPTIONS_SECTION, SAVE_CHANGE_ASSIST_KEY, false)
+		_change_assist_loaded = true
+	return _change_assist
+
+
+static func set_change_assist(on: bool) -> void:
+	_change_assist = on
+	_change_assist_loaded = true
+	var config := ConfigFile.new()
+	config.load(SAVE_PATH)
+	config.set_value(SAVE_OPTIONS_SECTION, SAVE_CHANGE_ASSIST_KEY, on)
+	config.save(SAVE_PATH)
 
 
 ## Novo jogo: esquece o progresso da semana e volta ao dia configurado na cena.

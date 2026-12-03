@@ -31,3 +31,4 @@ customer_tip = Array[String](["Valeu pela rapidez! Fica com {tip} de gorjeta.", 
 customer_searched_innocent = Array[String](["Ei! Eu não tenho nada a esconder, que falta de respeito!", "Revistar minha bolsa?! Que absurdo!", "Pode olhar, mas isso é um constrangimento."])
 customer_searched_caught = Array[String](["Ah... isso aí eu ia pagar depois, juro!", "Eu... esqueci que estava aí dentro.", "Não é o que parece!"])
 customer_card_declined = Array[String](["Ué, o cartão não passou! Vou pagar em dinheiro.", "Recusou? Deve ser a máquina. Pago em dinheiro então.", "Poxa, estourou o limite... Tenho dinheiro aqui."])
+customer_adds_more = Array[String](["Ah, esqueci uma coisinha!", "Peraí, só mais isso aqui!", "Ih, lembrei de mais uma!", "Um minutinho, já volto com mais!", "Ops... mais um pouquinho, filho!", "Falta só isso... e mais isso."])

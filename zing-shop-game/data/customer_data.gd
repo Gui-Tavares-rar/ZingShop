@@ -8,10 +8,10 @@ enum PaymentMethod { CARD, CASH }
 ## Quanta pressa o cliente tem. Define a paciência dele no caixa (ver DayData).
 enum Haste { CALMO, NORMAL, APRESSADO }
 ## Penteado do boneco. O jogador reconhece o cliente (e a foto do documento) pelo rosto.
-enum HairStyle { NONE, SHORT, LONG, BUN }
+enum HairStyle { NONE, SHORT, LONG, BUN, ANTENNA }
 ## Problemas que um cliente pode ter. O dia decide quais deles o jogador deve barrar
-## (ver DayData.active_rules).
-enum Problem { FAKE_ID, HIDDEN_ITEM }
+## (ver DayData.active_rules), menos ALIEN: alienígena é sempre caso de segurança.
+enum Problem { FAKE_ID, HIDDEN_ITEM, ALIEN }
 
 @export var display_name: String = ""
 @export_multiline var greeting: String = "Boa tarde!"
@@ -24,6 +24,10 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 @export var hair_color: Color = Color("5a3825")
 @export var hair_style: HairStyle = HairStyle.SHORT
 @export var items: Array[ItemData] = []
+## Itens que o cliente só põe na mesa depois que o jogador já passou tudo (de `late_wave_size` em
+## `late_wave_size`): "ah, esqueci uma coisinha!", sem parar. Contam no total da compra.
+@export var late_items: Array[ItemData] = []
+@export_range(1, 6) var late_wave_size: int = 2
 
 @export_group("Pagamento")
 @export var payment_method: PaymentMethod = PaymentMethod.CARD
@@ -51,6 +55,10 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 ## Itens que o cliente esconde na bolsa e não pôs no carrinho. O jogador só descobre ao revistar
 ## (DayData.search_enabled). Quem esconde algo deve ter HIDDEN_ITEM em `problems`.
 @export var hidden_items: Array[ItemData] = []
+## Fala quando é levado pelo segurança (sem isso, usa as falas genéricas do dialogues.tres).
+@export var removed_lines: Array[String] = []
+## Comentário do chefe quando o jogador barra este cliente com razão (idem).
+@export var praise_lines: Array[String] = []
 ## Perguntas que o jogador pode fazer a este cliente.
 @export var questions: Array[Question] = []
 ## Problemas reais deste cliente. O jogador só descobre investigando.
@@ -60,6 +68,8 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 func get_total_cents() -> int:
 	var total := 0
 	for item in items:
+		total += item.price_cents
+	for item in late_items:
 		total += item.price_cents
 	return total
 
@@ -74,7 +84,7 @@ func buys_alcohol() -> bool:
 ## O cliente tem algum problema que as regras do dia mandam barrar?
 func has_violation(active_rules: Array[Problem]) -> bool:
 	for problem in problems:
-		if problem in active_rules:
+		if problem == Problem.ALIEN or problem in active_rules:
 			return true
 	return false
 

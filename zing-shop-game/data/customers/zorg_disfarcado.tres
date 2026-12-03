@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CustomerData" format=3]
+
+[ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
+[ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
+[ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
+[ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
+[ext_resource type="Resource" path="res://data/items/lampada.tres" id="item_lampada"]
+[ext_resource type="Resource" path="res://data/items/pato_polvo.tres" id="item_pato_polvo"]
+[ext_resource type="Resource" path="res://data/items/pilhas.tres" id="item_pilhas"]
+[ext_resource type="Resource" path="res://data/items/sabonete.tres" id="item_sabonete"]
+[ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bit/bit.tres" id="voice"]
+
+[sub_resource type="Resource" id="Resource_identity"]
+script = ExtResource("3_identity")
+holder_name = "Humberto Terráqueo Comum"
+birth_day = 15
+birth_month = 4
+birth_year = 1985
+
+[sub_resource type="Resource" id="Resource_q0"]
+script = ExtResource("4_question")
+prompt = "O que você vai fazer com isso?"
+answer = "Comer, é claro! Pilhas ao molho de pato, lâmpada de sobremesa e sabonete para empurrar. Os humanos fazem assim, né?"
+
+[sub_resource type="Resource" id="Resource_q1"]
+script = ExtResource("4_question")
+prompt = "Qual o seu nome?"
+answer = "Humberto. Humberto Terráqueo. Muito humano, muito Humberto."
+
+[sub_resource type="Resource" id="Resource_q2"]
+script = ExtResource("4_question")
+prompt = "Está tudo bem?"
+answer = "Tudo ótimo! Minha pele está dentro do prazo de validade."
+
+[resource]
+script = ExtResource("1_customer")
+display_name = "Humberto"
+greeting = "Saudações, colega humano! Eu também tenho dois braços. Que coincidência, hein?"
+greeting_variants = Array[String](["Bom dia, boa tarde e boa noite, tudo ao mesmo tempo!", "Eu adoro a atividade humana de... comprar. Hehe.", "Olá, semelhante! Como vai a sua carcaça?"])
+body_color = Color(0.55, 0.4, 0.25, 1)
+skin_color = Color(0.95, 0.78, 0.64, 1)
+hair_color = Color(0.36, 0.22, 0.14, 1)
+hair_style = 1
+items = Array[ExtResource("2_item")]([ExtResource("item_pilhas"), ExtResource("item_pato_polvo"), ExtResource("item_lampada"), ExtResource("item_sabonete")])
+voice = ExtResource("voice")
+voice_pitch = 1.5
+id_card = SubResource("Resource_identity")
+problems = Array[int]([2])
+removed_lines = Array[String](["Ei! Um humano normal sendo preso! Que injustiça, colega humano!", "Isso é um absurdo! Eu estava só comprando... digo, comendo... digo, passeando!"])
+praise_lines = Array[String](["Pilhas, pato de borracha e lâmpada \"pra comer\"? Esse aí não era humano. Bom olho!", "Esse \"Humberto\" tinha cara de coisa de outro planeta. Boa decisão!"])
+questions = Array[ExtResource("4_question")]([SubResource("Resource_q0"), SubResource("Resource_q1"), SubResource("Resource_q2")])

@@ -10,6 +10,7 @@ var _total_cents := 0
 @onready var _total_label: Label = %TotalLabel
 @onready var _received_label: Label = %ReceivedLabel
 @onready var _change_label: Label = %ChangeLabel
+@onready var _missing_label: Label = %MissingLabel
 @onready var _status_label: Label = %StatusLabel
 
 
@@ -24,6 +25,7 @@ func reset(status: String = "Aguardando cliente...") -> void:
 	_total_label.text = "TOTAL  " + Money.format(0)
 	_received_label.hide()
 	_change_label.hide()
+	_missing_label.hide()
 	_status_label.text = status
 
 
@@ -47,6 +49,21 @@ func show_received(cents: int) -> void:
 	_received_label.show()
 	_change_label.text = "TROCO  ?"
 	_change_label.show()
+
+
+## Ajuda do troco: quanto falta (positivo), sobra (negativo) ou já está certo (zero) na mesa.
+func show_missing(cents: int) -> void:
+	if cents > 0:
+		_missing_label.text = "FALTAM  " + Money.format(cents)
+	elif cents < 0:
+		_missing_label.text = "SOBRAM  " + Money.format(-cents)
+	else:
+		_missing_label.text = "TROCO CERTO!"
+	_missing_label.show()
+
+
+func hide_missing() -> void:
+	_missing_label.hide()
 
 
 ## Dica: escreve o valor do troco no lugar do "?".

@@ -76,6 +76,14 @@ func _show_floating(message: String, color: Color) -> void:
 	floating.tree_exited.connect(func() -> void: _penalties_showing -= 1)
 
 
+## Aviso curto no alto da tela (ex.: "Ajuda do troco: ligada").
+func show_notice(message: String) -> void:
+	var floating: FloatingText = FLOATING_TEXT.instantiate()
+	_float_layer.add_child(floating)
+	floating.position = _float_layer.get_global_transform().affine_inverse() * Vector2(470.0, 52.0)
+	floating.begin(message, Color.WHITE)
+
+
 func _blink_bathroom_meter() -> void:
 	if _blink_tween:
 		_blink_tween.kill()
