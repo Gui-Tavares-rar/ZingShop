@@ -38,7 +38,7 @@ Marque `[x]` quando o PR for mesclado.
   clientes em dinheiro, Dia 2 tem 5). Ao chegar a 3, o próximo cliente em dinheiro mostra o troco
   no monitor e o chefe fala o valor; o contador zera.
 
-### [ ] 4. `feat/pressa-clientes` (item 3)
+### [x] 4. `feat/pressa-clientes` (item 3)
 
 - `enum Haste {CALMO, NORMAL, APRESSADO}` em `CustomerData` (~35 / 22 / 12 s de paciência).
 - Ícone na fila e no cliente; fala própria por pressa; apressado fica nervoso cedo.
