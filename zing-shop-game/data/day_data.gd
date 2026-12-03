@@ -31,9 +31,17 @@ extends Resource
 @export var week_goal_cents: int = 8000
 
 @export_group("Tempo")
+## Segundos de paciência de um cliente calmo, normal e apressado (antes do multiplicador do dia).
+@export var calm_seconds: float = 35.0
+@export var normal_seconds: float = 22.0
+@export var hurried_seconds: float = 12.0
 ## Multiplica a paciência de todos os clientes do dia. Abaixo de 1 os clientes desistem
 ## mais rápido; acima de 1, aguentam mais.
 @export_range(0.25, 3.0, 0.05) var patience_multiplier: float = 1.0
+## Gorjeta de quem é apressado e foi atendido (e pago certo) com pelo menos esta fração da
+## paciência ainda sobrando. Zero desliga a gorjeta.
+@export var hurried_tip_cents: int = 50
+@export_range(0.0, 1.0, 0.05) var tip_patience_ratio: float = 0.5
 
 @export_group("Inspeção")
 ## Liga a fase de inspeção: antes de escanear, o jogador conversa com o cliente,
@@ -69,7 +77,15 @@ func should_bar(customer: CustomerData) -> bool:
 
 ## Segundos que o cliente aguenta no caixa neste dia.
 func patience_for(customer: CustomerData) -> float:
-	return customer.patience_seconds * patience_multiplier
+	var seconds: float
+	match customer.haste:
+		CustomerData.Haste.CALMO:
+			seconds = calm_seconds
+		CustomerData.Haste.APRESSADO:
+			seconds = hurried_seconds
+		_:
+			seconds = normal_seconds
+	return seconds * patience_multiplier
 
 
 ## A meta da semana, que fica configurada no último dia da sequência.

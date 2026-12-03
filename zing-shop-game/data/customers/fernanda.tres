@@ -26,7 +26,6 @@ display_name = "Fernanda"
 greeting = "Oi! Vim buscar umas geladas pro churrasco."
 body_color = Color(0.9, 0.4, 0.5, 1)
 items = Array[ExtResource("2_item")]([ExtResource("item_cerveja"), ExtResource("item_cerveja"), ExtResource("item_maca")])
-patience_seconds = 20.0
 voice = ExtResource("voice")
 voice_pitch = 1.25
 id_card = SubResource("Resource_identity")

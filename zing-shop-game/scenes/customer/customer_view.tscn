@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/customer/customer_view.gd" id="1_view"]
 [ext_resource type="Script" path="res://scenes/customer/person_figure.gd" id="2_figure"]
+[ext_resource type="PackedScene" path="res://scenes/customer/haste_badge.tscn" id="3_badge"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_patience_bg"]
 bg_color = Color(0.11, 0.063, 0.188, 1)
@@ -67,6 +68,18 @@ offset_bottom = 360.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="BadgeSlot" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 150.0
+offset_right = 190.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="HasteBadge" parent="BadgeSlot" instance=ExtResource("3_badge")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="Speech" type="PanelContainer" parent="."]
 unique_name_in_owner = true
