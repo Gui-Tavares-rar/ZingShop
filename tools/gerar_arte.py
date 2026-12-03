@@ -312,7 +312,7 @@ def make_hair(style):
     return outline_pass(img)
 
 
-def make_face(mood):
+def make_face(mood, smile="gentle"):
     img = canvas(W, H)
     dark = OUTLINE
     # Olhos.
@@ -323,10 +323,28 @@ def make_face(mood):
         for ex in (12, 22):
             put(img, ex, 14, dark)
             put(img, ex + 1, 14, dark)
-        for x, y in ((13, 22), (14, 23), (15, 23), (16, 23), (17, 23), (18, 23), (19, 23), (20, 22), (21, 21)):
-            put(img, x, y, dark)
-        for x, y in ((14, 22), (19, 22), (20, 21)):
-            put(img, x, y, (255, 150, 150, 255))
+        blush = (255, 150, 150, 255)
+        if smile == "smirk":
+            # De canto: assimétrico de propósito (o canto direito sobe mais).
+            for x, y in ((13, 22), (14, 23), (15, 23), (16, 23), (17, 23), (18, 23), (19, 23), (20, 22), (21, 21)):
+                put(img, x, y, dark)
+            for x, y in ((14, 22), (19, 22), (20, 21)):
+                put(img, x, y, blush)
+        elif smile == "grin":
+            # Sorrisão com dentes, simétrico em torno do eixo do rosto (entre x=17 e x=18).
+            rect(img, 13, 21, 22, 21, dark)
+            put(img, 14, 22, dark)
+            put(img, 21, 22, dark)
+            rect(img, 15, 22, 20, 22, (255, 255, 255, 255))
+            rect(img, 15, 23, 20, 23, dark)
+            for x, y in ((11, 20), (12, 20), (23, 20), (24, 20)):
+                put(img, x, y, blush)
+        else:
+            # Sorriso delicado, simétrico, com as bochechas coradas dos dois lados.
+            for x, y in ((13, 21), (14, 22), (15, 22), (16, 23), (17, 23), (18, 23), (19, 23), (20, 22), (21, 22), (22, 21)):
+                put(img, x, y, dark)
+            for x, y in ((11, 20), (12, 20), (23, 20), (24, 20)):
+                put(img, x, y, blush)
     elif mood == "nervous":
         # Olhos arregalados espiando para o lado, sobrancelhas preocupadas e boca tremida.
         for ex in (12, 22):
@@ -467,6 +485,9 @@ def main():
         save(make_hair(style), ROOT / "characters" / f"hair_{style}.png")
     for mood in ("neutral", "happy", "angry", "nervous"):
         save(make_face(mood), ROOT / "characters" / f"face_{mood}.png")
+    # Variações do rosto feliz (o `face_happy.png` é o sorriso delicado).
+    for smile in ("grin", "smirk"):
+        save(make_face("happy", smile), ROOT / "characters" / f"face_happy_{smile}.png")
     beer = make_beer_can()
     if beer is not None:
         save(beer, ROOT / "items" / "beer_can.png")

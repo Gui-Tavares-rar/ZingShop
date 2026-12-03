@@ -9,6 +9,9 @@ enum PaymentMethod { CARD, CASH }
 enum Haste { CALMO, NORMAL, APRESSADO }
 ## Penteado do boneco. O jogador reconhece o cliente (e a foto do documento) pelo rosto.
 enum HairStyle { NONE, SHORT, LONG, BUN, ANTENNA }
+## Sorriso do boneco quando está feliz: delicado (simétrico), sorrisão com dentes ou de canto (assimétrico).
+## AUTO sorteia um deles pelo nome do cliente, sempre o mesmo para a mesma pessoa.
+enum Smile { AUTO, GENTLE, GRIN, SMIRK }
 ## Problemas que um cliente pode ter. O dia decide quais deles o jogador deve barrar
 ## (ver DayData.active_rules), menos ALIEN: alienígena é sempre caso de segurança.
 enum Problem { FAKE_ID, HIDDEN_ITEM, ALIEN }
@@ -23,6 +26,7 @@ enum Problem { FAKE_ID, HIDDEN_ITEM, ALIEN }
 @export var skin_color: Color = Color("f2c4a0")
 @export var hair_color: Color = Color("5a3825")
 @export var hair_style: HairStyle = HairStyle.SHORT
+@export var smile: Smile = Smile.AUTO
 @export var items: Array[ItemData] = []
 ## Itens que o cliente só põe na mesa depois que o jogador já passou tudo (de `late_wave_size` em
 ## `late_wave_size`): "ah, esqueci uma coisinha!", sem parar. Contam no total da compra.
@@ -93,6 +97,17 @@ func has_violation(active_rules: Array[Problem]) -> bool:
 
 
 ## O cliente aparece nervoso (treme e transpira)? Sim se esconde itens ou se `nervous` estiver ligado.
+## O sorriso que o boneco usa: o escolhido, ou (em AUTO) um que depende do nome, para o cliente
+## sorrir sempre do mesmo jeito.
+func smile_style() -> Smile:
+	if smile != Smile.AUTO:
+		return smile
+	var sum := 0
+	for i in display_name.length():
+		sum += display_name.unicode_at(i)
+	return (sum % 3 + 1) as Smile
+
+
 func shows_nervousness() -> bool:
 	return nervous or not hidden_items.is_empty()
 
