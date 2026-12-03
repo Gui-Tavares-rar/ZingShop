@@ -29,7 +29,6 @@ body_color = Color(0.6, 0.35, 0.8, 1)
 items = Array[ExtResource("2_item")]([ExtResource("item_cerveja"), ExtResource("item_peixe"), ExtResource("item_maca")])
 payment_method = 1
 cash_given_cents = 5000
-patience_seconds = 20.0
 voice = ExtResource("voice")
 id_card = SubResource("Resource_identity")
 hands_over_id = false

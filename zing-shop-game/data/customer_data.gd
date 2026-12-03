@@ -5,6 +5,8 @@ extends Resource
 ## Cada cliente fica no seu próprio arquivo em data/customers/ e é usado pelos dias.
 
 enum PaymentMethod { CARD, CASH }
+## Quanta pressa o cliente tem. Define a paciência dele no caixa (ver DayData).
+enum Haste { CALMO, NORMAL, APRESSADO }
 ## Problemas que um cliente pode ter. O dia decide quais deles o jogador deve barrar
 ## (ver DayData.active_rules).
 enum Problem { FAKE_ID, HIDDEN_ITEM }
@@ -23,9 +25,9 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 @export var cash_given_cents: int = 0
 
 @export_group("Tempo")
-## Segundos que o cliente aguenta no caixa antes de desistir (multiplicado pela
-## paciência do dia, ver DayData.patience_multiplier).
-@export var patience_seconds: float = 60.0
+## Calmo espera bastante, apressado desiste logo. Os segundos de cada um ficam no dia
+## (DayData, grupo "Tempo").
+@export var haste: Haste = Haste.NORMAL
 
 @export_group("Voz")
 ## Blips tocados enquanto a fala é digitada no balão. Sem voz, o cliente fala em silêncio.

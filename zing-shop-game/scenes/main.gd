@@ -16,6 +16,12 @@ enum State { NO_CUSTOMER, INSPECTING, SERVING, CUSTOMER_LEAVING, DAY_OVER }
 const MENU_SCENE := "res://scenes/menu/main_menu.tscn"
 const CUSTOMER_EXIT_DELAY := 1.8
 const BATHROOM_METER_MAX := 100.0
+## Fração da paciência em que cada pressa começa a reclamar: o apressado cedo, o calmo só no fim.
+const NERVOUS_RATIO := {
+	CustomerData.Haste.APRESSADO: 0.6,
+	CustomerData.Haste.NORMAL: 0.35,
+	CustomerData.Haste.CALMO: 0.2,
+}
 
 @export var day: DayData
 ## Falas fixas do chefe e dos clientes (data/dialogues.tres).
@@ -27,6 +33,8 @@ var _results := DayResults.new()
 var _current: CustomerData
 var _patience_left := 0.0
 var _patience_total := 1.0
+## O cliente do caixa já reclamou da demora (uma vez só, no ponto de cada pressa).
+var _complained := false
 ## Erro de decisão ao atender (aviso e motivo), cobrado só quando o atendimento termina.
 var _pending_mistake := {}
 var _bathroom_meter := 0.0
@@ -109,8 +117,24 @@ func _drain_patience(delta: float) -> void:
 	var ratio := _patience_left / _patience_total
 	_customer_view.set_patience(ratio)
 	_bathroom.set_customer_patience(ratio)
+	_complain_if_impatient(ratio)
 	if _patience_left <= 0.0:
 		_customer_gives_up()
+
+
+## Quando a paciência baixa do ponto da pressa do cliente, ele fica nervoso e reclama (uma vez).
+func _complain_if_impatient(ratio: float) -> void:
+	if _complained or ratio > NERVOUS_RATIO[_current.haste]:
+		return
+	_complained = true
+	_customer_view.set_mood(PersonFigure.Mood.ANGRY)
+	match _current.haste:
+		CustomerData.Haste.APRESSADO:
+			_customer_says(dialogues.customer_nervous_hurried)
+		CustomerData.Haste.CALMO:
+			_customer_says(dialogues.customer_nervous_calm)
+		_:
+			_customer_says(dialogues.customer_nervous_normal)
 
 
 func _call_next_customer() -> void:
@@ -118,6 +142,7 @@ func _call_next_customer() -> void:
 	_bell_sound.play()
 	_patience_total = day.patience_for(_current)
 	_patience_left = _patience_total
+	_complained = false
 	_customer_view.present(_current)
 	_customer_view.set_patience(1.0)
 	_customer_view.say(_current.greeting)
@@ -235,10 +260,18 @@ func _offer_change_hint() -> void:
 	})
 
 
+## Gorjeta de quem é apressado, foi atendido certo e ainda tinha paciência sobrando.
+func _tip_for_current(correct: bool) -> int:
+	if day.tutorial or not correct or _current.haste != CustomerData.Haste.APRESSADO:
+		return 0
+	return day.hurried_tip_cents if _patience_left / _patience_total >= day.tip_patience_ratio else 0
+
+
 func _on_sale_finished(correct: bool, given_cents: int, expected_cents: int) -> void:
 	if _current.payment_method == CustomerData.PaymentMethod.CASH and not day.tutorial:
 		GameSession.register_cash_change(correct)
 	_results.add_sale(_current.get_total_cents(), day.commission_rate)
+	var tip := _tip_for_current(correct)
 	_customer_view.set_mood(PersonFigure.Mood.HAPPY if correct else PersonFigure.Mood.ANGRY)
 	if _current.payment_method == CustomerData.PaymentMethod.CARD:
 		_customer_says(dialogues.customer_thanks_card)
@@ -246,6 +279,10 @@ func _on_sale_finished(correct: bool, given_cents: int, expected_cents: int) -> 
 		_customer_says(dialogues.customer_thanks_cash)
 	else:
 		_customer_says(dialogues.customer_change_short if given_cents < expected_cents else dialogues.customer_change_wrong)
+	if tip > 0:
+		_results.add_tip(tip)
+		_hud.show_bonus(tip)
+		_customer_says(dialogues.customer_tip, {"tip": Money.format(tip)})
 	_dismiss_customer_later()
 	if correct:
 		_settle_service("", 0.0)

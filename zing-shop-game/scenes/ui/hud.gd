@@ -6,6 +6,7 @@ extends PanelContainer
 
 const FLOATING_TEXT := preload("res://scenes/ui/floating_text.tscn")
 const PENALTY_COLOR := Color("ff6b6b")
+const BONUS_COLOR := Color("7dffa8")
 const BLINK_COLOR := Color(1.0, 0.35, 0.35)
 const BLINK_TIME := 0.18
 const BLINK_COUNT := 3
@@ -38,11 +39,20 @@ func refresh(day_title: String, served: int, customer_count: int, earnings_cents
 
 ## Mostra o desconto caindo embaixo do ganho do dia.
 func show_penalty(cents: int) -> void:
+	_show_floating(Money.format(-cents), PENALTY_COLOR)
+
+
+## Mostra um ganho extra (gorjeta) caindo embaixo do ganho do dia.
+func show_bonus(cents: int) -> void:
+	_show_floating("+" + Money.format(cents), BONUS_COLOR)
+
+
+func _show_floating(message: String, color: Color) -> void:
 	var floating: FloatingText = FLOATING_TEXT.instantiate()
 	_float_layer.add_child(floating)
 	floating.position = _float_layer.get_global_transform().affine_inverse() \
 		* (_earnings_label.global_position + Vector2(0.0, _earnings_label.size.y + _penalties_showing * FLOAT_STAGGER))
-	floating.begin(Money.format(-cents), PENALTY_COLOR)
+	floating.begin(message, color)
 	_penalties_showing += 1
 	floating.tree_exited.connect(func() -> void: _penalties_showing -= 1)
 

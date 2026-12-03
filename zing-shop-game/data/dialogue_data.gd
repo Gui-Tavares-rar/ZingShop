@@ -25,6 +25,12 @@ extends Resource
 @export var customer_change_wrong: Array[String] = []
 ## Perdeu a paciência e foi embora.
 @export var customer_gives_up: Array[String] = []
+## Está ficando sem paciência (cada pressa tem o seu ponto e o seu jeito de falar).
+@export var customer_nervous_hurried: Array[String] = []
+@export var customer_nervous_normal: Array[String] = []
+@export var customer_nervous_calm: Array[String] = []
+## Agradece a gorjeta ao ser atendido depressa. {tip} = valor da gorjeta.
+@export var customer_tip: Array[String] = []
 
 @export_group("Chefe")
 ## Abre o dia. {day} = número do dia.

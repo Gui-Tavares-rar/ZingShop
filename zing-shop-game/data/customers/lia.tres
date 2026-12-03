@@ -15,6 +15,6 @@ body_color = Color(0.9490196, 0.75686276, 0.30588236, 1)
 items = Array[ExtResource("2_item")]([ExtResource("item_peixe"), ExtResource("item_cenoura"), ExtResource("item_cenoura"), ExtResource("item_cenoura"), ExtResource("item_maca")])
 payment_method = 1
 cash_given_cents = 5000
-patience_seconds = 16.0
+haste = 2
 voice = ExtResource("voice")
 voice_pitch = 1.2
