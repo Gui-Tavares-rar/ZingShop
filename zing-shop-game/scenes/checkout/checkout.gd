@@ -76,7 +76,7 @@ func serve(customer: CustomerData, throw_from: Vector2) -> void:
 	_bagged_count = 0
 	_cash_received = 0
 	_paying_cash = false
-	_monitor.reset("Escaneie os itens")
+	_monitor.reset()
 	_throw_from = throw_from
 	_late_pending = customer.late_items.duplicate()
 	_spawn_items(customer.items, throw_from)
@@ -86,7 +86,6 @@ func serve(customer: CustomerData, throw_from: Vector2) -> void:
 ## O cliente desistiu: cancela o pagamento e some com os itens da mesa.
 func abandon() -> void:
 	_state = State.IDLE
-	_monitor.set_status("VENDA CANCELADA")
 	_card_machine.reset()
 	_set_cash_enabled(false)
 	for item in _items:
@@ -146,7 +145,6 @@ func _on_item_scanned(item: ScannableItem) -> void:
 	_monitor.add_item(item.data)
 	_scanned_count += 1
 	if _scanned_count == _items.size() and _late_pending.is_empty():
-		_monitor.set_status("Todos os itens registrados. Solte o último na sacola.")
 		all_items_scanned.emit()
 
 
@@ -175,11 +173,9 @@ func _add_late_items() -> void:
 	for i in mini(_customer.late_wave_size, _late_pending.size()):
 		wave.append(_late_pending.pop_front())
 	customer_adds_items.emit()
-	_monitor.set_status("O cliente lembrou de mais coisas...")
 	await get_tree().create_timer(LATE_ITEMS_DELAY, false).timeout
 	if _state != State.SCANNING:
 		return
-	_monitor.set_status("Escaneie os itens")
 	_spawn_items(wave, _throw_from)
 
 
@@ -189,7 +185,6 @@ func _start_payment() -> void:
 		return
 	match _customer.payment_method:
 		CustomerData.PaymentMethod.CARD:
-			_monitor.set_status("Pagamento: cartão. Clique na maquininha.")
 			_card_machine.activate(_customer.card_declined)
 			_state = State.AWAITING_CARD
 			payment_started.emit()
@@ -202,7 +197,6 @@ func _begin_cash_payment(received_cents: int) -> void:
 	_paying_cash = true
 	_cash_received = received_cents
 	_monitor.show_received(received_cents)
-	_monitor.set_status("Dinheiro: clique nas notas e moedas da gaveta para montar o troco.")
 	_set_cash_enabled(true)
 	_state = State.MAKING_CHANGE
 	_update_change_assist()
@@ -248,7 +242,6 @@ func _on_card_payment_declined() -> void:
 	if _state != State.AWAITING_CARD:
 		return
 	card_declined.emit()
-	_monitor.set_status("Cartão recusado!")
 	await get_tree().create_timer(DECLINED_TIME, false).timeout
 	if _state != State.AWAITING_CARD:
 		return
@@ -278,7 +271,6 @@ func _on_change_delivered(given_cents: int) -> void:
 func _finish(correct: bool, given_cents: int, expected_cents: int) -> void:
 	_state = State.IDLE
 	_update_change_assist()
-	_monitor.set_status("Venda concluída")
 	_set_cash_enabled(false)
 	sale_finished.emit(correct, given_cents, expected_cents)
 
