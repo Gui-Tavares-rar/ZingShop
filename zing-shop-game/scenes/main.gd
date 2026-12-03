@@ -171,7 +171,7 @@ func _on_security_called() -> void:
 	_customer_view.set_mood(PersonFigure.Mood.ANGRY)
 	_customer_says(dialogues.customer_removed)
 	if correct:
-		_boss_says(dialogues.boss_praise_barred)
+		_boss_says(dialogues.boss_praise_barred, {}, BossToast.Kind.PRAISE)
 	else:
 		_wrong_decision(dialogues.pick(dialogues.boss_barred_wrongly, {"penalty": Money.format(day.wrong_decision_penalty_cents)}),
 			"Barrou quem estava certo")
@@ -186,8 +186,15 @@ func _wrong_decision(message: String, reason: String) -> void:
 
 ## Desconta o erro de decisão do dia e devolve o recado do chefe.
 func _book_wrong_decision(message: String, reason: String) -> String:
-	_results.add_penalty(day.wrong_decision_penalty_cents, reason)
+	_add_penalty(day.wrong_decision_penalty_cents, reason)
 	return message
+
+
+## Desconta do dia e mostra o "-R$ X" no HUD.
+func _add_penalty(cents: int, reason: String) -> void:
+	_results.add_penalty(cents, reason)
+	if cents > 0:
+		_hud.show_penalty(cents)
 
 
 ## O atendimento terminou: cobra o erro de decisão anotado (se houve) junto com o recado dado.
@@ -223,7 +230,7 @@ func _on_sale_finished(correct: bool, given_cents: int, expected_cents: int) -> 
 	if correct:
 		_settle_service("", 0.0)
 	else:
-		_results.add_penalty(day.wrong_change_penalty_cents, "Troco errado")
+		_add_penalty(day.wrong_change_penalty_cents, "Troco errado")
 		_settle_service(dialogues.pick(dialogues.boss_wrong_change, {
 			"expected": Money.format(expected_cents),
 			"given": Money.format(given_cents),
@@ -265,7 +272,7 @@ func _reprimand(message: String, bathroom_amount: float) -> void:
 	_alarm_sound.play()
 	message = message.strip_edges()
 	if not message.is_empty():
-		_boss.say(message)
+		_boss.say(message, BossToast.Kind.REPRIMAND)
 	_refresh_hud()
 
 
@@ -276,12 +283,12 @@ func _customer_says(lines: Array[String], values: Dictionary = {}) -> void:
 
 
 ## No Prólogo quem fala é o Tutorial, então os recados soltos do chefe ficam de fora.
-func _boss_says(lines: Array[String], values: Dictionary = {}) -> void:
+func _boss_says(lines: Array[String], values: Dictionary = {}, kind := BossToast.Kind.INFO) -> void:
 	if day.tutorial:
 		return
 	var text := dialogues.pick(lines, values)
 	if not text.is_empty():
-		_boss.say(text)
+		_boss.say(text, kind)
 
 
 ## Treino do banheiro no Prólogo: suja o banheiro sem ninguém ter errado.

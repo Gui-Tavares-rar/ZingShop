@@ -80,10 +80,10 @@ layout_mode = 1
 [node name="BossToast" parent="." unique_id=63652938 instance=ExtResource("7_boss")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 16.0
+offset_left = 360.0
 offset_top = 52.0
-offset_right = 384.0
-offset_bottom = 140.0
+offset_right = 920.0
+offset_bottom = 142.0
 
 [node name="Tutorial" parent="." instance=ExtResource("16_tutorial")]
 unique_name_in_owner = true
