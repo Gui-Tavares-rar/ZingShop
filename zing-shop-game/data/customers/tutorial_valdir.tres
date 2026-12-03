@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="CustomerData" format=3]
+[gd_resource type="Resource" script_class="CustomerData" format=3 uid="uid://duwkl6lu77ql3"]
 
 [ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
 [ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
 [ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
 [ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
-[ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
 [ext_resource type="Resource" path="res://data/items/banana.tres" id="item_banana"]
+[ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/marimba/marimba.tres" id="voice"]
 
 [sub_resource type="Resource" id="Resource_identity"]

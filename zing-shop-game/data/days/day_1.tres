@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="DayData" format=3]
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://b0mfkflnvbusi"]
 
 [ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
 [ext_resource type="Script" uid="uid://br1hv5j6xq54f" path="res://data/customer_arrival.gd" id="2_arrival"]
@@ -7,8 +7,8 @@
 [ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="c_dona_marta"]
 [ext_resource type="Resource" path="res://data/customers/lia.tres" id="c_lia"]
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
+[ext_resource type="AudioStream" uid="uid://lv5262lc1f3b" path="res://assets/music/poppy_shop.ogg" id="music"]
 [ext_resource type="Resource" uid="uid://bghk6gs7pj3jx" path="res://data/days/day_2.tres" id="next_day"]
-[ext_resource type="AudioStream" path="res://assets/music/poppy_shop.ogg" id="music"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -36,7 +36,7 @@ arrival_time = 52.0
 
 [resource]
 script = ExtResource("1_day")
-music = ExtResource("music")
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4")])
 next_day = ExtResource("next_day")
+music = ExtResource("music")
 patience_multiplier = 1.5

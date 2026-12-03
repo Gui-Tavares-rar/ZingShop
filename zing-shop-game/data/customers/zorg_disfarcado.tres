@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CustomerData" format=3]
+[gd_resource type="Resource" script_class="CustomerData" format=3 uid="uid://c8oyg7bly1kh4"]
 
 [ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
 [ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
@@ -40,12 +40,11 @@ greeting_variants = Array[String](["Bom dia, boa tarde e boa noite, tudo ao mesm
 body_color = Color(0.55, 0.4, 0.25, 1)
 skin_color = Color(0.95, 0.78, 0.64, 1)
 hair_color = Color(0.36, 0.22, 0.14, 1)
-hair_style = 1
 items = Array[ExtResource("2_item")]([ExtResource("item_pilhas"), ExtResource("item_pato_polvo"), ExtResource("item_lampada"), ExtResource("item_sabonete")])
 voice = ExtResource("voice")
 voice_pitch = 1.5
 id_card = SubResource("Resource_identity")
-problems = Array[int]([2])
 removed_lines = Array[String](["Ei! Um humano normal sendo preso! Que injustiça, colega humano!", "Isso é um absurdo! Eu estava só comprando... digo, comendo... digo, passeando!"])
 praise_lines = Array[String](["Pilhas, pato de borracha e lâmpada \"pra comer\"? Esse aí não era humano. Bom olho!", "Esse \"Humberto\" tinha cara de coisa de outro planeta. Boa decisão!"])
 questions = Array[ExtResource("4_question")]([SubResource("Resource_q0"), SubResource("Resource_q1"), SubResource("Resource_q2")])
+problems = Array[int]([2])

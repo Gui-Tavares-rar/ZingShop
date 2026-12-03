@@ -8,6 +8,7 @@ signal continue_pressed
 @onready var _title: Label = %Title
 @onready var _stats: Label = %Stats
 @onready var _continue_button: Button = %ContinueButton
+@onready var _chime_sound: AudioStreamPlayer = %ChimeSound
 
 
 func _ready() -> void:
@@ -19,3 +20,4 @@ func present(title: String, lines: PackedStringArray, button_text: String) -> vo
 	_continue_button.text = button_text
 	_stats.text = "\n".join(lines)
 	show()
+	_chime_sound.play()

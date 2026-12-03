@@ -1,22 +1,30 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://fplovuent4hy"]
 
-[ext_resource type="FontFile" path="res://assets/fonts/Jersey15.ttf" id="1_font"]
+[ext_resource type="FontFile" uid="uid://8icusmghqxov" path="res://assets/fonts/Jersey15.ttf" id="1_font"]
 
-[sub_resource type="FontVariation" id="FontVariation_bold"]
-base_font = ExtResource("1_font")
-variation_embolden = 0.5
-
-[sub_resource type="StyleBoxFlat" id="Button_normal"]
+[sub_resource type="StyleBoxFlat" id="Button_disabled"]
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
 content_margin_bottom = 6.0
-bg_color = Color(0.23, 0.14, 0.44, 1)
+bg_color = Color(0.14, 0.1, 0.22, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 4
-border_color = Color(1, 0.435, 0.659, 1)
+border_color = Color(0.38, 0.3, 0.5, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Button_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.3, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -54,29 +62,17 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="Button_disabled"]
+[sub_resource type="StyleBoxFlat" id="Button_normal"]
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
 content_margin_bottom = 6.0
-bg_color = Color(0.14, 0.1, 0.22, 1)
+bg_color = Color(0.23, 0.14, 0.44, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 4
-border_color = Color(0.38, 0.3, 0.5, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="Button_focus"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.85, 0.3, 1)
+border_color = Color(1, 0.435, 0.659, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -97,6 +93,10 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("1_font")
+variation_embolden = 0.5
 
 [resource]
 default_font = ExtResource("1_font")

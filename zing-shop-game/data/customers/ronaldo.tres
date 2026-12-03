@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="CustomerData" format=3]
+[gd_resource type="Resource" script_class="CustomerData" format=3 uid="uid://dmqwmb85hidmr"]
 
 [ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
 [ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
 [ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
 [ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
 [ext_resource type="Resource" path="res://data/items/cerveja.tres" id="item_cerveja"]
-[ext_resource type="Resource" path="res://data/items/vinho.tres" id="item_vinho"]
 [ext_resource type="Resource" path="res://data/items/peixe.tres" id="item_peixe"]
+[ext_resource type="Resource" path="res://data/items/vinho.tres" id="item_vinho"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/calm/calm.tres" id="voice"]
 
 [sub_resource type="Resource" id="Resource_identity"]

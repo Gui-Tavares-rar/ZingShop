@@ -11,6 +11,7 @@ const FADE_OUT := 0.4
 
 @onready var _title_label: Label = %TitleLabel
 @onready var _date_label: Label = %DateLabel
+@onready var _chime_sound: AudioStreamPlayer = %ChimeSound
 
 
 func _ready() -> void:
@@ -22,6 +23,7 @@ func present(title: String, date_text: String) -> void:
 	_date_label.text = date_text
 	modulate.a = 0.0
 	show()
+	_chime_sound.play()
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 1.0, FADE_IN)
 	tween.tween_interval(HOLD_TIME)

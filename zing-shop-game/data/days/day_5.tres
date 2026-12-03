@@ -1,22 +1,22 @@
-[gd_resource type="Resource" script_class="DayData" format=3]
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://dsl4x8a7ookj"]
 
 [ext_resource type="Script" uid="uid://dgik8wey7ohbk" path="res://data/day_data.gd" id="1_day"]
-[ext_resource type="Script" path="res://data/customer_arrival.gd" id="2_arrival"]
+[ext_resource type="Script" uid="uid://br1hv5j6xq54f" path="res://data/customer_arrival.gd" id="2_arrival"]
 [ext_resource type="Resource" path="res://data/customers/beto.tres" id="c_beto"]
-[ext_resource type="Resource" path="res://data/customers/bruno.tres" id="c_bruno"]
+[ext_resource type="Resource" uid="uid://ctr01iupj36xb" path="res://data/customers/bruno.tres" id="c_bruno"]
 [ext_resource type="Resource" path="res://data/customers/carla.tres" id="c_carla"]
-[ext_resource type="Resource" path="res://data/customers/helena.tres" id="c_helena"]
-[ext_resource type="Resource" path="res://data/customers/marcos.tres" id="c_marcos"]
-[ext_resource type="Resource" path="res://data/customers/mariana.tres" id="c_mariana"]
-[ext_resource type="Resource" path="res://data/customers/otavio.tres" id="c_otavio"]
-[ext_resource type="Resource" path="res://data/customers/rogerio.tres" id="c_rogerio"]
-[ext_resource type="Resource" path="res://data/customers/sandra.tres" id="c_sandra"]
+[ext_resource type="Resource" uid="uid://vr678i56wd8p" path="res://data/customers/dona_neide.tres" id="c_dona_neide"]
+[ext_resource type="Resource" uid="uid://dc473ppy8mjsg" path="res://data/customers/helena.tres" id="c_helena"]
+[ext_resource type="Resource" uid="uid://c610hayftm421" path="res://data/customers/marcos.tres" id="c_marcos"]
+[ext_resource type="Resource" uid="uid://sb8wohkirxjc" path="res://data/customers/mariana.tres" id="c_mariana"]
+[ext_resource type="Resource" uid="uid://bivuqmwskwepf" path="res://data/customers/otavio.tres" id="c_otavio"]
+[ext_resource type="Resource" uid="uid://b0gb7pusr37qy" path="res://data/customers/rogerio.tres" id="c_rogerio"]
+[ext_resource type="Resource" uid="uid://jxcj81n4kbx5" path="res://data/customers/sandra.tres" id="c_sandra"]
+[ext_resource type="Resource" uid="uid://8g3y2qy6yg1i" path="res://data/customers/seu_arlindo.tres" id="c_seu_arlindo"]
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
-[ext_resource type="Resource" path="res://data/customers/tereza.tres" id="c_tereza"]
-[ext_resource type="Resource" path="res://data/customers/valeria.tres" id="c_valeria"]
-[ext_resource type="Resource" path="res://data/customers/dona_neide.tres" id="c_dona_neide"]
-[ext_resource type="Resource" path="res://data/customers/seu_arlindo.tres" id="c_seu_arlindo"]
-[ext_resource type="AudioStream" path="res://assets/music/quircky_shop.ogg" id="music"]
+[ext_resource type="Resource" uid="uid://cygxj2w06drna" path="res://data/customers/tereza.tres" id="c_tereza"]
+[ext_resource type="Resource" uid="uid://becs7fovpnwlf" path="res://data/customers/valeria.tres" id="c_valeria"]
+[ext_resource type="AudioStream" uid="uid://veunotsu7as6" path="res://assets/music/quircky_shop.ogg" id="music"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -89,12 +89,12 @@ arrival_time = 120.0
 
 [resource]
 script = ExtResource("1_day")
-music = ExtResource("music")
 day_number = 5
 date_day = 20
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9"), SubResource("Resource_arrival10"), SubResource("Resource_arrival11"), SubResource("Resource_arrival12"), SubResource("Resource_arrival13")])
-week_goal_cents = 23000
 boss_intro = "Sexta-feira! Movimento forte e o caixa não mostra mais o troco: você calcula. Junte o aluguel hoje!"
+music = ExtResource("music")
+week_goal_cents = 23000
 patience_multiplier = 1.5
 show_change_amount = false
 inspection_enabled = true
