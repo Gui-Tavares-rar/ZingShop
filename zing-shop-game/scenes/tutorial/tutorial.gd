@@ -217,7 +217,7 @@ func _wait(seconds: float) -> void:
 ## Troco errado no treino: o checkout não fecha a venda e o chefe explica.
 func _on_change_rejected(given_cents: int, expected_cents: int) -> void:
 	var difference := "faltam" if given_cents < expected_cents else "sobram"
-	_instruct("Você pôs [b]%s[/b], mas o troco é [b]%s[/b]: %s %s.\n\nClique numa pilha para devolver uma, ou em [b]Recolher tudo[/b]. Depois [b]Entregar troco[/b] de novo." % [
+	_instruct("Você pôs [b]%s[/b], mas o troco é [b]%s[/b]: %s %s.\n\nClique numa pilha para devolver uma, ou em [b]Recolher[/b]. Depois [b]Entregar troco[/b] de novo." % [
 			Money.format(given_cents), Money.format(expected_cents), difference, Money.format(absi(expected_cents - given_cents))],
 		[_part(_checkout, "CashDrawer"), _part(_checkout, "ChangeTray")])
 

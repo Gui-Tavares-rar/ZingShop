@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://scenes/checkout/scannable_item.gd" id="1_item"]
 
 [node name="ScannableItem" type="TextureRect"]
-offset_right = 72.0
-offset_bottom = 72.0
-pivot_offset = Vector2(36, 36)
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(32, 32)
 mouse_default_cursor_shape = 6
 expand_mode = 1
 stretch_mode = 5

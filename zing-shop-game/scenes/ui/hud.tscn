@@ -71,7 +71,7 @@ theme_override_constants/separation = 12
 
 [node name="BathroomTitle" type="Label" parent="HBox/BathroomMeter"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 23
 text = "BANHEIRO"
 
 [node name="BathroomBar" type="ProgressBar" parent="HBox/BathroomMeter"]
@@ -82,7 +82,7 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.09, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 21
 theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
 

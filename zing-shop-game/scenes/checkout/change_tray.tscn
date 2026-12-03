@@ -76,13 +76,13 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Troco na mesa: R$ 0,00"
+text = "Na mesa: R$ 0,00"
 
 [node name="ClearButton" type="Button" parent="VBox/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
-text = "Recolher tudo"
+text = "Recolher"
 
 [node name="DeliverButton" type="Button" parent="VBox/Header"]
 unique_name_in_owner = true
@@ -93,7 +93,7 @@ theme_override_colors/font_color = Color(0.05, 0.16, 0.09, 1)
 theme_override_colors/font_hover_color = Color(0.05, 0.16, 0.09, 1)
 theme_override_colors/font_pressed_color = Color(0.05, 0.16, 0.09, 1)
 theme_override_colors/font_disabled_color = Color(0.55, 0.6, 0.57, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 23
 theme_override_styles/normal = SubResource("StyleBoxFlat_deliver")
 theme_override_styles/hover = SubResource("StyleBoxFlat_deliver_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_deliver")

@@ -3,10 +3,11 @@ extends HBoxContainer
 
 ## Bonecos dos clientes esperando na fila.
 
-const FIGURE_SIZE := Vector2(52.0, 116.0)
+const FIGURE_SIZE := Vector2(54.0, 108.0)
+const FIGURE_SCENE := preload("res://scenes/customer/person_figure.tscn")
 const BADGE_SCENE := preload("res://scenes/customer/haste_badge.tscn")
 ## Altura, no boneco, onde a etiqueta de pressa fica (no peito).
-const BADGE_Y := 62.0
+const BADGE_Y := 58.0
 
 
 func show_customers(customers: Array[CustomerData]) -> void:
@@ -15,7 +16,7 @@ func show_customers(customers: Array[CustomerData]) -> void:
 		figure.queue_free()
 	# A fila cresce para a esquerda: o primeiro da fila fica mais perto do caixa.
 	for i in range(customers.size() - 1, -1, -1):
-		var figure := PersonFigure.new()
+		var figure: PersonFigure = FIGURE_SCENE.instantiate()
 		figure.body_color = customers[i].body_color
 		figure.skin_color = customers[i].skin_color
 		figure.hair_color = customers[i].hair_color

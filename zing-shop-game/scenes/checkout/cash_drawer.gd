@@ -32,31 +32,55 @@ var _held_quantity := 0
 
 
 ## Aplica a aparência de moeda ou nota a um botão. Também usado pela mesa de troco.
-static func style_money_button(button: Button, value_cents: int) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Money.color_of(value_cents)
-	normal.border_color = normal.bg_color.darkened(0.45)
-	normal.set_border_width_all(2)
-	normal.set_corner_radius_all(32 if Money.is_coin(value_cents) else 4)
-	normal.set_content_margin_all(4.0)
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = normal.bg_color.lightened(0.2)
-	var pressed := normal.duplicate() as StyleBoxFlat
-	pressed.bg_color = normal.bg_color.darkened(0.15)
-	var disabled := normal.duplicate() as StyleBoxFlat
-	disabled.bg_color = normal.bg_color.darkened(0.5)
-
+## Com `textured`, o botão usa a imagem em pixel da moeda ou nota; senão, uma caixa colorida.
+static func style_money_button(button: Button, value_cents: int, textured := false) -> void:
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", pressed)
-	button.add_theme_stylebox_override("hover_pressed", pressed)
-	button.add_theme_stylebox_override("disabled", disabled)
+	if textured:
+		var path := "res://assets/money/%s_%d.png" % ["coin" if Money.is_coin(value_cents) else "bill", value_cents]
+		var texture: Texture2D = load(path)
+		button.add_theme_stylebox_override("normal", _texture_style(texture, Color.WHITE))
+		button.add_theme_stylebox_override("hover", _texture_style(texture, Color(1.2, 1.2, 1.2)))
+		button.add_theme_stylebox_override("pressed", _texture_style(texture, Color(0.8, 0.8, 0.8)))
+		button.add_theme_stylebox_override("hover_pressed", _texture_style(texture, Color(0.8, 0.8, 0.8)))
+		button.add_theme_stylebox_override("disabled", _texture_style(texture, Color(0.5, 0.5, 0.55)))
+	else:
+		var normal := StyleBoxFlat.new()
+		normal.bg_color = Money.color_of(value_cents)
+		normal.border_color = normal.bg_color.darkened(0.45)
+		normal.set_border_width_all(2)
+		normal.set_corner_radius_all(32 if Money.is_coin(value_cents) else 4)
+		normal.set_content_margin_all(4.0)
+		var hover := normal.duplicate() as StyleBoxFlat
+		hover.bg_color = normal.bg_color.lightened(0.2)
+		var pressed := normal.duplicate() as StyleBoxFlat
+		pressed.bg_color = normal.bg_color.darkened(0.15)
+		var disabled := normal.duplicate() as StyleBoxFlat
+		disabled.bg_color = normal.bg_color.darkened(0.5)
+		button.add_theme_stylebox_override("normal", normal)
+		button.add_theme_stylebox_override("hover", hover)
+		button.add_theme_stylebox_override("pressed", pressed)
+		button.add_theme_stylebox_override("hover_pressed", pressed)
+		button.add_theme_stylebox_override("disabled", disabled)
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		button.add_theme_color_override(color_name, MONEY_TEXT_COLOR)
 	button.add_theme_color_override("font_disabled_color", Color(MONEY_TEXT_COLOR, 0.5))
-	button.add_theme_font_size_override("font_size", 12)
+	button.add_theme_font_size_override("font_size", 16)
+
+
+## Rótulo sobre a imagem: a moeda só mostra o valor (cabe nela); a nota mostra "R$ 5".
+static func _drawer_label(value_cents: int) -> String:
+	if Money.is_coin(value_cents):
+		@warning_ignore("integer_division")
+		return "%d,%02d" % [value_cents / 100, value_cents % 100]
+	return Money.format_short(value_cents)
+
+
+static func _texture_style(texture: Texture2D, tint: Color) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = texture
+	style.modulate_color = tint
+	return style
 
 
 func _ready() -> void:
@@ -107,11 +131,11 @@ func _input(event: InputEvent) -> void:
 
 func _make_button(value_cents: int) -> Button:
 	var button := Button.new()
-	button.text = Money.format_short(value_cents)
-	button.custom_minimum_size = Vector2(44.0, 44.0) if Money.is_coin(value_cents) else Vector2(60.0, 36.0)
+	button.text = _drawer_label(value_cents)
+	button.custom_minimum_size = Vector2(48.0, 48.0) if Money.is_coin(value_cents) else Vector2(64.0, 40.0)
 	button.tooltip_text = "Clique para pôr 1 na mesa de troco. Segure e use o scroll para pôr mais."
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	style_money_button(button, value_cents)
+	style_money_button(button, value_cents, true)
 	button.button_down.connect(_start_hold.bind(value_cents))
 	_buttons.append(button)
 	return button

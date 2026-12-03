@@ -53,6 +53,13 @@ tutorial já a mostre. Ordem atual:
 
 A meta da semana (`week_goal_cents`) fica no último dia da sequência (Dia 5).
 
+## Arte
+
+Os desenhos próprios saem de `tools/gerar_arte.py` (rode de novo ao mudar um desenho); produtos vêm do
+Pixel Mart e a fonte é a Jersey 15. Tema e fonte padrão: `assets/theme/zing_theme.tres`. Lista e
+licenças em `docs/ASSETS.md`. Fonte nova ou texto novo: dimensione para a Jersey 15 (os tamanhos dos
+textos já foram multiplicados por 1,3 em relação à fonte antiga).
+
 ## Fluxo de trabalho
 
 1. Branch `feat/<assunto>` a partir da `main`.

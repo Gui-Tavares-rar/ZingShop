@@ -3,7 +3,7 @@ extends Control
 
 ## Leitor de código de barras da mesa. Pisca e apita ao registrar um item.
 
-const BODY_COLOR := Color("1c1030")
+const FRAME := preload("res://assets/checkout/scanner_frame.png")
 const IDLE_COLOR := Color("e5484d")
 const BEEP_COLOR := Color("46c46e")
 const BEEP_TIME := 0.2
@@ -30,7 +30,6 @@ func beep() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), BODY_COLOR)
 	var glass := Rect2(Vector2(10.0, 10.0), size - Vector2(20.0, 20.0))
 	draw_rect(glass, _laser_color.darkened(0.7))
 	var center := glass.get_center()
@@ -38,8 +37,10 @@ func _draw() -> void:
 	draw_line(center - Vector2(half.x, 0.0), center + Vector2(half.x, 0.0), _laser_color, 3.0)
 	draw_line(center - half, center + half, _laser_color, 2.0)
 	draw_line(center + Vector2(-half.x, half.y), center + Vector2(half.x, -half.y), _laser_color, 2.0)
-	draw_string(ThemeDB.fallback_font, Vector2(0.0, size.y + 18.0), "SCANNER",
-		HORIZONTAL_ALIGNMENT_CENTER, size.x, 14, Color.WHITE)
+	# A moldura de metal vai por cima, com a janela transparente deixando ver o vidro e o laser.
+	draw_texture_rect(FRAME, Rect2(Vector2.ZERO, size), false)
+	draw_string(get_theme_default_font(), Vector2(0.0, size.y + 20.0), "SCANNER",
+		HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, Color.WHITE)
 
 
 ## Bipe gerado por código, para não depender de arquivo de áudio por enquanto.

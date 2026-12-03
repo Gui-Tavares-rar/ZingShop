@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/customer/person_figure.gd" id="1_figure"]
+[ext_resource type="Texture2D" path="res://assets/characters/body.png" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/characters/head.png" id="3_head"]
+[ext_resource type="Texture2D" path="res://assets/characters/face_neutral.png" id="4_face"]
+
+[node name="PersonFigure" type="Control"]
+custom_minimum_size = Vector2(54, 108)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 144.0
+offset_bottom = 288.0
+mouse_filter = 2
+script = ExtResource("1_figure")
+
+[node name="Body" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_body")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Head" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_head")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Face" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_face")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Hair" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

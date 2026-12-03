@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/menu/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/supermarket.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_sky.png" id="2_background"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 48.0
@@ -38,7 +38,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_background")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 0
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1
@@ -48,7 +48,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0.55)
+color = Color(0, 0, 0, 0.0)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -70,13 +70,13 @@ theme_override_constants/separation = 16
 [node name="Title" type="Label" parent="Center/Panel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.435, 0.659, 1)
-theme_override_font_sizes/font_size = 56
+theme_override_font_sizes/font_size = 73
 text = "Zing Shop"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Center/Panel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 23
 text = "Cinco dias de caixa para pagar o aluguel."
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -85,14 +85,14 @@ autowrap_mode = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 31
 text = "Iniciar jogo"
 
 [node name="PrologueButton" type="Button" parent="Center/Panel/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 23
 text = "Jogar o Prólogo de novo"
 
 [node name="QuitButton" type="Button" parent="Center/Panel/VBox"]

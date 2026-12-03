@@ -19,6 +19,7 @@ var _customer: CustomerData
 @onready var _document: Control = %Document
 @onready var _holder_label: Label = %HolderLabel
 @onready var _birth_label: Label = %BirthLabel
+@onready var _photo_view: Control = %PhotoView
 @onready var _photo_figure: PersonFigure = %PhotoFigure
 @onready var _photo_texture: TextureRect = %PhotoTexture
 @onready var _no_document_label: Label = %NoDocumentLabel
@@ -93,7 +94,7 @@ func _show_document(customer: CustomerData) -> void:
 	_photo_figure.skin_color = shown.skin_color
 	_photo_figure.hair_color = shown.hair_color
 	_photo_figure.hair_style = shown.hair_style
-	_photo_figure.visible = shown.portrait == null
+	_photo_view.visible = shown.portrait == null
 
 
 ## "2× Cerveja (lata), Maçã": o que o cliente quer comprar, agrupando repetidos.

@@ -11,10 +11,10 @@ top-down (16×16 de RPG/mercado) não servem.
 
 | Asset | Uso no jogo | Licença | Baixado |
 |---|---|---|---|
-| [Pixel Art Portrait Generator](https://v-ktor.itch.io/pixel-art-portrait-generator) (V-ktor) | Clientes, chefe e segurança. Feito em Godot, com código-fonte: dá para gerar clientes aleatórios no próprio jogo. | MIT / CC BY 4.0 | [ ] |
-| [Pixel Mart](https://ghostpixxells.itch.io/pixel-mart) (ghostpixxells) | Produtos do mercado (substitui os sprites de RPG em `tiles/`). | Preço livre — conferir | [ ] |
-| [Coins Asset](https://greenbear8.itch.io/coins-asset) (GreenBear8) | Moedas da gaveta e da mesa de troco. | CC BY 4.0 (exige crédito) | [ ] |
-| [Dollar](https://havran.itch.io/dollar) (Havran) | Base das notas: recolorir para parecer real (R$ 2 a R$ 100). | Grátis — conferir | [ ] |
+| [Pixel Art Portrait Generator](https://v-ktor.itch.io/pixel-art-portrait-generator) (V-ktor) | Clientes, chefe e segurança. Feito em Godot, com código-fonte: dá para gerar clientes aleatórios no próprio jogo. **Não usado:** os clientes ganharam arte própria em camadas (ver "Arte própria"). | MIT / CC BY 4.0 | [ ] |
+| [Pixel Mart](https://ghostpixxells.itch.io/pixel-mart) (ghostpixxells) | Produtos do mercado. **Usado** (maçã, ovos, peixe, carne, sacola; a lata de cerveja é a lata amarela recolorida), em `assets/items/`. A cenoura ainda é o sprite de RPG de `tiles/`. | Preço livre; o autor disse num comentário "Use it freely!" e que dá para editar, mas isso não cobre uso comercial: confirmar na página. Crédito: `Pixel Mart by ghostpixxells - https://ghostpixxells.itch.io/pixel-mart` | [x] |
+| [Coins Asset](https://greenbear8.itch.io/coins-asset) (GreenBear8) | Moedas da gaveta e da mesa de troco. **Não usado:** as moedas são arte própria (ver "Arte própria"). | CC BY 4.0 (exige crédito) | [ ] |
+| [Dollar](https://havran.itch.io/dollar) (Havran) | Base das notas. **Não usado:** as notas são arte própria (ver "Arte própria"). | Grátis — conferir | [ ] |
 | [Convenience Store Audio Pack](https://fulminisictus.itch.io/convenience-store-audio-pack) (Fulminisictus) | Gaveta do caixa, moedas no balcão, bipe do scanner, ambiente da loja. | Preço livre — conferir | [ ] |
 | [UI Clicky Sound and FX Pack](https://gmorkh.itch.io/uiscp) (Gmorkh) | Cliques e sons de interface. | Grátis — conferir | [ ] |
 | [Dialogue Blips Free](https://heyheythere.itch.io/dialogue-blips-free) (heyheythere) | Vozes "blip" das falas dos NPCs (6 vozes). No projeto só ficam as vozes, em `addons/dialogue_blips/`; o resto do pack (caixa de diálogo, temas, fonte pixel `hearth`, demo) está em `extras/dialogue-blips-free/`. | CC BY 4.0 — crédito: `Dialogue Blips Free by heyheythere - https://heyheythere.itch.io/dialogue-blips-free - CC BY 4.0` | [x] |
@@ -23,11 +23,12 @@ top-down (16×16 de RPG/mercado) não servem.
 
 Ferramentas: [Piskel](https://www.piskelapp.com) (grátis, no navegador) ou Aseprite/LibreSprite.
 
-- [ ] Cerveja (lata): hoje usa a poção verde de RPG (`tiles/potion_green_01.png`) como quebra-galho
-- [ ] Sacola (papel ou plástico)
-- [ ] Maquininha de cartão (telas: aguardando, processando, aprovado)
-- [ ] Notas de real a partir do pack Dollar (recolorir cada valor)
-- [ ] Sujeira do banheiro em pixel (ou gerada por código em blocos de pixel)
+- [x] Cerveja (lata): lata amarela do Pixel Mart recolorida para âmbar (`assets/items/beer_can.png`)
+- [x] Sacola: sacola de papel do Pixel Mart (`assets/items/paper_bag.png`)
+- [x] Maquininha de cartão: arte própria (`assets/checkout/card_machine.png`); os textos de aguardando, processando, aprovado e recusado vão na tela
+- [x] Notas e moedas de real: arte própria, nas cores de cada valor (`assets/money/`)
+- [x] Sujeira do banheiro em pixel (gerada por código em blocos de pixel)
+- [x] Clientes, scanner e céu do menu: arte própria (ver abaixo)
 
 ## Outras fontes
 
@@ -46,3 +47,23 @@ Os arquivos do jogo foram cortados, normalizados e (a água) emendados para repe
 | Sino de balcão (chegada do cliente) | `bell.wav` | [Reception Bell](https://freesound.org/s/398281/) por FlashTrauma | CC0 |
 | Alarme de erro | `alarm.wav` | [Incorrect Buzzer](https://freesound.org/s/700641/) por Producing_RayLite | CC0 |
 | Jato de água (mangueira) | `water_spray.wav` | [20060727.kitchen.jet.wav](https://freesound.org/s/21198/) por dobroide | CC BY 4.0, crédito: `20060727.kitchen.jet.wav by dobroide - https://freesound.org/s/21198/ - CC BY 4.0` |
+
+## Arte própria
+
+Desenhada pelo script [tools/gerar_arte.py](../tools/gerar_arte.py) (`python3 tools/gerar_arte.py`), pixel a pixel, e
+salva em `zing-shop-game/assets/`. Sem autor externo nem licença para creditar.
+
+| O quê | Onde |
+|---|---|
+| Moedas (R$ 0,01 a R$ 1) e notas (R$ 2 a R$ 100) | `assets/money/` |
+| Maquininha de cartão e moldura do scanner | `assets/checkout/` |
+| Clientes em camadas (corpo, cabeça, rosto por humor, cabelo): desenhadas em tons de cinza, o jogo pinta com as cores de cada cliente | `assets/characters/` |
+| Céu do menu (lua, nuvens, estrelas e prateleiras em silhueta), no estilo da apresentação | `assets/ui/menu_sky.png` |
+| Lata de cerveja (recolorida do Pixel Mart) | `assets/items/beer_can.png` |
+
+## Fonte
+
+[Jersey 15](https://fonts.google.com/specimen/Jersey+15) por Sarah Cadigan-Fried, licença SIL Open Font License 1.1
+(texto em `assets/fonts/OFL-Jersey15.txt`). É a fonte padrão do tema em `assets/theme/zing_theme.tres`.
+Escolhida entre Pixelify Sans, VT323, Press Start 2P e outras por ter os números e o "Z" legíveis, o que importa para
+ler datas de nascimento e valores.
