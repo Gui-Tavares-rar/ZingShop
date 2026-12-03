@@ -54,18 +54,6 @@ offset_top = 72.0
 offset_right = 192.0
 offset_bottom = 360.0
 
-[node name="Portrait" type="TextureRect" parent="."]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 50.0
-offset_top = 56.0
-offset_right = 190.0
-offset_bottom = 360.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
 [node name="Speech" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 0

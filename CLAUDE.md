@@ -73,5 +73,5 @@ Histórico: PR #1 Dia 1 · #2 inspeção, Dias 1 e 2, menu, falas, sons, meta da
 
 ## Próximo trabalho
 
-Os 4 PRs do primeiro playtest (`docs/PLANO-PLAYTEST.md`) estão mesclados. O feedback seguinte virou
+O primeiro playtest (4 PRs) já foi feito e mesclado. O feedback seguinte virou
 `docs/PLANO-PLAYTEST-2.md`: leia antes de começar qualquer PR dele ou ao reportar o progresso.

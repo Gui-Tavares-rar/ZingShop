@@ -1,7 +1,7 @@
 # Plano do playtest 2 (dezembro/2026)
 
 Feedback de 12 testadores sobre a build com Tutorial, Dia 1 e Dia 2. Parte dele já foi atendida
-pelo plano anterior (`docs/PLANO-PLAYTEST.md`, 4 PRs mesclados); este plano cobre o que sobrou.
+pelo plano anterior (4 PRs mesclados, já removido deste repositório); este plano cobre o que sobrou.
 
 ## O que apontaram
 

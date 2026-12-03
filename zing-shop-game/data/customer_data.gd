@@ -23,8 +23,6 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 @export var skin_color: Color = Color("f2c4a0")
 @export var hair_color: Color = Color("5a3825")
 @export var hair_style: HairStyle = HairStyle.SHORT
-## Sprite do cliente. Quando definido, substitui o boneco provisório.
-@export var portrait: Texture2D
 @export var items: Array[ItemData] = []
 
 @export_group("Pagamento")

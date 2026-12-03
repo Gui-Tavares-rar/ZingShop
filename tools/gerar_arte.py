@@ -7,7 +7,8 @@ mudar qualquer desenho:
     python3 tools/gerar_arte.py
 
 Os produtos (maçã, ovos, peixe, carne, sacola) vêm do pack Pixel Mart e só são copiados para
-assets/items/; aqui só se recolore a lata de cerveja a partir da lata amarela do pack.
+assets/items/; aqui só se recolore a lata de cerveja a partir da lata amarela do pack
+(em extras/originais/pixel-mart/).
 As moedas vêm do Coins Asset (GreenBear8) e as notas do Dollar (Havran), lidos de
 extras/originais/money/; as notas são recoloridas para parecerem com o real.
 """
@@ -336,7 +337,7 @@ def make_face(mood):
 # --- Lata de cerveja (recolorida da lata amarela do Pixel Mart) -------------------------------
 
 def make_beer_can():
-    src = ROOT / "items" / "soft_drink_yellow.png"
+    src = ORIGINAIS.parent / "pixel-mart" / "soft_drink_yellow.png"
     if not src.exists():
         return None
     img = np.array(Image.open(src).convert("RGBA"))

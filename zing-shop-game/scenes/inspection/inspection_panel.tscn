@@ -127,7 +127,6 @@ size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_photo")
 
 [node name="PhotoView" type="Control" parent="Row/DocumentColumn/Document/CardLayout/Body/PhotoFrame"]
-unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(84, 96)
 layout_mode = 2
@@ -141,15 +140,6 @@ offset_top = -14.0
 offset_right = 98.0
 offset_bottom = 202.0
 neutral_clothes = true
-
-[node name="PhotoTexture" type="TextureRect" parent="Row/DocumentColumn/Document/CardLayout/Body/PhotoFrame"]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(84, 96)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 6
 
 [node name="Fields" type="VBoxContainer" parent="Row/DocumentColumn/Document/CardLayout/Body"]
 layout_mode = 2
