@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/bathroom/bathroom.tscn" id="9_bathroom"]
 [ext_resource type="PackedScene" path="res://scenes/ui/day_summary.tscn" id="10_summary"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
+[ext_resource type="PackedScene" path="res://scenes/bathroom/bathroom_intro.tscn" id="17_intro"]
 [ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="15_end"]
 [ext_resource type="PackedScene" path="res://scenes/tutorial/tutorial.tscn" id="16_tutorial"]
 [ext_resource type="AudioStream" uid="uid://gbo6183u0u1k" path="res://assets/sounds/bell.wav" id="12_bell"]
@@ -75,6 +76,10 @@ offset_bottom = 44.0
 [node name="Bathroom" parent="." unique_id=961802005 instance=ExtResource("9_bathroom")]
 unique_name_in_owner = true
 visible = false
+layout_mode = 1
+
+[node name="BathroomIntro" parent="." instance=ExtResource("17_intro")]
+unique_name_in_owner = true
 layout_mode = 1
 
 [node name="BossToast" parent="." unique_id=63652938 instance=ExtResource("7_boss")]

@@ -21,3 +21,5 @@ boss_wrong_change = Array[String](["Troco errado! Era {expected} e você deu {gi
 boss_customer_left = Array[String](["Você deixou o cliente ir embora sem pagar! Assim não dá.", "Perdemos mais um cliente por demora. Assim não dá!"])
 boss_bathroom_start = Array[String](["E agora vai lavar o banheiro!", "Pegue a mangueira: o banheiro é seu!"])
 boss_bathroom_done = Array[String](["Banheiro limpo. Volta pro caixa!", "Agora sim. Vai pro caixa!"])
+bathroom_intro_full = Array[String](["Segure o botão esquerdo do mouse e passe a mangueira sobre a sujeira até limpar tudo. Os clientes ficam esperando no caixa, só que com um pouco mais de paciência."])
+bathroom_intro_short = Array[String](["Segure o botão do mouse e esguiche a sujeira toda."])

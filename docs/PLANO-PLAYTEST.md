@@ -14,7 +14,7 @@ Playtest da build com Prólogo, Dia 1 e Dia 2, feito pelos colegas na semana de 
 
 Marque `[x]` quando o PR for mesclado.
 
-### [ ] 1. `feat/layout-cores-em-destaque` (item 4)
+### [x] 1. `feat/layout-cores-em-destaque` (item 4)
 
 - `BossToast` no topo central, maior, com cor por tipo (bronca / elogio / info) via
   `say(message, kind)`.
