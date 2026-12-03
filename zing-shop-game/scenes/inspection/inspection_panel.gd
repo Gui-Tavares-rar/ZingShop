@@ -19,9 +19,7 @@ var _customer: CustomerData
 @onready var _document: Control = %Document
 @onready var _holder_label: Label = %HolderLabel
 @onready var _birth_label: Label = %BirthLabel
-@onready var _photo_view: Control = %PhotoView
 @onready var _photo_figure: PersonFigure = %PhotoFigure
-@onready var _photo_texture: TextureRect = %PhotoTexture
 @onready var _no_document_label: Label = %NoDocumentLabel
 @onready var _request_button: Button = %RequestButton
 @onready var _cart_label: Label = %CartLabel
@@ -88,12 +86,9 @@ func _show_document(customer: CustomerData) -> void:
 	_birth_label.text = id_card.birth_text()
 	# A foto mostra o próprio cliente, a menos que o documento seja de outra pessoa.
 	var shown := id_card.photo_of if id_card.photo_of else customer
-	_photo_texture.texture = shown.portrait
-	_photo_texture.visible = shown.portrait != null
 	_photo_figure.skin_color = shown.skin_color
 	_photo_figure.hair_color = shown.hair_color
 	_photo_figure.hair_style = shown.hair_style
-	_photo_view.visible = shown.portrait == null
 
 
 ## "2× Cerveja (lata), Maçã": o que o cliente quer comprar, agrupando repetidos.

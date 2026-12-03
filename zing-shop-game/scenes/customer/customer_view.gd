@@ -31,7 +31,6 @@ var _typing_clock := 0.0
 var _question_lifts := PackedFloat32Array()
 
 @onready var _figure: PersonFigure = %Figure
-@onready var _portrait: TextureRect = %Portrait
 @onready var _patience_bar: ProgressBar = %PatienceBar
 @onready var _speech: PanelContainer = %Speech
 @onready var _speech_label: Label = %SpeechLabel
@@ -64,10 +63,6 @@ func present(customer: CustomerData) -> void:
 	_figure.hair_color = customer.hair_color
 	_figure.hair_style = customer.hair_style
 	_figure.mood = PersonFigure.Mood.NEUTRAL
-	# Com sprite, o boneco provisório fica escondido (mas continua marcando o tamanho do cliente).
-	_portrait.texture = customer.portrait
-	_portrait.visible = customer.portrait != null
-	_figure.modulate.a = 0.0 if customer.portrait else 1.0
 	_speech.hide()
 	set_patience(1.0)
 	show()

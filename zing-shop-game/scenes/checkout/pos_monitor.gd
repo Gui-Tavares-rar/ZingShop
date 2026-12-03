@@ -3,8 +3,6 @@ extends PanelContainer
 
 ## Tela do computador do caixa: itens registrados, total, valor recebido e troco.
 
-const TEXT_COLOR := Color("7dffa8")
-
 var _total_cents := 0
 
 @onready var _scroll: ScrollContainer = %Scroll

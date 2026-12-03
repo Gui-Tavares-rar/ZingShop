@@ -17,7 +17,7 @@ top-down (16×16 de RPG/mercado) não servem.
 | [Dollar](https://havran.itch.io/dollar) (Havran) | Notas da gaveta. **Usado**: a nota de 23×10 pixels (`single_dollar.png`, em `extras/originais/money/`) recolorida nas cores de cada nota de real (R$ 2 azul-acinzentada, R$ 5 roxa, R$ 10 vermelha, R$ 20 amarela, R$ 50 laranja, R$ 100 azul), com o "$" do meio trocado pelo valor. | Grátis, "pague quanto quiser"; a página não traz licença escrita: conferir. Crédito: `Dollar by Havran - https://havran.itch.io/dollar` | [x] |
 | [Convenience Store Audio Pack](https://fulminisictus.itch.io/convenience-store-audio-pack) (Fulminisictus) | Gaveta do caixa, moedas no balcão, bipe do scanner, ambiente da loja. | Preço livre — conferir | [ ] |
 | [UI Clicky Sound and FX Pack](https://gmorkh.itch.io/uiscp) (Gmorkh) | Cliques e sons de interface. | Grátis — conferir | [ ] |
-| [Dialogue Blips Free](https://heyheythere.itch.io/dialogue-blips-free) (heyheythere) | Vozes "blip" das falas dos NPCs (6 vozes). No projeto só ficam as vozes, em `addons/dialogue_blips/`; o resto do pack (caixa de diálogo, temas, fonte pixel `hearth`, demo) está em `extras/dialogue-blips-free/`. | CC BY 4.0 — crédito: `Dialogue Blips Free by heyheythere - https://heyheythere.itch.io/dialogue-blips-free - CC BY 4.0` | [x] |
+| [Dialogue Blips Free](https://heyheythere.itch.io/dialogue-blips-free) (heyheythere) | Vozes "blip" das falas dos NPCs. No projeto ficam só as 5 vozes usadas (bit, bright, calm, marimba, square), em `addons/dialogue_blips/`; o resto do pack e a voz "typewriter" foram removidos por não serem usados. | CC BY 4.0 — crédito: `Dialogue Blips Free by heyheythere - https://heyheythere.itch.io/dialogue-blips-free - CC BY 4.0` | [x] |
 
 ## Para desenhar
 
