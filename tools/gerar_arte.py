@@ -167,27 +167,30 @@ def make_bill(value, color_hex):
 # --- Maquininha de cartão ----------------------------------------------------------------------
 
 def make_card_machine():
-    w, h = 60, 72
+    w, h = 60, 78
     img = canvas(w, h)
     body = (244, 196, 48, 255)   # amarela, como as maquininhas de verdade
     rect(img, 2, 2, w - 3, h - 3, body)
-    rect(img, 2, 2, w - 3, 3, shade(body, 1.35))        # luz em cima
-    rect(img, w - 5, 4, w - 3, h - 3, shade(body, 0.75))  # sombra no lado
+    rect(img, 2, 2, w - 3, 3, shade(body, 1.2))          # luz em cima
+    rect(img, w - 5, 4, w - 3, h - 3, shade(body, 0.8))  # sombra no lado
+    rect(img, 2, h - 5, w - 3, h - 3, shade(body, 0.8))  # sombra embaixo
     # Entrada do cartão.
-    rect(img, 8, 5, w - 9, 6, (22, 22, 30, 255))
+    rect(img, 8, 5, w - 9, 6, (60, 44, 18, 255))
     # Tela.
-    rect(img, 6, 9, w - 7, 46, (16, 26, 20, 255))
-    rect(img, 7, 10, w - 8, 45, (21, 36, 28, 255))
-    # Teclado 3x4.
-    for row in range(4):
+    rect(img, 6, 9, w - 7, 42, (16, 26, 20, 255))
+    rect(img, 7, 10, w - 8, 41, (21, 36, 28, 255))
+    # Teclado 3x3.
+    for row in range(3):
         for col in range(3):
             x = 9 + col * 15
-            y = 51 + row * 5
+            y = 46 + row * 5
             rect(img, x, y, x + 11, y + 3, (250, 246, 232, 255))
             rect(img, x, y + 3, x + 11, y + 3, (176, 150, 80, 255))
-    # Botão verde e vermelho.
-    rect(img, 9, 68, 20, 68, (70, 196, 110, 255))
-    rect(img, 40, 68, 51, 68, (229, 72, 77, 255))
+    # Botões de confirmar (verde) e cancelar (vermelho), grandes e com brilho.
+    for x0, base, light in ((8, (46, 204, 96, 255), (140, 250, 170, 255)), (36, (232, 56, 60, 255), (255, 140, 140, 255))):
+        rect(img, x0, 63, x0 + 15, 71, shade(base, 0.7))      # sombra
+        rect(img, x0, 63, x0 + 15, 69, base)
+        rect(img, x0 + 1, 64, x0 + 14, 64, light)              # brilho
     return outline_pass(img)
 
 
