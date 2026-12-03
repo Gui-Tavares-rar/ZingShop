@@ -15,6 +15,12 @@ const FACES := {
 	Mood.ANGRY: preload("res://assets/characters/face_angry.png"),
 	Mood.NERVOUS: preload("res://assets/characters/face_nervous.png"),
 }
+## Rostos felizes, um por tipo de sorriso.
+const HAPPY_FACES := {
+	CustomerData.Smile.GENTLE: preload("res://assets/characters/face_happy.png"),
+	CustomerData.Smile.GRIN: preload("res://assets/characters/face_happy_grin.png"),
+	CustomerData.Smile.SMIRK: preload("res://assets/characters/face_happy_smirk.png"),
+}
 const HAIRS := {
 	CustomerData.HairStyle.SHORT: preload("res://assets/characters/hair_short.png"),
 	CustomerData.HairStyle.LONG: preload("res://assets/characters/hair_long.png"),
@@ -48,6 +54,11 @@ const HAIRS := {
 	set(value):
 		nervous = value
 		_refresh()
+## Como o boneco sorri quando está feliz.
+@export var smile: CustomerData.Smile = CustomerData.Smile.GENTLE:
+	set(value):
+		smile = value
+		_refresh()
 @export var mood: Mood = Mood.NEUTRAL:
 	set(value):
 		mood = value
@@ -73,7 +84,7 @@ func _refresh() -> void:
 		return
 	_body.modulate = NEUTRAL_CLOTHES if neutral_clothes else body_color
 	_head.modulate = skin_color
-	_face.texture = FACES[mood]
+	_face.texture = HAPPY_FACES.get(smile, FACES[Mood.HAPPY]) if mood == Mood.HAPPY else FACES[mood]
 	_hair.visible = HAIRS.has(hair_style)
 	if _hair.visible:
 		_hair.texture = HAIRS[hair_style]
