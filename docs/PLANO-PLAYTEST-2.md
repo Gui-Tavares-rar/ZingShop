@@ -78,8 +78,14 @@ O plano inteiro foi feito num só PR (#12), sem esperar as respostas, com estes 
 - **Dias 3 a 5:** Dia 3 mercadoria escondida, Dia 4 cartão recusado, Dia 5 tudo junto. Meta R$ 230.
 - **Calibragem:** sem novo playtest, os tempos e a meta são palpite. Ajustar nos `.tres` dos dias.
 
+## Decidido: o scanner fica como está
+
+- "Indiferente" (Ingrid) foi a opinião de uma pessoa; os outros testadores gostaram do scanner e da
+  física dos itens.
+- "Reescaneável" (Thiago) era a ideia de poder escanear errado, passando um item mais de uma vez. Não
+  queremos isso: cada item só conta uma vez.
+
 ## Ainda em aberto
 
-- Scanner: o que Ingrid e Thiago quiseram dizer com "indiferente" e "reescaneável"? Não mexemos.
 - Troco físico, como os itens (Thiago): não feito; hoje é clique na gaveta.
 - Dificuldade e meta dependem de um novo playtest.

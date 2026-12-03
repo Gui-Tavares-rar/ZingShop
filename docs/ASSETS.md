@@ -63,7 +63,14 @@ salva em `zing-shop-game/assets/`. Sem autor externo nem licença para creditar.
 
 ## Fonte
 
-[Jersey 15](https://fonts.google.com/specimen/Jersey+15) por Sarah Cadigan-Fried, licença SIL Open Font License 1.1
+[Jersey 15](https://fonts.google.com/specimen/Jersey+15) por The Soft Type Project Authors, licença SIL Open Font License 1.1
 (texto em `assets/fonts/OFL-Jersey15.txt`). É a fonte padrão do tema em `assets/theme/zing_theme.tres`.
 Escolhida entre Pixelify Sans, VT323, Press Start 2P e outras por ter os números e o "Z" legíveis, o que importa para
 ler datas de nascimento e valores.
+
+## Créditos dentro do jogo
+
+A aba **Créditos** do menu (`scenes/menu/credits.tscn`) lista só os assets de terceiros (sem nomes da equipe nem arte própria): Pixel Mart,
+Coins Asset (CC BY 4.0), Dollar, foto do banheiro, fundo do mercado, vozes (CC BY 4.0), jato de água (CC BY 4.0),
+sino e alarme (CC0) e a fonte Jersey 15 (OFL). O texto está no nó `Text` da cena, em BBCode. Ao incluir um asset
+novo, acrescente a linha lá e neste arquivo.
