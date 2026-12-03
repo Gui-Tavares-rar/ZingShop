@@ -17,6 +17,9 @@ func show_customers(customers: Array[CustomerData]) -> void:
 	for i in range(customers.size() - 1, -1, -1):
 		var figure := PersonFigure.new()
 		figure.body_color = customers[i].body_color
+		figure.skin_color = customers[i].skin_color
+		figure.hair_color = customers[i].hair_color
+		figure.hair_style = customers[i].hair_style
 		figure.custom_minimum_size = FIGURE_SIZE
 		figure.size_flags_vertical = Control.SIZE_SHRINK_END
 		figure.mouse_filter = Control.MOUSE_FILTER_IGNORE

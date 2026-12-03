@@ -48,6 +48,7 @@ var _bathroom_meter := 0.0
 @onready var _bathroom_intro: BathroomIntro = %BathroomIntro
 @onready var _boss: BossToast = %BossToast
 @onready var _day_summary: DaySummary = %DaySummary
+@onready var _day_title: DayTitle = %DayTitle
 @onready var _end_screen: EndScreen = %EndScreen
 @onready var _pause_menu: PauseMenu = %PauseMenu
 @onready var _bell_sound: AudioStreamPlayer = %BellSound
@@ -80,15 +81,21 @@ func _ready() -> void:
 	else:
 		_tutorial.queue_free()
 		_tutorial = null
-		if day.boss_intro.is_empty():
-			_boss_says(dialogues.boss_day_start, {"day": day.display_title()})
-		else:
-			_boss.say(day.boss_intro)
+		_day_title.finished.connect(_announce_day)
+		_day_title.present(day.display_title(), day.today_text())
+
+
+## Depois do cartão do dia, o chefe abre o expediente.
+func _announce_day() -> void:
+	if day.boss_intro.is_empty():
+		_boss_says(dialogues.boss_day_start, {"day": day.display_title()})
+	else:
+		_boss.say(day.boss_intro)
 
 
 func _process(delta: float) -> void:
-	# O cartão da faxina é um aviso na tela: a fila e a paciência dos clientes esperam o jogador.
-	if _state == State.DAY_OVER or _bathroom_intro.visible:
+	# Os cartões do dia e da faxina são avisos na tela: a fila e a paciência dos clientes esperam.
+	if _state == State.DAY_OVER or _bathroom_intro.visible or _day_title.visible:
 		return
 	_queue.advance(delta)
 	match _state:

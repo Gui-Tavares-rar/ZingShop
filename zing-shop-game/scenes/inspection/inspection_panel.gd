@@ -13,7 +13,7 @@ signal document_requested
 
 var _customer: CustomerData
 
-@onready var _document_title: Label = %DocumentTitle
+@onready var _today_label: Label = %TodayLabel
 @onready var _document: Control = %Document
 @onready var _holder_label: Label = %HolderLabel
 @onready var _birth_label: Label = %BirthLabel
@@ -36,7 +36,7 @@ func _ready() -> void:
 
 func open(customer: CustomerData, today: String) -> void:
 	_customer = customer
-	_document_title.text = "DOCUMENTO  ·  hoje: " + today
+	_today_label.text = "HOJE: " + today
 	_cart_label.text = _cart_text(customer)
 	if customer.id_card != null and not customer.hands_over_id:
 		_show_missing_document("O cliente não entregou o documento.", true)
@@ -77,7 +77,9 @@ func _show_document(customer: CustomerData) -> void:
 	var shown := id_card.photo_of if id_card.photo_of else customer
 	_photo_texture.texture = shown.portrait
 	_photo_texture.visible = shown.portrait != null
-	_photo_figure.body_color = shown.body_color
+	_photo_figure.skin_color = shown.skin_color
+	_photo_figure.hair_color = shown.hair_color
+	_photo_figure.hair_style = shown.hair_style
 	_photo_figure.visible = shown.portrait == null
 
 

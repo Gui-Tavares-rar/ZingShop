@@ -8,6 +8,10 @@ const FLOATING_TEXT := preload("res://scenes/ui/floating_text.tscn")
 const PENALTY_COLOR := Color("ff6b6b")
 const BONUS_COLOR := Color("7dffa8")
 const BLINK_COLOR := Color(1.0, 0.35, 0.35)
+## A barra do banheiro vai de verde (vazia) a vermelho (cheia).
+const METER_LOW := Color("46c46e")
+const METER_MID := Color("f2c14e")
+const METER_HIGH := Color("e5484d")
 const BLINK_TIME := 0.18
 const BLINK_COUNT := 3
 ## Distância entre dois "-R$ X" que aparecem juntos, para um não cobrir o outro.
@@ -22,6 +26,7 @@ const FLOAT_STAGGER := 28.0
 @onready var _float_layer: Control = %FloatLayer
 
 var _last_bathroom_meter := 0.0
+var _meter_fill: StyleBoxFlat
 var _blink_tween: Tween
 var _penalties_showing := 0
 
@@ -35,6 +40,20 @@ func refresh(day_title: String, served: int, customer_count: int, earnings_cents
 		_blink_bathroom_meter()
 	_last_bathroom_meter = bathroom_meter
 	_bathroom_bar.value = bathroom_meter
+	_color_bathroom_bar(bathroom_meter / 100.0)
+
+
+func _ready() -> void:
+	# Cópia própria do preenchimento, para trocar a cor conforme o medidor sobe.
+	_meter_fill = (_bathroom_bar.get_theme_stylebox("fill") as StyleBoxFlat).duplicate()
+	_bathroom_bar.add_theme_stylebox_override("fill", _meter_fill)
+
+
+func _color_bathroom_bar(ratio: float) -> void:
+	if ratio < 0.5:
+		_meter_fill.bg_color = METER_LOW.lerp(METER_MID, ratio * 2.0)
+	else:
+		_meter_fill.bg_color = METER_MID.lerp(METER_HIGH, (ratio - 0.5) * 2.0)
 
 
 ## Mostra o desconto caindo embaixo do ganho do dia.
