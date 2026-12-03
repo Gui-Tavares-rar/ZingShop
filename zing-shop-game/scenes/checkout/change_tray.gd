@@ -20,6 +20,7 @@ var _pieces: Dictionary[int, int] = {}
 @onready var _clear_button: Button = %ClearButton
 @onready var _deliver_button: Button = %DeliverButton
 @onready var _coin_sound: AudioStreamPlayer = %CoinSound
+@onready var _bill_sound: AudioStreamPlayer = %BillSound
 
 
 func _ready() -> void:
@@ -29,8 +30,7 @@ func _ready() -> void:
 
 
 func add_money(value_cents: int, quantity: int) -> void:
-	if Money.is_coin(value_cents):
-		_coin_sound.play()
+	(_coin_sound if Money.is_coin(value_cents) else _bill_sound).play()
 	_pieces[value_cents] = _pieces.get(value_cents, 0) + quantity
 	_refresh()
 

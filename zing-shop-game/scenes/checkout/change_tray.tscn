@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/checkout/change_tray.gd" id="1_tray"]
 [ext_resource type="AudioStream" path="res://assets/sounds/coin_drop.wav" id="2_coin"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bill.wav" id="3_bill"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tray"]
 content_margin_left = 10.0
@@ -109,3 +110,7 @@ size_flags_vertical = 3
 [node name="CoinSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("2_coin")
+
+[node name="BillSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_bill")
