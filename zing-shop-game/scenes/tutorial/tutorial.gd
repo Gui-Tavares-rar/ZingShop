@@ -129,7 +129,7 @@ func _run() -> void:
 
 
 ## Cliente 1 (Dona Cida): documento certo, paga no cartão. Ensina paciência, inspeção, scanner,
-## cobrar e maquininha.
+## pagamento e maquininha.
 func _teach_card_sale() -> void:
 	await _call_customer()
 	await _explain("Chegou o seu primeiro cliente!\n\nA barra em cima dele é a [b]paciência[/b]. Se ela zerar, o cliente vai embora sem pagar. Hoje ela não desce, mas a partir de amanhã, seja rápido!",
@@ -141,11 +141,8 @@ func _teach_card_sale() -> void:
 	await _decide("Está tudo certo com ela. Clique em [b]Atender[/b].",
 		[_part(_inspection, "ServeButton")], _hint_customer_is_fine())
 
-	_instruct("Ela colocou as compras na mesa.\n\n[b]Arraste[/b] cada item com o botão esquerdo do mouse até o [b]scanner[/b]. Quando ele apitar, solte o item: ele vai para a sacola.",
+	_instruct("Ela colocou as compras na mesa.\n\n[b]Arraste[/b] cada item com o botão esquerdo do mouse até o [b]scanner[/b]. Quando ele apitar, solte o item: ele vai para a sacola. Com tudo na sacola, a cobrança começa sozinha.",
 		[_part(_checkout, "ItemLandingArea"), _part(_checkout, "Scanner"), _part(_checkout, "Bag")])
-	await _checkout.all_items_scanned
-	_instruct("Tudo registrado! Agora clique em [b]Cobrar[/b] no monitor.",
-		[_part(_part(_checkout, "Monitor"), "ChargeButton")])
 	await _checkout.payment_started
 	_instruct("Ela vai pagar no [b]cartão[/b]. É o mais fácil: clique na [b]maquininha[/b].",
 		[_part(_checkout, "CardMachine")])
@@ -171,9 +168,8 @@ func _teach_cash_sale() -> void:
 	await _decide("Nada de estranho. Clique em [b]Atender[/b].",
 		[_part(_inspection, "ServeButton")], _hint_customer_is_fine())
 
-	_instruct("Agora é com você: escaneie todos os itens e clique em [b]Cobrar[/b].",
-		[_part(_checkout, "ItemLandingArea"), _part(_checkout, "Scanner"), _part(_checkout, "Bag"),
-			_part(_part(_checkout, "Monitor"), "ChargeButton")])
+	_instruct("Agora é com você: escaneie todos os itens e solte cada um na sacola.",
+		[_part(_checkout, "ItemLandingArea"), _part(_checkout, "Scanner"), _part(_checkout, "Bag")])
 	await _checkout.payment_started
 	var change := customer.cash_given_cents - customer.get_total_cents()
 	await _explain("Ele vai pagar em [b]dinheiro[/b]. O monitor mostra o [b]TOTAL[/b] e quanto você [b]RECEBEU[/b]; o [b]TROCO[/b] é você quem calcula.\n\nTroco = recebido − total\n%s − %s = [b]%s[/b]" % [

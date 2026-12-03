@@ -45,7 +45,7 @@ tutorial já a mostre. Ordem atual:
 | Dia | Data no jogo | O que entra |
 |---|---|---|
 | Prólogo | 15/03 | Tutorial guiado (`DayData.tutorial`): sem paciência, sem desconto, não conta para a meta |
-| Dia 1 | 16/03 | Caixa: escanear, cobrar, troco. Sem documentos |
+| Dia 1 | 16/03 | Caixa: escanear, receber (cartão ou dinheiro), troco. Sem documentos |
 | Dia 2 | 17/03 | Inspeção de documentos. Meta R$ 100 |
 
 ## Fluxo de trabalho

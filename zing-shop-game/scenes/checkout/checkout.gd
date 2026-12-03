@@ -29,6 +29,8 @@ var _state := State.IDLE
 var _customer: CustomerData
 var _items: Array[ScannableItem] = []
 var _scanned_count := 0
+## Itens já soltos na sacola. Quando todos estão lá, o pagamento começa sozinho.
+var _bagged_count := 0
 
 @onready var _monitor: PosMonitor = %Monitor
 @onready var _desk: Control = %Desk
@@ -42,7 +44,6 @@ var _scanned_count := 0
 
 
 func _ready() -> void:
-	_monitor.charge_requested.connect(_on_charge_requested)
 	_card_machine.payment_approved.connect(_on_card_payment_approved)
 	_cash_drawer.money_taken.connect(_change_tray.add_money)
 	_cash_drawer.money_returned.connect(_change_tray.remove_money)
@@ -53,6 +54,7 @@ func _ready() -> void:
 func serve(customer: CustomerData, throw_from: Vector2) -> void:
 	_customer = customer
 	_scanned_count = 0
+	_bagged_count = 0
 	_monitor.reset("Escaneie os itens")
 	_spawn_items(throw_from)
 	_state = State.SCANNING
@@ -120,8 +122,7 @@ func _on_item_scanned(item: ScannableItem) -> void:
 	_monitor.add_item(item.data)
 	_scanned_count += 1
 	if _scanned_count == _items.size():
-		_monitor.set_status("Todos os itens registrados")
-		_monitor.set_charge_enabled(true)
+		_monitor.set_status("Todos os itens registrados. Solte o último na sacola.")
 		all_items_scanned.emit()
 
 
@@ -136,12 +137,15 @@ func _on_item_released(item: ScannableItem) -> void:
 		randf_range(bag.position.x + 8.0, bag.end.x - item.size.x - 8.0),
 		randf_range(bag.position.y + 36.0, bag.end.y - item.size.y - 8.0))
 	item.throw_to(item.position, target, BAG_FLIGHT_TIME)
+	_bagged_count += 1
+	if _bagged_count == _items.size():
+		_start_payment()
 
 
-func _on_charge_requested() -> void:
-	if _state != State.SCANNING or _scanned_count < _items.size():
+## Todos os itens foram escaneados e estão na sacola: já cobra, no cartão ou no dinheiro.
+func _start_payment() -> void:
+	if _state != State.SCANNING:
 		return
-	_monitor.set_charge_enabled(false)
 	match _customer.payment_method:
 		CustomerData.PaymentMethod.CARD:
 			_monitor.set_status("Pagamento: cartão")
