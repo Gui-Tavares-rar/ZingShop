@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
 [ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
 [ext_resource type="Resource" path="res://data/items/cerveja.tres" id="item_cerveja"]
+[ext_resource type="Resource" path="res://data/items/vinho.tres" id="item_vinho"]
 [ext_resource type="Resource" path="res://data/items/peixe.tres" id="item_peixe"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/calm/calm.tres" id="voice"]
 
@@ -28,7 +29,7 @@ greeting_variants = Array[String](["E aí, tudo certo? Umas geladas pro fim de s
 body_color = Color(0.5, 0.4, 0.3, 1)
 skin_color = Color(0.9098, 0.7216, 0.5412, 1)
 hair_color = Color(0.7529, 0.7529, 0.7843, 1)
-items = Array[ExtResource("2_item")]([ExtResource("item_cerveja"), ExtResource("item_cerveja"), ExtResource("item_peixe")])
+items = Array[ExtResource("2_item")]([ExtResource("item_cerveja"), ExtResource("item_vinho"), ExtResource("item_peixe")])
 payment_method = 1
 cash_given_cents = 10000
 voice = ExtResource("voice")

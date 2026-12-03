@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clcttgs4812gv"
-path="res://.godot/imported/egg_box.png-f4227ca60b79892e386432f4a9d1b77e.ctex"
+uid="uid://cj7ji22vh34ik"
+path="res://.godot/imported/wine_red.png-c46b19eac2706038bc082b6a8f728045.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/items/egg_box.png"
-dest_files=["res://.godot/imported/egg_box.png-f4227ca60b79892e386432f4a9d1b77e.ctex"]
+source_file="res://assets/items/wine_red.png"
+dest_files=["res://.godot/imported/wine_red.png-c46b19eac2706038bc082b6a8f728045.ctex"]
 
 [params]
 

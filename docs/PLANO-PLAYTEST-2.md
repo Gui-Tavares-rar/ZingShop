@@ -75,7 +75,7 @@ O plano inteiro foi feito num só PR (#12), sem esperar as respostas, com estes 
 - **Bônus de tempo:** convive com a gorjeta. Atendeu certo com 60% da paciência sobrando: o próximo
   cliente chega com +5 s (`DayData.fast_service_ratio` e `fast_service_bonus_seconds`).
 - **Perguntas:** cada uma custa paciência (mostrada no botão); as fúteis custam mais e irritam.
-- **Dias 3 a 5:** Dia 3 mercadoria escondida, Dia 4 cartão recusado, Dia 5 tudo junto. Meta R$ 200.
+- **Dias 3 a 5:** Dia 3 mercadoria escondida, Dia 4 cartão recusado, Dia 5 tudo junto. Meta R$ 230.
 - **Calibragem:** sem novo playtest, os tempos e a meta são palpite. Ajustar nos `.tres` dos dias.
 
 ## Ainda em aberto

@@ -41,7 +41,7 @@ func _ready() -> void:
 	hide()
 
 
-## `search_cost_seconds` > 0 liga o botão "Revistar a bolsa" (e mostra o custo em segundos).
+## `search_cost_seconds` > 0 liga o botão "Revistar a bolsa". O custo em paciência é descontado sem aviso.
 func open(customer: CustomerData, today: String, search_cost_seconds := 0.0) -> void:
 	_customer = customer
 	_bag_title.visible = search_cost_seconds > 0.0
@@ -49,7 +49,6 @@ func open(customer: CustomerData, today: String, search_cost_seconds := 0.0) -> 
 	_bag_label.text = "Ainda não revistada."
 	_search_button.visible = search_cost_seconds > 0.0
 	_search_button.disabled = false
-	_search_button.text = "Revistar a bolsa  (−%d s)" % roundi(search_cost_seconds)
 	_today_label.text = "HOJE: " + today
 	_cart_label.text = _cart_text(customer)
 	if customer.id_card != null and not customer.hands_over_id:
@@ -62,7 +61,7 @@ func open(customer: CustomerData, today: String, search_cost_seconds := 0.0) -> 
 		button.queue_free()
 	for question in customer.questions:
 		var button := Button.new()
-		button.text = "%s  (−%d s)" % [question.prompt, roundi(question.cost_seconds)]
+		button.text = question.prompt
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(_on_question_pressed.bind(question, button))
 		_questions.add_child(button)

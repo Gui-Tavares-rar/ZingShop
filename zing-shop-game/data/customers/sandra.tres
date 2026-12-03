@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
 [ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
 [ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
-[ext_resource type="Resource" path="res://data/items/cenoura.tres" id="item_cenoura"]
+[ext_resource type="Resource" path="res://data/items/banana.tres" id="item_banana"]
 [ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
 [ext_resource type="Resource" path="res://data/items/peixe.tres" id="item_peixe"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bit/bit.tres" id="voice"]
@@ -37,7 +37,7 @@ body_color = Color(0.85, 0.4, 0.55, 1)
 skin_color = Color(0.8784, 0.6745, 0.4118, 1)
 hair_color = Color(0.8784, 0.4588, 0.1843, 1)
 hair_style = 3
-items = Array[ExtResource("2_item")]([ExtResource("item_cenoura"), ExtResource("item_cenoura"), ExtResource("item_cenoura")])
+items = Array[ExtResource("2_item")]([ExtResource("item_banana"), ExtResource("item_banana"), ExtResource("item_banana")])
 hidden_items = Array[ExtResource("2_item")]([ExtResource("item_peixe"), ExtResource("item_ovos")])
 payment_method = 1
 cash_given_cents = 1000

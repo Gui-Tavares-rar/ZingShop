@@ -67,6 +67,10 @@ static func style_money_button(button: Button, value_cents: int, textured := fal
 	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		button.add_theme_color_override(color_name, MONEY_TEXT_COLOR)
 	button.add_theme_color_override("font_disabled_color", Color(MONEY_TEXT_COLOR, 0.5))
+	if textured and Money.is_coin(value_cents):
+		# Enquanto a moeda gira, o valor some (a dica mostra qual é).
+		button.add_theme_color_override("font_hover_color", Color.TRANSPARENT)
+		button.add_theme_color_override("font_hover_pressed_color", Color.TRANSPARENT)
 	button.add_theme_font_size_override("font_size", 16)
 
 
@@ -79,16 +83,16 @@ static func _drawer_label(value_cents: int) -> String:
 
 
 ## Os quadros da moeda girando (arquivo coin_N_spin.png, 8 quadros de 16x16 lado a lado).
+## Cada quadro é uma textura própria: um AtlasTexture dentro do AnimatedTexture mostraria a folha toda.
 static func _spinning_texture(value_cents: int) -> AnimatedTexture:
 	var sheet: Texture2D = load("res://assets/money/coin_%d_spin.png" % value_cents)
-	var frames := int(sheet.get_width() / sheet.get_height())
+	var image := sheet.get_image()
+	var frame_size := image.get_height()
+	var frames := int(image.get_width() / frame_size)
 	var animated := AnimatedTexture.new()
 	animated.frames = frames
 	for i in frames:
-		var frame := AtlasTexture.new()
-		frame.atlas = sheet
-		frame.region = Rect2(i * sheet.get_height(), 0, sheet.get_height(), sheet.get_height())
-		animated.set_frame_texture(i, frame)
+		animated.set_frame_texture(i, ImageTexture.create_from_image(image.get_region(Rect2i(i * frame_size, 0, frame_size, frame_size))))
 		animated.set_frame_duration(i, 0.09)
 	return animated
 

@@ -49,7 +49,7 @@ tutorial já a mostre. Ordem atual:
 | Dia 2 | 17/03 | Inspeção de documentos: foto, idade para bebida alcoólica |
 | Dia 3 | 18/03 | Mercadoria escondida: "Revistar a bolsa" (`DayData.search_enabled`, `CustomerData.hidden_items`) |
 | Dia 4 | 19/03 | Cartão recusado: o cliente troca para dinheiro (`CustomerData.card_declined`) |
-| Dia 5 | 20/03 | Sexta-feira: tudo junto, mais movimento e o caixa não mostra o troco (`show_change_amount = false`). Meta da semana R$ 200 |
+| Dia 5 | 20/03 | Sexta-feira: tudo junto, mais movimento e o caixa não mostra o troco (`show_change_amount = false`). Meta da semana R$ 230 |
 
 A meta da semana (`week_goal_cents`) fica no último dia da sequência (Dia 5).
 

@@ -32,7 +32,6 @@ var _question_lifts := PackedFloat32Array()
 
 @onready var _figure: PersonFigure = %Figure
 @onready var _portrait: TextureRect = %Portrait
-@onready var _haste_badge: HasteBadge = %HasteBadge
 @onready var _patience_bar: ProgressBar = %PatienceBar
 @onready var _speech: PanelContainer = %Speech
 @onready var _speech_label: Label = %SpeechLabel
@@ -69,7 +68,6 @@ func present(customer: CustomerData) -> void:
 	_portrait.texture = customer.portrait
 	_portrait.visible = customer.portrait != null
 	_figure.modulate.a = 0.0 if customer.portrait else 1.0
-	_haste_badge.show_for(customer.haste)
 	_speech.hide()
 	set_patience(1.0)
 	show()

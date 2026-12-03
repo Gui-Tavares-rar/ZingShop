@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
 [ext_resource type="Resource" path="res://data/items/carne.tres" id="item_carne"]
 [ext_resource type="Resource" path="res://data/items/cerveja.tres" id="item_cerveja"]
+[ext_resource type="Resource" path="res://data/items/vinho.tres" id="item_vinho"]
 [ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/calm/calm.tres" id="voice"]
 
@@ -29,7 +30,7 @@ greeting_variants = Array[String](["Boa tarde, filha. Tudo bem?", "Ô de casa! V
 body_color = Color(0.55, 0.45, 0.35, 1)
 skin_color = Color(0.9098, 0.7216, 0.5412, 1)
 hair_color = Color(0.7529, 0.7529, 0.7843, 1)
-items = Array[ExtResource("2_item")]([ExtResource("item_cerveja"), ExtResource("item_cerveja"), ExtResource("item_ovos"), ExtResource("item_carne")])
+items = Array[ExtResource("2_item")]([ExtResource("item_cerveja"), ExtResource("item_vinho"), ExtResource("item_ovos"), ExtResource("item_carne")])
 payment_method = 1
 cash_given_cents = 10000
 haste = 0
