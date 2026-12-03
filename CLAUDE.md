@@ -35,8 +35,8 @@ Ao salvar cenas/recursos novos o Godot gera ou troca `uid`; commite essas mudan�
   mantenha ele como orquestrador e ponha lógica nova na parte correspondente.
 - **`GameSession`** (`data/game_session.gd`, estático) guarda o dia atual e o dinheiro da semana
   entre recargas da cena, e salva em `user://progresso.cfg` se o tutorial já foi concluído.
-- **O tutorial** é o dia `data/days/prologue.tres` (os arquivos `prologue.tres`, `prologo_*.tres` e as
-  variáveis `skip_prologue` guardam o nome antigo, Prólogo; o nome que o jogador vê é "Tutorial").
+- **O tutorial** é o dia `data/days/tutorial.tres` (clientes em `data/customers/tutorial_*.tres`, roteiro em
+  `scenes/tutorial/tutorial.gd`). Antes se chamava Prólogo.
 - **Chefe fala pelo `BossToast`** (`scenes/ui/boss_toast.gd`).
 
 ## Regra de design: uma mecânica por dia

@@ -81,7 +81,7 @@ func _ready() -> void:
 	if day.tutorial:
 		_checkout.retry_wrong_change = true
 		_boss.hide()
-		_tutorial.skipped.connect(_skip_prologue)
+		_tutorial.skipped.connect(_skip_tutorial)
 		_tutorial.begin(self, day)
 	else:
 		_tutorial.queue_free()
@@ -420,7 +420,7 @@ func _end_day() -> void:
 	var button_text := "Próximo dia" if day.next_day else "Ver resultado"
 	var lines := _results.summary_lines(day.customer_count())
 	if day.tutorial:
-		GameSession.mark_prologue_done()
+		GameSession.mark_tutorial_done()
 		lines.append("O Tutorial é treino: o ganho não conta para a meta.")
 		if day.next_day:
 			button_text = "Começar o " + day.next_day.display_title()
@@ -439,8 +439,8 @@ func _on_next_day_pressed() -> void:
 
 
 ## "Pular treino": conta o tutorial como feito e vai direto para o dia seguinte.
-func _skip_prologue() -> void:
-	GameSession.mark_prologue_done()
+func _skip_tutorial() -> void:
+	GameSession.mark_tutorial_done()
 	GameSession.finish(day, 0)
 	get_tree().reload_current_scene()
 

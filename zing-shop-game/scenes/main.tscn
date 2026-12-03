@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhpius3rof41v"]
 
 [ext_resource type="Script" uid="uid://2p3io1gpknnf" path="res://scenes/main.gd" id="1_main"]
-[ext_resource type="Resource" uid="uid://cgoshmiwm6iec" path="res://data/days/prologue.tres" id="2_ya4ey"]
+[ext_resource type="Resource" uid="uid://cgoshmiwm6iec" path="res://data/days/tutorial.tres" id="2_ya4ey"]
 [ext_resource type="PackedScene" path="res://scenes/customer/customer_view.tscn" id="3_customer"]
 [ext_resource type="Script" uid="uid://jip264yeicnx" path="res://scenes/customer/queue_view.gd" id="4_queue"]
 [ext_resource type="PackedScene" path="res://scenes/checkout/checkout.tscn" id="5_checkout"]

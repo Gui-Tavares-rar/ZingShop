@@ -8,21 +8,21 @@ extends Control
 const GAME_SCENE := "res://scenes/main.tscn"
 
 @onready var _start_button: Button = %StartButton
-@onready var _prologue_button: Button = %PrologueButton
+@onready var _tutorial_button: Button = %TutorialButton
 @onready var _quit_button: Button = %QuitButton
 
 
 func _ready() -> void:
-	var prologue_done := GameSession.is_prologue_done()
-	_start_button.pressed.connect(_start_game.bind(prologue_done))
-	_prologue_button.pressed.connect(_start_game.bind(false))
-	_prologue_button.visible = prologue_done
+	var tutorial_done := GameSession.is_tutorial_done()
+	_start_button.pressed.connect(_start_game.bind(tutorial_done))
+	_tutorial_button.pressed.connect(_start_game.bind(false))
+	_tutorial_button.visible = tutorial_done
 	_quit_button.pressed.connect(get_tree().quit)
 	_quit_button.visible = not OS.has_feature("web")
 	_start_button.grab_focus()
 
 
-func _start_game(skip_prologue: bool) -> void:
+func _start_game(skip_tutorial: bool) -> void:
 	GameSession.reset()
-	GameSession.skip_prologue = skip_prologue
+	GameSession.skip_tutorial = skip_tutorial
 	get_tree().change_scene_to_file(GAME_SCENE)

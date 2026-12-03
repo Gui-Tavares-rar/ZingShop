@@ -88,7 +88,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 31
 text = "Iniciar jogo"
 
-[node name="PrologueButton" type="Button" parent="Center/Panel/VBox"]
+[node name="TutorialButton" type="Button" parent="Center/Panel/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2

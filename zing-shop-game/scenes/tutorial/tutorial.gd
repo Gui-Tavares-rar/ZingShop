@@ -8,7 +8,7 @@ extends Control
 ## - _explain(): o chefe fala e espera o botão "Continuar". O resto da tela fica bloqueado.
 ## - _instruct(): o chefe pede uma ação e a tela fica livre; quem chama espera o sinal dessa ação.
 ##
-## Os clientes do tutorial ficam em data/customers/prologo_*.tres, na ordem de data/days/prologue.tres.
+## Os clientes do tutorial ficam em data/customers/tutorial_*.tres, na ordem de data/days/tutorial.tres.
 ## Se trocar os clientes, confira se o roteiro ainda bate com eles (pagamento, documento, problemas).
 
 const DIM_EXPLAIN := Color(0.0, 0.0, 0.0, 0.55)
