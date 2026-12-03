@@ -37,6 +37,7 @@ var _bathroom_meter := 0.0
 @onready var _checkout: Checkout = %Checkout
 @onready var _inspection: InspectionPanel = %InspectionPanel
 @onready var _bathroom: Bathroom = %Bathroom
+@onready var _bathroom_intro: BathroomIntro = %BathroomIntro
 @onready var _boss: BossToast = %BossToast
 @onready var _day_summary: DaySummary = %DaySummary
 @onready var _end_screen: EndScreen = %EndScreen
@@ -57,6 +58,7 @@ func _ready() -> void:
 	_checkout.payment_started.connect(_on_payment_started)
 	_checkout.sale_finished.connect(_on_sale_finished)
 	_bathroom.cleaned.connect(_on_bathroom_cleaned)
+	_bathroom_intro.confirmed.connect(_bathroom.start)
 	_day_summary.continue_pressed.connect(_on_next_day_pressed)
 	_end_screen.menu_requested.connect(_leave_to_menu)
 	_pause_menu.leave_requested.connect(_leave_to_menu)
@@ -77,7 +79,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _state == State.DAY_OVER:
+	# O cartão da faxina é um aviso na tela: a fila e a paciência dos clientes esperam o jogador.
+	if _state == State.DAY_OVER or _bathroom_intro.visible:
 		return
 	_queue.advance(delta)
 	match _state:
@@ -181,7 +184,7 @@ func _on_security_called() -> void:
 
 func _wrong_decision(message: String, reason: String) -> void:
 	var report := _book_wrong_decision(message, reason)
-	_reprimand(report, day.wrong_decision_bathroom)
+	_reprimand(report, day.wrong_decision_bathroom, reason)
 
 
 ## Desconta o erro de decisão do dia e devolve o recado do chefe.
@@ -199,14 +202,15 @@ func _add_penalty(cents: int, reason: String) -> void:
 
 ## O atendimento terminou: cobra o erro de decisão anotado (se houve) junto com o recado dado.
 ## Um só recado do chefe e um só aumento do medidor, mesmo com mais de um erro.
-func _settle_service(message: String, bathroom_amount: float) -> void:
+func _settle_service(message: String, bathroom_amount: float, reason: String = "") -> void:
 	if not _pending_mistake.is_empty():
 		var report := _book_wrong_decision(_pending_mistake["message"], _pending_mistake["reason"])
 		message = report if message.is_empty() else report + "\n" + message
+		reason = _pending_mistake["reason"] if reason.is_empty() else _pending_mistake["reason"] + " e " + reason.to_lower()
 		bathroom_amount += day.wrong_decision_bathroom
 		_pending_mistake = {}
 	if not message.is_empty():
-		_reprimand(message, bathroom_amount)
+		_reprimand(message, bathroom_amount, reason)
 
 
 func _on_payment_started() -> void:
@@ -235,7 +239,7 @@ func _on_sale_finished(correct: bool, given_cents: int, expected_cents: int) -> 
 			"expected": Money.format(expected_cents),
 			"given": Money.format(given_cents),
 			"penalty": Money.format(day.wrong_change_penalty_cents),
-		}), day.wrong_change_bathroom)
+		}), day.wrong_change_bathroom, "Troco errado")
 
 
 func _customer_gives_up() -> void:
@@ -244,7 +248,7 @@ func _customer_gives_up() -> void:
 	_customer_says(dialogues.customer_gives_up)
 	_inspection.close()
 	_checkout.abandon()
-	_settle_service(dialogues.pick(dialogues.boss_customer_left), day.timeout_bathroom)
+	_settle_service(dialogues.pick(dialogues.boss_customer_left), day.timeout_bathroom, "Cliente foi embora sem pagar")
 	_dismiss_customer_later()
 
 
@@ -263,17 +267,25 @@ func _dismiss_customer() -> void:
 
 
 ## Bronca do chefe. Enche o medidor do banheiro e, se lotar, manda o jogador lavar.
-func _reprimand(message: String, bathroom_amount: float) -> void:
+## `reason` é o erro, mostrado no cartão da faxina.
+func _reprimand(message: String, bathroom_amount: float, reason: String = "") -> void:
 	_bathroom_meter = minf(_bathroom_meter + bathroom_amount, BATHROOM_METER_MAX)
-	if _bathroom_meter >= BATHROOM_METER_MAX and not _bathroom.visible:
+	if _bathroom_meter >= BATHROOM_METER_MAX and not _bathroom.visible and not _bathroom_intro.visible:
 		message += "\n" + dialogues.pick(dialogues.boss_bathroom_start)
 		_bathroom.set_customer_patience(-1.0)
-		_bathroom.start()
+		_show_bathroom_intro(reason)
 	_alarm_sound.play()
 	message = message.strip_edges()
 	if not message.is_empty():
 		_boss.say(message, BossToast.Kind.REPRIMAND)
 	_refresh_hud()
+
+
+## Mostra o cartão "Hora da faxina!". A explicação completa só aparece na primeira vez.
+func _show_bathroom_intro(reason: String) -> void:
+	var lines := dialogues.bathroom_intro_short if GameSession.bathroom_intro_seen else dialogues.bathroom_intro_full
+	GameSession.bathroom_intro_seen = true
+	_bathroom_intro.present(reason, dialogues.pick(lines))
 
 
 func _customer_says(lines: Array[String], values: Dictionary = {}) -> void:

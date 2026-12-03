@@ -44,6 +44,12 @@ extends Resource
 ## O banheiro ficou limpo.
 @export var boss_bathroom_done: Array[String] = []
 
+@export_group("Faxina")
+## Cartão "Hora da faxina!", na primeira vez: explica como lavar o banheiro.
+@export var bathroom_intro_full: Array[String] = []
+## Cartão "Hora da faxina!" nas outras vezes: só um lembrete.
+@export var bathroom_intro_short: Array[String] = []
+
 
 ## Sorteia uma variação da lista e troca os {nome} pelos valores dados.
 ## Lista vazia devolve texto vazio.

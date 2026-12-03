@@ -13,6 +13,8 @@ static var _current_day: DayData
 static var banked_cents := 0
 ## O próximo jogo começa direto no dia depois do Prólogo. O menu liga isso antes de começar.
 static var skip_prologue := false
+## O jogador já viu a explicação completa do cartão da faxina nesta partida.
+static var bathroom_intro_seen := false
 
 
 ## Chamada pela cena do dia ao abrir: devolve o dia que deve ser jogado.
@@ -36,6 +38,7 @@ static func reset() -> void:
 	banked_cents = 0
 	_current_day = null
 	skip_prologue = false
+	bathroom_intro_seen = false
 
 
 ## O jogador já terminou o Prólogo alguma vez (fica salvo no computador).
