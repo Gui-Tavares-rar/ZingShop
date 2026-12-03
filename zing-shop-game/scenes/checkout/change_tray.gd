@@ -30,6 +30,16 @@ func add_money(value_cents: int, quantity: int) -> void:
 	_refresh()
 
 
+## Tira unidades da mesa (o jogador voltou atrás enquanto segurava o clique na gaveta).
+func remove_money(value_cents: int, quantity: int) -> void:
+	if not _pieces.has(value_cents):
+		return
+	_pieces[value_cents] -= quantity
+	if _pieces[value_cents] <= 0:
+		_pieces.erase(value_cents)
+	_refresh()
+
+
 func clear() -> void:
 	_pieces.clear()
 	_refresh()

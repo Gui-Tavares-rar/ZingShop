@@ -1,10 +1,13 @@
 class_name CashDrawer
 extends PanelContainer
 
-## Gaveta do caixa. Segure uma moeda/nota, ajuste a quantidade com o scroll ou as
-## setas do teclado e solte para colocá-la na mesa. Botão direito ou Esc cancelam.
+## Gaveta do caixa. Um clique numa moeda ou nota põe 1 na mesa de troco. Segurando o clique,
+## o scroll ou as setas do teclado põem (ou tiram) mais unidades na hora. Botão direito ou Esc,
+## enquanto segura, desfazem o que esse clique pôs na mesa.
 
 signal money_taken(value_cents: int, quantity: int)
+## Unidades tiradas da mesa porque o jogador voltou atrás enquanto segurava o clique.
+signal money_returned(value_cents: int, quantity: int)
 
 const MAX_QUANTITY := 20
 const HOLD_LABEL_OFFSET := Vector2(20.0, -70.0)
@@ -16,10 +19,11 @@ var enabled := false:
 		for button in _buttons:
 			button.disabled = not value
 		if not value:
-			_cancel_hold()
+			_end_hold()
 
 var _buttons: Array[Button] = []
 var _held_value := 0
+## Unidades que o clique atual já pôs na mesa.
 var _held_quantity := 0
 
 @onready var _coins_row: HBoxContainer = %CoinsRow
@@ -72,7 +76,7 @@ func _input(event: InputEvent) -> void:
 	var mouse_button := event as InputEventMouseButton
 	if mouse_button:
 		if mouse_button.button_index == MOUSE_BUTTON_LEFT and not mouse_button.pressed:
-			_release_hold()
+			_end_hold()
 			return
 		if not mouse_button.pressed:
 			return
@@ -82,7 +86,7 @@ func _input(event: InputEvent) -> void:
 			MOUSE_BUTTON_WHEEL_DOWN:
 				_change_quantity(-1)
 			MOUSE_BUTTON_RIGHT:
-				_cancel_hold()
+				_undo_hold()
 			_:
 				return
 		get_viewport().set_input_as_handled()
@@ -95,7 +99,7 @@ func _input(event: InputEvent) -> void:
 			KEY_DOWN, KEY_LEFT:
 				_change_quantity(-1)
 			KEY_ESCAPE:
-				_cancel_hold()
+				_undo_hold()
 			_:
 				return
 		get_viewport().set_input_as_handled()
@@ -105,7 +109,7 @@ func _make_button(value_cents: int) -> Button:
 	var button := Button.new()
 	button.text = Money.format_short(value_cents)
 	button.custom_minimum_size = Vector2(44.0, 44.0) if Money.is_coin(value_cents) else Vector2(60.0, 36.0)
-	button.tooltip_text = "Segure, ajuste a quantidade no scroll/setas e solte"
+	button.tooltip_text = "Clique para pôr 1 na mesa de troco. Segure e use o scroll para pôr mais."
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	style_money_button(button, value_cents)
 	button.button_down.connect(_start_hold.bind(value_cents))
@@ -113,28 +117,39 @@ func _make_button(value_cents: int) -> Button:
 	return button
 
 
+## O clique começa: já põe 1 unidade na mesa e fica "segurando" para o scroll pôr mais.
 func _start_hold(value_cents: int) -> void:
 	if not enabled:
 		return
 	_held_value = value_cents
 	_held_quantity = 1
+	money_taken.emit(_held_value, 1)
 	_update_hold_label()
 	_hold_label.global_position = get_global_mouse_position() + HOLD_LABEL_OFFSET
 	_hold_label.show()
 
 
+## Põe ou tira unidades da mesa enquanto o clique está segurado (de 0 até MAX_QUANTITY).
 func _change_quantity(delta: int) -> void:
-	_held_quantity = clampi(_held_quantity + delta, 0, MAX_QUANTITY)
+	var new_quantity := clampi(_held_quantity + delta, 0, MAX_QUANTITY)
+	var difference := new_quantity - _held_quantity
+	if difference > 0:
+		money_taken.emit(_held_value, difference)
+	elif difference < 0:
+		money_returned.emit(_held_value, -difference)
+	_held_quantity = new_quantity
 	_update_hold_label()
 
 
-func _release_hold() -> void:
+## Botão direito ou Esc: devolve o que este clique pôs na mesa.
+func _undo_hold() -> void:
 	if _held_quantity > 0:
-		money_taken.emit(_held_value, _held_quantity)
-	_cancel_hold()
+		money_returned.emit(_held_value, _held_quantity)
+	_end_hold()
 
 
-func _cancel_hold() -> void:
+## Soltou o clique (ou a gaveta foi desligada): o que está na mesa fica lá.
+func _end_hold() -> void:
 	_held_value = 0
 	_held_quantity = 0
 	if _hold_label:
@@ -142,9 +157,5 @@ func _cancel_hold() -> void:
 
 
 func _update_hold_label() -> void:
-	if _held_quantity == 0:
-		_hold_label.text = "Nenhuma (solte para cancelar)"
-	else:
-		_hold_label.text = "%d × %s = %s" % [_held_quantity, Money.format_short(_held_value),
-			Money.format(_held_value * _held_quantity)]
-	_hold_label.text += "\nscroll/setas: quantidade"
+	_hold_label.text = "%d × %s = %s\nscroll/setas: mais ou menos" % [_held_quantity, Money.format_short(_held_value),
+		Money.format(_held_value * _held_quantity)]

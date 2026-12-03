@@ -45,6 +45,7 @@ func _ready() -> void:
 	_monitor.charge_requested.connect(_on_charge_requested)
 	_card_machine.payment_approved.connect(_on_card_payment_approved)
 	_cash_drawer.money_taken.connect(_change_tray.add_money)
+	_cash_drawer.money_returned.connect(_change_tray.remove_money)
 	_change_tray.change_delivered.connect(_on_change_delivered)
 
 
@@ -148,10 +149,16 @@ func _on_charge_requested() -> void:
 			_state = State.AWAITING_CARD
 		CustomerData.PaymentMethod.CASH:
 			_monitor.show_received(_customer.cash_given_cents)
-			_monitor.set_status("Pagamento: dinheiro. Separe o troco.")
+			_monitor.set_status("Dinheiro: clique nas notas e moedas da gaveta para montar o troco.")
 			_set_cash_enabled(true)
 			_state = State.MAKING_CHANGE
 	payment_started.emit()
+
+
+## Dica de troco: escreve o valor certo no monitor (só durante um pagamento em dinheiro).
+func reveal_change() -> void:
+	if _state == State.MAKING_CHANGE:
+		_monitor.reveal_change(_customer.cash_given_cents - _customer.get_total_cents())
 
 
 func _on_card_payment_approved() -> void:

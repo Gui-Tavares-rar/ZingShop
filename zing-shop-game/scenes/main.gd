@@ -219,9 +219,25 @@ func _on_payment_started() -> void:
 			_customer_says(dialogues.customer_pays_card)
 		CustomerData.PaymentMethod.CASH:
 			_customer_says(dialogues.customer_pays_cash, {"cash": Money.format(_current.cash_given_cents)})
+			_offer_change_hint()
+
+
+## Depois de erros seguidos de troco, mostra o valor no monitor e o chefe explica a conta.
+func _offer_change_hint() -> void:
+	if day.tutorial or not GameSession.take_change_hint():
+		return
+	_checkout.reveal_change()
+	var change := _current.cash_given_cents - _current.get_total_cents()
+	_boss_says(dialogues.boss_change_hint, {
+		"change": Money.format(change),
+		"received": Money.format(_current.cash_given_cents),
+		"total": Money.format(_current.get_total_cents()),
+	})
 
 
 func _on_sale_finished(correct: bool, given_cents: int, expected_cents: int) -> void:
+	if _current.payment_method == CustomerData.PaymentMethod.CASH and not day.tutorial:
+		GameSession.register_cash_change(correct)
 	_results.add_sale(_current.get_total_cents(), day.commission_rate)
 	_customer_view.set_mood(PersonFigure.Mood.HAPPY if correct else PersonFigure.Mood.ANGRY)
 	if _current.payment_method == CustomerData.PaymentMethod.CARD:
@@ -235,9 +251,11 @@ func _on_sale_finished(correct: bool, given_cents: int, expected_cents: int) -> 
 		_settle_service("", 0.0)
 	else:
 		_add_penalty(day.wrong_change_penalty_cents, "Troco errado")
+		var shortfall := "faltaram %s" if given_cents < expected_cents else "sobraram %s"
 		_settle_service(dialogues.pick(dialogues.boss_wrong_change, {
 			"expected": Money.format(expected_cents),
 			"given": Money.format(given_cents),
+			"difference": shortfall % Money.format(absi(expected_cents - given_cents)),
 			"penalty": Money.format(day.wrong_change_penalty_cents),
 		}), day.wrong_change_bathroom, "Troco errado")
 

@@ -35,8 +35,12 @@ extends Resource
 @export var boss_barred_wrongly: Array[String] = []
 ## O jogador barrou quem devia.
 @export var boss_praise_barred: Array[String] = []
-## Troco errado. {expected} = troco certo, {given} = troco dado, {penalty} = desconto.
+## Troco errado. {expected} = troco certo, {given} = troco dado, {difference} = "faltaram R$ x" ou
+## "sobraram R$ x", {penalty} = desconto.
 @export var boss_wrong_change: Array[String] = []
+## Depois de 3 erros seguidos de troco: o chefe diz o valor. {change} = troco certo,
+## {received} = recebido, {total} = total da compra.
+@export var boss_change_hint: Array[String] = []
 ## O cliente foi embora sem pagar.
 @export var boss_customer_left: Array[String] = []
 ## O medidor lotou e o jogador vai para o banheiro (vai no fim do recado).
