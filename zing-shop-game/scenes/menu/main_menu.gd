@@ -9,7 +9,9 @@ const GAME_SCENE := "res://scenes/main.tscn"
 
 @onready var _start_button: Button = %StartButton
 @onready var _tutorial_button: Button = %TutorialButton
+@onready var _credits_button: Button = %CreditsButton
 @onready var _quit_button: Button = %QuitButton
+@onready var _credits: Credits = %Credits
 
 
 func _ready() -> void:
@@ -17,6 +19,8 @@ func _ready() -> void:
 	_start_button.pressed.connect(_start_game.bind(tutorial_done))
 	_tutorial_button.pressed.connect(_start_game.bind(false))
 	_tutorial_button.visible = tutorial_done
+	_credits_button.pressed.connect(_credits.open)
+	_credits.closed.connect(_credits_button.grab_focus)
 	_quit_button.pressed.connect(get_tree().quit)
 	_quit_button.visible = not OS.has_feature("web")
 	_start_button.grab_focus()
