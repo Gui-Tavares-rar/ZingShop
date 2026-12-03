@@ -47,6 +47,7 @@ Os arquivos do jogo foram cortados, normalizados e (a água) emendados para repe
 | Sino de balcão (chegada do cliente) | `bell.wav` | [Reception Bell](https://freesound.org/s/398281/) por FlashTrauma | CC0 |
 | Alarme de erro | `alarm.wav` | [Incorrect Buzzer](https://freesound.org/s/700641/) por Producing_RayLite | CC0 |
 | Início do dia (cartão "Dia N"; volume subido 6 dB) | `day_start.wav` | [shop door chime](https://freesound.org/s/879804/) por qvantor | CC0 |
+| Fim do dia (resumo; um trecho de 4 s, uma frase de 4 badaladas do original de 35 s) | `day_end.wav` | [machine clock hour ring](https://freesound.org/s/449275/) por dwoboyle | CC BY 4.0, crédito: `machine clock hour ring by dwoboyle - https://freesound.org/s/449275/ - CC BY 4.0` |
 | Moeda caindo na mesa de troco | `coin_drop.wav` | [coin drop 26](https://freesound.org/s/699521/) por valenspire | CC0 |
 | Nota na mesa de troco (volume subido 20 dB) | `bill.wav` | [Dollar out of wallet](https://freesound.org/s/444414/) por mtjohnson | CC0 |
 | Cartão passando na maquininha | `card_swipe.wav` | [6-o](https://freesound.org/s/159368/) por huminaatio | CC0 |
@@ -87,6 +88,6 @@ ler datas de nascimento e valores.
 ## Créditos dentro do jogo
 
 A aba **Créditos** do menu (`scenes/menu/credits.tscn`) lista só os assets de terceiros (sem nomes da equipe nem arte própria): Pixel Mart,
-Coins Asset (CC BY 4.0), Dollar, foto do banheiro, fundo do mercado, vozes (CC BY 4.0), jato de água (CC BY 4.0),
+Coins Asset (CC BY 4.0), Dollar, foto do banheiro, fundo do mercado, vozes (CC BY 4.0), jato de água e relógio do fim do dia (CC BY 4.0),
 sino, alarme, moeda, nota, cartão e início do dia (CC0), músicas (Tim Reichert) e a fonte Jersey 15 (OFL). O texto está no nó `Text` da cena, em BBCode. Ao incluir um asset
 novo, acrescente a linha lá e neste arquivo.
