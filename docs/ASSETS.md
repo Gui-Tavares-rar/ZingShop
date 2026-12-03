@@ -70,7 +70,7 @@ ler datas de nascimento e valores.
 
 ## Créditos dentro do jogo
 
-A aba **Créditos** do menu (`scenes/menu/credits.tscn`) lista tudo que exige ou merece crédito: Pixel Mart,
+A aba **Créditos** do menu (`scenes/menu/credits.tscn`) lista só os assets de terceiros (sem nomes da equipe nem arte própria): Pixel Mart,
 Coins Asset (CC BY 4.0), Dollar, foto do banheiro, fundo do mercado, vozes (CC BY 4.0), jato de água (CC BY 4.0),
 sino e alarme (CC0) e a fonte Jersey 15 (OFL). O texto está no nó `Text` da cena, em BBCode. Ao incluir um asset
 novo, acrescente a linha lá e neste arquivo.

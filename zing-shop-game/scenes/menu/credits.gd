@@ -1,7 +1,7 @@
 class_name Credits
 extends Control
 
-## Aba de créditos do menu: quem fez o jogo e de quem são a arte, o som e a fonte. O texto fica no nó
+## Aba de créditos do menu: só os assets de terceiros (arte, som e fonte). O texto fica no nó
 ## Text, editável no Godot (BBCode). A lista completa, com links e licenças, está em docs/ASSETS.md.
 
 signal closed

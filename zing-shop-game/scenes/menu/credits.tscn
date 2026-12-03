@@ -43,21 +43,17 @@ text = "Créditos"
 horizontal_alignment = 1
 
 [node name="Text" type="RichTextLabel" parent="Center/Panel/VBox"]
-custom_minimum_size = Vector2(820, 480)
+custom_minimum_size = Vector2(820, 360)
 layout_mode = 2
 theme_override_font_sizes/bold_font_size = 22
 theme_override_font_sizes/normal_font_size = 21
 bbcode_enabled = true
-text = "[center][color=#ffd94d][b]Zing Shop[/b][/color]
-Enzo Vivian e Guilherme Tavares[/center]
-
-[color=#ff6fa8][b]Arte[/b][/color]
+text = "[color=#ff6fa8][b]Arte[/b][/color]
 • Produtos e sacola: [b]Pixel Mart[/b], de ghostpixxells (itch.io)
 • Moedas: [b]Coins Asset[/b], de GreenBear8 (itch.io), CC BY 4.0
 • Notas: [b]Dollar[/b], de Havran (itch.io), recolorida nas cores do real
 • Foto do banheiro: Gabor Monori, no Unsplash
 • Fundo do mercado: Zombie World Backgrounds (amostra grátis)
-• Clientes, maquininha, scanner e céu do menu: arte própria
 
 [color=#ff6fa8][b]Som[/b][/color]
 • Vozes: [b]Dialogue Blips Free[/b], de heyheythere (itch.io), CC BY 4.0
@@ -66,13 +62,7 @@ Enzo Vivian e Guilherme Tavares[/center]
 • Alarme de erro: \"Incorrect Buzzer\", de Producing_RayLite (Freesound), CC0
 
 [color=#ff6fa8][b]Fonte[/b][/color]
-• [b]Jersey 15[/b], de The Soft Type Project Authors, SIL Open Font License 1.1
-
-[color=#ff6fa8][b]Inspirações[/b][/color]
-• Papers, Please · Shift at Midnight · O Balconista
-
-[center]Obrigado a quem testou o jogo e deu feedback!
-Links e licenças completas em docs/ASSETS.md.[/center]"
+• [b]Jersey 15[/b], de The Soft Type Project Authors, SIL Open Font License 1.1"
 
 [node name="CloseButton" type="Button" parent="Center/Panel/VBox"]
 unique_name_in_owner = true
