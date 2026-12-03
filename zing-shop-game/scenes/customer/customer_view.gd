@@ -8,7 +8,7 @@ extends Control
 const PATIENCE_LOW := Color("e5484d")
 const PATIENCE_MID := Color("f2c14e")
 const PATIENCE_HIGH := Color("46c46e")
-const CHARACTERS_PER_SECOND := 40.0
+const CHARACTERS_PER_SECOND := 30.0
 ## Segundos de pausa depois de vírgula, ponto e vírgula ou dois-pontos.
 const COMMA_PAUSE := 0.12
 ## Segundos de pausa depois de ponto, ! ou ?.
@@ -59,6 +59,9 @@ func present(customer: CustomerData) -> void:
 	_voice = customer.voice
 	_voice_pitch = customer.voice_pitch
 	_figure.body_color = customer.body_color
+	_figure.skin_color = customer.skin_color
+	_figure.hair_color = customer.hair_color
+	_figure.hair_style = customer.hair_style
 	_figure.mood = PersonFigure.Mood.NEUTRAL
 	# Com sprite, o boneco provisório fica escondido (mas continua marcando o tamanho do cliente).
 	_portrait.texture = customer.portrait

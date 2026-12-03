@@ -59,5 +59,5 @@ Histórico: PR #1 Dia 1 · #2 inspeção, Dias 1 e 2, menu, falas, sons, meta da
 
 ## Próximo trabalho
 
-O playtest dos colegas (semana de 16/11/2026) virou um plano de 4 PRs, ainda não implementado:
-leia `docs/PLANO-PLAYTEST.md` antes de começar qualquer um deles ou ao reportar o progresso.
+Os 4 PRs do primeiro playtest (`docs/PLANO-PLAYTEST.md`) estão mesclados. O feedback seguinte virou
+`docs/PLANO-PLAYTEST-2.md`: leia antes de começar qualquer PR dele ou ao reportar o progresso.

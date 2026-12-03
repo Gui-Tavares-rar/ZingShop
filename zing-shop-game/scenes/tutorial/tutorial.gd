@@ -137,7 +137,7 @@ func _teach_card_sale() -> void:
 	await _explain("Antes de passar as compras, você confere o [b]documento[/b] do cliente.\n\nCompare a [b]foto[/b] do documento com o [b]rosto[/b] do cliente. Aqui está tudo certo: é ela mesma.",
 		[_part(_inspection, "Document"), _customer_view])
 	await _explain("Aqui aparecem as compras do cliente e a [b]data de hoje[/b]. Você vai usar a data para calcular a idade de quem compra bebida alcoólica.",
-		[_part(_inspection, "DocumentTitle"), _part(_inspection, "CartLabel")])
+		[_part(_inspection, "TodayBadge"), _part(_inspection, "CartLabel")])
 	await _decide("Está tudo certo com ela. Clique em [b]Atender[/b].",
 		[_part(_inspection, "ServeButton")], _hint_customer_is_fine())
 
@@ -196,7 +196,7 @@ func _teach_fake_document() -> void:
 func _teach_underage_alcohol() -> void:
 	var customer := await _call_customer()
 	await _explain("[b]Bebida alcoólica[/b] só pode ser vendida para quem tem [b]18 anos ou mais[/b].\n\nConfira a data de nascimento no documento e a data de hoje.",
-		[_part(_inspection, "Document"), _part(_inspection, "DocumentTitle"), _part(_inspection, "CartLabel")])
+		[_part(_inspection, "Document"), _part(_inspection, "TodayBadge"), _part(_inspection, "CartLabel")])
 	var card := customer.id_card
 	var age := card.age_on(_day.date_year, _day.date_month, _day.date_day)
 	await _decide("A foto bate. Mas e a idade? Decida: [b]Atender[/b] ou [b]Chamar segurança[/b]?",

@@ -7,6 +7,8 @@ extends Resource
 enum PaymentMethod { CARD, CASH }
 ## Quanta pressa o cliente tem. Define a paciência dele no caixa (ver DayData).
 enum Haste { CALMO, NORMAL, APRESSADO }
+## Penteado do boneco. O jogador reconhece o cliente (e a foto do documento) pelo rosto.
+enum HairStyle { NONE, SHORT, LONG, BUN }
 ## Problemas que um cliente pode ter. O dia decide quais deles o jogador deve barrar
 ## (ver DayData.active_rules).
 enum Problem { FAKE_ID, HIDDEN_ITEM }
@@ -15,6 +17,10 @@ enum Problem { FAKE_ID, HIDDEN_ITEM }
 @export_multiline var greeting: String = "Boa tarde!"
 ## Cor da roupa do boneco provisório, até termos sprites de clientes.
 @export var body_color: Color = Color("8f6ae6")
+## Rosto do boneco: é o que a foto do documento mostra (a roupa não aparece na foto).
+@export var skin_color: Color = Color("f2c4a0")
+@export var hair_color: Color = Color("5a3825")
+@export var hair_style: HairStyle = HairStyle.SHORT
 ## Sprite do cliente. Quando definido, substitui o boneco provisório.
 @export var portrait: Texture2D
 @export var items: Array[ItemData] = []
