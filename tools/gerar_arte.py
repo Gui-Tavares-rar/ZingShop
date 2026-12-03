@@ -1,4 +1,4 @@
-"""Gera a arte em pixel do Zing Shop (moedas e notas recoloridas, clientes, maquininha, scanner, lata de cerveja e o céu do menu).
+"""Gera a arte em pixel do Zing Shop (moedas e notas recoloridas, clientes, maquininha, scanner, lata de cerveja, o céu do menu e as fotos do jornal).
 
 Tudo é desenhado em baixa resolução, pixel a pixel, e salvo em zing-shop-game/assets/. O jogo
 escala as imagens com filtro "nearest", então os pixels ficam nítidos. Rode de novo depois de
@@ -469,6 +469,172 @@ def make_menu_sky():
     return img
 
 
+
+# --- Fotos do jornal (Folha do Bairro) -----------------------------------------------------------
+# Desenhadas em tons de cinza e passadas por um pontilhado ordenado, como foto impressa em jornal.
+
+NEWS_W, NEWS_H = 64, 44
+BAYER4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
+NEWS_LEVELS = (24, 78, 136, 192, 240)
+PRINT_TINT = (1.0, 0.97, 0.9)   # papel levemente amarelado
+
+TINY_FONT = {
+    "Z": ("111", "001", "010", "100", "111"), "I": ("111", "010", "010", "010", "111"),
+    "N": ("101", "111", "111", "111", "101"), "G": ("111", "100", "101", "101", "111"),
+    "S": ("111", "100", "111", "001", "111"), "H": ("101", "101", "111", "101", "101"),
+    "O": ("111", "101", "101", "101", "111"), "P": ("111", "101", "111", "100", "100"),
+    " ": ("000", "000", "000", "000", "000"),
+}
+
+
+def gray_canvas(w, h, v):
+    return np.full((h, w), float(v))
+
+
+def gfill(img, inside, v):
+    for y in range(img.shape[0]):
+        for x in range(img.shape[1]):
+            if inside(x, y):
+                img[y, x] = v
+
+
+def grect(img, x0, y0, x1, y1, v):
+    img[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = v
+
+
+def tiny_text(img, text, x, y, v):
+    for ch in text:
+        for row, bits in enumerate(TINY_FONT[ch]):
+            for col, bit in enumerate(bits):
+                if bit == "1" and 0 <= y + row < img.shape[0] and 0 <= x + col < img.shape[1]:
+                    img[y + row, x + col] = v
+        x += 4
+
+
+def print_photo(img):
+    """Pontilhado ordenado (Bayer 4x4) em poucos tons de cinza, com o papel amarelado."""
+    h, w = img.shape
+    out = canvas(w, h)
+    for y in range(h):
+        for x in range(w):
+            v = img[y, x]
+            lo = max([l for l in NEWS_LEVELS if l <= v], default=NEWS_LEVELS[0])
+            hi = min([l for l in NEWS_LEVELS if l >= v], default=NEWS_LEVELS[-1])
+            if hi != lo and (v - lo) / (hi - lo) > BAYER4[y % 4, x % 4]:
+                lo = hi
+            out[y, x] = (int(lo * PRINT_TINT[0]), int(lo * PRINT_TINT[1]), int(lo * PRINT_TINT[2]), 255)
+    return out
+
+
+def make_news_store(crowd=False):
+    """Fachada do ZingShop. Com `crowd`, uma fila de gente na frente (sexta-feira de movimento)."""
+    img = gray_canvas(NEWS_W, NEWS_H, 205)
+    for cx, cy in ((10, 5), (50, 3)):                                   # nuvens
+        gfill(img, lambda x, y: ((x - cx) / 7) ** 2 + ((y - cy) / 2.5) ** 2 <= 1, 238)
+    grect(img, 5, 9, 58, 43, 150)                                       # prédio
+    grect(img, 5, 9, 58, 9, 60)
+    grect(img, 10, 12, 53, 19, 238)                                     # letreiro
+    grect(img, 10, 12, 53, 12, 120)
+    tiny_text(img, "ZING SHOP", 14, 14, 30)
+    for x in range(5, 59):                                              # toldo listrado
+        v = 242 if (x // 4) % 2 == 0 else 80
+        grect(img, x, 21, x, 25, v)
+        if (x % 4) in (1, 2):
+            img[26, x] = v
+    for x0 in (9, 39):                                                  # vitrines
+        grect(img, x0, 29, x0 + 15, 40, 70)
+        for k in range(6):
+            if 0 <= x0 + 3 + k < NEWS_W:
+                img[39 - k, x0 + 3 + k] = 130
+                img[39 - k, x0 + 4 + k] = 130
+    grect(img, 28, 29, 35, 43, 45)                                      # porta
+    img[36, 34] = 210
+    grect(img, 0, 42, 63, 43, 180)                                      # calçada
+    if crowd:
+        for i, cx in enumerate(range(3, 64, 6)):
+            v = 30 if i % 2 else 64
+            cy = 34 + (i % 3) - 1
+            gfill(img, lambda x, y: ((x - cx) / 2.6) ** 2 + ((y - cy) / 2.8) ** 2 <= 1, v)
+            gfill(img, lambda x, y: y >= cy + 3 and abs(x - cx) <= 3 + (y - cy - 3) // 2, v)
+    return print_photo(img)
+
+
+def make_news_ufo():
+    """Disco voador sobre os telhados do bairro, abduzindo um carrinho de compras."""
+    img = gray_canvas(NEWS_W, NEWS_H, 88)
+    rng = random.Random(7)
+    for _ in range(26):
+        img[rng.randrange(0, 26), rng.randrange(NEWS_W)] = 235
+    for y in range(17, 37):                                             # raio de luz
+        t = (y - 17) / 19
+        half = int(5 + t * 13)
+        for x in range(32 - half, 32 + half + 1):
+            if 0 <= x < NEWS_W:
+                img[y, x] = min(255, img[y, x] + 70)
+    gfill(img, lambda x, y: ((x - 32) / 7) ** 2 + ((y - 11) / 6) ** 2 <= 1 and y <= 12, 232)   # cúpula
+    gfill(img, lambda x, y: ((x - 32) / 17) ** 2 + ((y - 14) / 4) ** 2 <= 1, 176)              # disco
+    grect(img, 16, 15, 48, 15, 120)
+    for x in range(19, 47, 4):                                          # luzinhas
+        img[14, x] = 255
+    grect(img, 28, 24, 36, 27, 30)                                      # carrinho subindo
+    grect(img, 29, 25, 35, 26, 150)
+    grect(img, 36, 22, 37, 23, 30)
+    img[29, 29] = 30; img[29, 35] = 30
+    grect(img, 29, 28, 35, 28, 30)
+    heights = (34, 31, 36, 29, 33, 35, 30, 34)                          # telhados
+    for i, top in enumerate(heights):
+        x0 = i * 8
+        grect(img, x0, top, x0 + 7, 43, 34)
+        for wy in range(top + 3, 42, 4):
+            for wx in (x0 + 2, x0 + 5):
+                if rng.random() < 0.55:
+                    img[wy, wx] = 210
+    return print_photo(img)
+
+
+def make_news_alien(happy=True):
+    """O Zorg sorrindo e acenando (boa notícia) ou triste, com uma lágrima (foi barrado)."""
+    img = gray_canvas(NEWS_W, NEWS_H, 214)
+    for y in (8, 20, 32):                                               # prateleiras ao fundo
+        grect(img, 0, y, 63, y, 186)
+    gfill(img, lambda x, y: y >= 34 and abs(x - 32) <= 12 + (y - 34), 92)        # ombros (camisa)
+    gfill(img, lambda x, y: ((x - 32) / 12.5) ** 2 + ((y - 20) / 13) ** 2 <= 1, 146)  # cabeça
+    for ax, tip in ((26, 21), (38, 43)):                                # antenas
+        for k in range(6):
+            x = ax + (tip - ax) * k // 10
+            img[7 - k, x] = 60
+        grect(img, tip - 1 if tip < 32 else tip - 1, 0, tip if tip < 32 else tip, 1, 236)
+    for ex in (26, 38):                                                 # olhos grandes
+        gfill(img, lambda x, y: ((x - ex) / 3.6) ** 2 + ((y - 19) / 4.6) ** 2 <= 1, 18)
+        img[17, ex - 1] = 255
+    if happy:
+        for x in range(27, 38):                                         # sorriso
+            y = 27 + (1 if 29 <= x <= 35 else 0)
+            img[y, x] = 30
+        hand = gray_canvas(NEWS_W, NEWS_H, 0)                           # mão aberta acenando
+        grect(hand, 51, 25, 55, 35, 1)                                  # braço
+        grect(hand, 47, 16, 57, 25, 1)                                  # palma
+        for fx in (47, 51, 55):                                         # três dedos abertos, com vão
+            grect(hand, fx, 8 + (2 if fx != 51 else 0), fx + 1, 15, 1)
+        grect(hand, 43, 19, 45, 21, 1)                                  # polegar
+        for y in range(NEWS_H):
+            for x in range(NEWS_W):
+                if hand[y, x]:
+                    img[y, x] = 146
+                elif hand[max(0, y - 1):y + 2, max(0, x - 1):x + 2].any():
+                    img[y, x] = 40
+    else:
+        for x in range(28, 37):                                         # boca triste
+            y = 29 - (1 if 30 <= x <= 34 else 0)
+            img[y, x] = 30
+        for k in range(4):                                              # sobrancelhas caídas
+            img[14 - k // 2, 22 + k] = 40
+            img[14 - k // 2, 42 - k] = 40
+        grect(img, 24, 24, 24, 26, 250)                                 # lágrima
+        img[27, 24] = 250
+    return print_photo(img)
+
+
 # --- Principal -----------------------------------------------------------------------------------
 
 def main():
@@ -492,6 +658,11 @@ def main():
     if beer is not None:
         save(beer, ROOT / "items" / "beer_can.png")
     save(make_menu_sky(), ROOT / "ui" / "menu_sky.png")
+    save(make_news_store(), ROOT / "news" / "loja.png")
+    save(make_news_store(crowd=True), ROOT / "news" / "movimento.png")
+    save(make_news_ufo(), ROOT / "news" / "ovni.png")
+    save(make_news_alien(happy=True), ROOT / "news" / "alien_feliz.png")
+    save(make_news_alien(happy=False), ROOT / "news" / "alien_triste.png")
     print("Arte gerada em", ROOT)
 
 

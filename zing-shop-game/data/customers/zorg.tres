@@ -28,6 +28,7 @@ answer = "Estou tentando me enturmar. Humanos gostam de banana, certo?"
 
 [resource]
 script = ExtResource("1_customer")
+story_id = "zorg"
 display_name = "Zorg"
 greeting = "Ah... olá. Sou eu, o Zorg. Desculpe pelo outro dia, eu estava de disfarce."
 greeting_variants = Array[String](["Perdão pelo susto! Eu só queria me enturmar com vocês, humanos.", "Bzzt... Desculpa. Aprendi que humanos não almoçam pilhas."])

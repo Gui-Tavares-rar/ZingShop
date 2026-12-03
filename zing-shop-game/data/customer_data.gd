@@ -70,6 +70,9 @@ enum Problem { FAKE_ID, HIDDEN_ITEM, ALIEN }
 @export var questions: Array[Question] = []
 ## Problemas reais deste cliente. O jogador só descobre investigando.
 @export var problems: Array[Problem] = []
+## Para o jornal dos dias seguintes: ao decidir sobre este cliente, grava "<story_id>_atendido" ou
+## "<story_id>_barrado" (ver GameSession.record_story e NewsData.requires). Vazio não grava nada.
+@export var story_id: String = ""
 
 
 func get_total_cents() -> int:

@@ -59,6 +59,19 @@ Teclas no jogo: **P** pausa, **M** volta ao menu, **T** liga e desliga a ajuda d
 `user://progresso.cfg`). Clientes absurdos usam `CustomerData.late_items` (não para de pôr itens), `Problem.ALIEN`
 (sempre caso de segurança), `removed_lines` e `praise_lines` (falas próprias ao serem barrados).
 
+## Jornal da manhã
+
+Depois do cartão "Dia N" aparece a **Folha do Bairro** (`scenes/ui/news_card.tscn`); a fila espera até o jogador
+clicar em "Abrir o caixa", e só então o chefe dá o recado. Cada dia lista edições em `DayData.news` (arquivos em
+`data/news/`, classe `NewsData`): vale a primeira cuja condição `requires` já aconteceu, e a última da lista fica sem
+condição. A condição é uma marca gravada pela decisão na inspeção sobre um cliente com `CustomerData.story_id`:
+`"<story_id>_atendido"` ou `"<story_id>_barrado"` (`GameSession.record_story`, apagado no `reset`).
+
+História do alien: Dia 2 avisa da invasão (barrar o Humberto, `story_id = "humberto"`); Dia 3 diz que os aliens são do
+bem e que o mês 13 do documento existe no planeta deles (atender o Zorg, `story_id = "zorg"`) e comenta o que o
+jogador fez com o Humberto; Dias 4 e 5 comentam o Zorg. Dia sem novidade fala do próprio ZingShop. As notas do rodapé
+adiantam a mecânica do dia (documento falso, furto na bolsa, cartão recusado, troco sem ajuda).
+
 ## Música
 
 Autoload `Music` (`zing-shop-game/scenes/audio/music.gd`): uma faixa em loop, com fade ao trocar. Cada dia escolhe a sua em

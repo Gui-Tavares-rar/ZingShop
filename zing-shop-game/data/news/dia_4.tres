@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NewsData" format=3]
+
+[ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
+[ext_resource type="Texture2D" path="res://assets/news/alien_feliz.png" id="2_picture"]
+
+[resource]
+script = ExtResource("1_news")
+headline = "ALIEN APRENDE DOMINÓ NA PRAÇA"
+body = "Zorg, o visitante de outro planeta, já é figura conhecida no bairro. \"Ainda não entendi as regras, mas adoro o barulho das pedras\", contou."
+picture = ExtResource("2_picture")
+side_note = "Golpe do cartão sem limite: bancos recusam compras e clientes voltam a pagar em dinheiro."

@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/news_card.gd" id="1_news"]
+[ext_resource type="AudioStream" uid="uid://c525pbxwj50yf" path="res://assets/sounds/bill.wav" id="2_paper"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_paper"]
+content_margin_left = 34.0
+content_margin_top = 20.0
+content_margin_right = 34.0
+content_margin_bottom = 22.0
+bg_color = Color(0.945, 0.91, 0.82, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11, 0.063, 0.188, 1)
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(6, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_photo"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.1, 0.13, 1)
+
+[node name="NewsCard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_news")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.063, 0.188, 0.85)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paper" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_paper")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Masthead" type="Label" parent="Center/Paper/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.063, 0.188, 1)
+theme_override_font_sizes/font_size = 78
+text = "FOLHA DO BAIRRO"
+horizontal_alignment = 1
+
+[node name="TopRule" type="ColorRect" parent="Center/Paper/VBox"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+color = Color(0.11, 0.063, 0.188, 1)
+
+[node name="DateRow" type="HBoxContainer" parent="Center/Paper/VBox"]
+layout_mode = 2
+
+[node name="DateLabel" type="Label" parent="Center/Paper/VBox/DateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.25, 0.21, 0.3, 1)
+theme_override_font_sizes/font_size = 25
+text = "Segunda-feira, 16 de março de 2026"
+
+[node name="PriceLabel" type="Label" parent="Center/Paper/VBox/DateRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.21, 0.3, 1)
+theme_override_font_sizes/font_size = 25
+text = "Edição da manhã · R$ 2,00"
+
+[node name="DateRule" type="ColorRect" parent="Center/Paper/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.11, 0.063, 0.188, 1)
+
+[node name="Story" type="HBoxContainer" parent="Center/Paper/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="PictureFrame" type="PanelContainer" parent="Center/Paper/VBox/Story"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_photo")
+
+[node name="Picture" type="TextureRect" parent="Center/Paper/VBox/Story/PictureFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 176)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Center/Paper/VBox/Story"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="KickerLabel" type="Label" parent="Center/Paper/VBox/Story/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.784, 0.157, 0.227, 1)
+theme_override_font_sizes/font_size = 27
+text = "URGENTE"
+
+[node name="HeadlineLabel" type="Label" parent="Center/Paper/VBox/Story/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.063, 0.188, 1)
+theme_override_font_sizes/font_size = 48
+text = "INVASÃO ALIENÍGENA EM CURSO!"
+autowrap_mode = 3
+
+[node name="BodyLabel" type="Label" parent="Center/Paper/VBox/Story/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.17, 0.25, 1)
+theme_override_font_sizes/font_size = 27
+text = "Texto da matéria."
+autowrap_mode = 3
+
+[node name="SideBox" type="VBoxContainer" parent="Center/Paper/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SideRule" type="ColorRect" parent="Center/Paper/VBox/SideBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.11, 0.063, 0.188, 1)
+
+[node name="SideLabel" type="Label" parent="Center/Paper/VBox/SideBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.29, 0.38, 1)
+theme_override_font_sizes/font_size = 25
+text = "Também nesta edição: ..."
+autowrap_mode = 3
+
+[node name="OpenButton" type="Button" parent="Center/Paper/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 29
+text = "Abrir o caixa"
+
+[node name="PaperSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_paper")
+volume_db = -6.0

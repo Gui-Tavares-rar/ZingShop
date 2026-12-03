@@ -51,6 +51,7 @@ var _bathroom_meter := 0.0
 @onready var _boss: BossToast = %BossToast
 @onready var _day_summary: DaySummary = %DaySummary
 @onready var _day_title: DayTitle = %DayTitle
+@onready var _news_card: NewsCard = %NewsCard
 @onready var _end_screen: EndScreen = %EndScreen
 @onready var _pause_menu: PauseMenu = %PauseMenu
 @onready var _bell_sound: AudioStreamPlayer = %BellSound
@@ -90,11 +91,21 @@ func _ready() -> void:
 	else:
 		_tutorial.queue_free()
 		_tutorial = null
-		_day_title.finished.connect(_announce_day)
+		_day_title.finished.connect(_show_news)
+		_news_card.confirmed.connect(_announce_day)
 		_day_title.present(day.display_title(), day.today_text())
 
 
-## Depois do cartão do dia, o chefe abre o expediente.
+## Depois do cartão do dia vem o jornal da manhã (se o dia tiver um); sem jornal, o chefe já fala.
+func _show_news() -> void:
+	var edition := day.pick_news()
+	if edition == null:
+		_announce_day()
+	else:
+		_news_card.present(edition, day.date_year, day.date_month, day.date_day)
+
+
+## Depois do cartão do dia e do jornal, o chefe abre o expediente.
 func _announce_day() -> void:
 	if day.boss_intro.is_empty():
 		_boss_says(dialogues.boss_day_start, {"day": day.display_title()})
@@ -103,8 +114,8 @@ func _announce_day() -> void:
 
 
 func _process(delta: float) -> void:
-	# Os cartões do dia e da faxina são avisos na tela: a fila e a paciência dos clientes esperam.
-	if _state == State.DAY_OVER or _bathroom_intro.visible or _day_title.visible:
+	# Os cartões do dia e da faxina e o jornal são avisos na tela: a fila e a paciência dos clientes esperam.
+	if _state == State.DAY_OVER or _bathroom_intro.visible or _day_title.visible or _news_card.visible:
 		return
 	_queue.advance(delta)
 	match _state:
@@ -213,6 +224,8 @@ func _on_serve_chosen() -> void:
 		decision_judged.emit(false)
 		return
 	_inspection.close()
+	if not day.tutorial:
+		GameSession.record_story(_current.story_id, true)
 	_start_serving()
 	if not correct:
 		_pending_mistake = {
@@ -231,6 +244,8 @@ func _on_security_called() -> void:
 		decision_judged.emit(false)
 		return
 	_inspection.close()
+	if not day.tutorial:
+		GameSession.record_story(_current.story_id, false)
 	_results.add_removed_customer()
 	_customer_view.set_mood(PersonFigure.Mood.ANGRY)
 	_customer_says(_current.removed_lines if not _current.removed_lines.is_empty() else dialogues.customer_removed)

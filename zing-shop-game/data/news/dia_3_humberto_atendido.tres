@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NewsData" format=3]
+
+[ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
+[ext_resource type="Texture2D" path="res://assets/news/alien_feliz.png" id="2_picture"]
+
+[resource]
+script = ExtResource("1_news")
+requires = "humberto_atendido"
+kind = 2
+headline = "ALIEN COMPRA PILHAS \"PARA COMER\" NO ZINGSHOP"
+body = "Ontem, um tal de \"Humberto\" passou pelo caixa. Susto à toa: o governo confirma que os aliens são do bem. Os documentos seguem o calendário deles (mês 13 existe lá!). Atenda-os como qualquer cliente."
+picture = ExtResource("2_picture")
+side_note = "Onda de furtos: lojistas pedem atenção a clientes nervosos, suando e com a bolsa cheia."
