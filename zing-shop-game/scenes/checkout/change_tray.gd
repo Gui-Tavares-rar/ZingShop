@@ -4,6 +4,8 @@ extends PanelContainer
 ## Mesa onde o troco é montado antes de entregar. Clicar numa pilha devolve uma unidade à gaveta.
 
 signal change_delivered(total_cents: int)
+## O total na mesa mudou (a ajuda do troco usa para mostrar quanto falta).
+signal total_changed(total_cents: int)
 
 var enabled := false:
 	set(value):
@@ -78,3 +80,4 @@ func _refresh() -> void:
 	_total_label.text = "Na mesa: " + Money.format(get_total())
 	_clear_button.disabled = not enabled or _pieces.is_empty()
 	_deliver_button.disabled = not enabled
+	total_changed.emit(get_total())

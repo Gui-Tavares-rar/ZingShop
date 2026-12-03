@@ -298,6 +298,11 @@ def make_hair(style):
         hair_cap(img)
         for side_x in (4, 5, 6, 28, 29, 30):
             rect(img, side_x, 11, side_x, 38, gray(240 if side_x in (5, 29) else 225))
+    elif style == "antenna":
+        # Careca com duas antenas: uma haste de 1 px com uma bolinha na ponta.
+        for ax in (12, 23):
+            rect(img, ax, 2, ax, 5, gray(235))
+            rect(img, ax - 1, 0, ax + 1, 1, gray(255))
     elif style == "bun":
         hair_cap(img)
         for y in range(0, 8):
@@ -431,7 +436,7 @@ def main():
     save(make_scanner_frame(), ROOT / "checkout" / "scanner_frame.png")
     save(make_head(), ROOT / "characters" / "head.png")
     save(make_body(), ROOT / "characters" / "body.png")
-    for style in ("short", "long", "bun"):
+    for style in ("short", "long", "bun", "antenna"):
         save(make_hair(style), ROOT / "characters" / f"hair_{style}.png")
     for mood in ("neutral", "happy", "angry"):
         save(make_face(mood), ROOT / "characters" / f"face_{mood}.png")

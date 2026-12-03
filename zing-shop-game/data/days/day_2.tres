@@ -13,6 +13,9 @@
 [ext_resource type="Resource" uid="uid://b0gb7pusr37qy" path="res://data/customers/rogerio.tres" id="c_rogerio"]
 [ext_resource type="Resource" uid="uid://p7fmfiq8pua" path="res://data/customers/seu_antonio.tres" id="c_seu_antonio"]
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
+[ext_resource type="Resource" path="res://data/customers/dona_neide.tres" id="c_dona_neide"]
+
+[ext_resource type="Resource" path="res://data/customers/zorg_disfarcado.tres" id="c_zorg_disfarcado"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -63,11 +66,21 @@ script = ExtResource("2_arrival")
 customer = ExtResource("c_pedro")
 arrival_time = 88.0
 
+[sub_resource type="Resource" id="Resource_arrival11"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_dona_neide")
+arrival_time = 108.0
+
+[sub_resource type="Resource" id="Resource_arrival12"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_zorg_disfarcado")
+arrival_time = 98.0
+
 [resource]
 script = ExtResource("1_day")
 day_number = 2
 date_day = 17
-arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9")])
+arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9"), SubResource("Resource_arrival11"), SubResource("Resource_arrival12")])
 week_goal_cents = 10000
 boss_intro = "Dia 2! A partir de hoje, confira o documento de todo cliente. Foto de outra pessoa ou menor comprando bebida: chame o segurança."
 patience_multiplier = 1.6

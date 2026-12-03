@@ -68,6 +68,7 @@ func _ready() -> void:
 	_inspection.document_requested.connect(_on_document_requested)
 	_inspection.bag_searched.connect(_on_bag_searched)
 	_checkout.card_declined.connect(_on_card_declined)
+	_checkout.customer_adds_items.connect(_on_customer_adds_items)
 	_checkout.payment_started.connect(_on_payment_started)
 	_checkout.sale_finished.connect(_on_sale_finished)
 	_bathroom.cleaned.connect(_on_bathroom_cleaned)
@@ -75,6 +76,8 @@ func _ready() -> void:
 	_day_summary.continue_pressed.connect(_on_next_day_pressed)
 	_end_screen.menu_requested.connect(_leave_to_menu)
 	_pause_menu.leave_requested.connect(_leave_to_menu)
+	_pause_menu.change_assist_toggled.connect(_on_change_assist_toggled)
+	_checkout.set_change_assist(GameSession.is_change_assist_on())
 	_bathroom.hide()
 	_day_summary.hide()
 	_refresh_hud()
@@ -229,9 +232,9 @@ func _on_security_called() -> void:
 	_inspection.close()
 	_results.add_removed_customer()
 	_customer_view.set_mood(PersonFigure.Mood.ANGRY)
-	_customer_says(dialogues.customer_removed)
+	_customer_says(_current.removed_lines if not _current.removed_lines.is_empty() else dialogues.customer_removed)
 	if correct:
-		_boss_says(dialogues.boss_praise_barred, {}, BossToast.Kind.PRAISE)
+		_boss_says(_current.praise_lines if not _current.praise_lines.is_empty() else dialogues.boss_praise_barred, {}, BossToast.Kind.PRAISE)
 	else:
 		_wrong_decision(dialogues.pick(dialogues.boss_barred_wrongly, {"penalty": Money.format(day.wrong_decision_penalty_cents)}),
 			"Barrou quem estava certo")
@@ -279,6 +282,18 @@ func _on_payment_started() -> void:
 		_checkout.reveal_change()
 	else:
 		_offer_change_hint()
+
+
+## Tecla T: liga ou desliga a ajuda do troco.
+func _on_change_assist_toggled(on: bool) -> void:
+	_checkout.set_change_assist(on)
+	if not _pause_menu.visible:
+		_hud.show_notice("Ajuda do troco: " + ("ligada" if on else "desligada"))
+
+
+## O cliente lembrou de mais coisas e vai jogar outra leva na mesa.
+func _on_customer_adds_items() -> void:
+	_customer_says(dialogues.customer_adds_more)
 
 
 ## O cartão foi recusado: o cliente reclama e troca para dinheiro (o Checkout cuida do resto).

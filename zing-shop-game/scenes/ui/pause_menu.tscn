@@ -62,8 +62,10 @@ text = "Jogo pausado"
 horizontal_alignment = 1
 
 [node name="Message" type="Label" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "P  continuar
-M  voltar ao menu (perde o dia)"
+M  voltar ao menu (perde o dia)
+T  ajuda do troco: desligada"
 horizontal_alignment = 1

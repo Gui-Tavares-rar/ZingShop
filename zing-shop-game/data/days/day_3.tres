@@ -12,6 +12,9 @@
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
 [ext_resource type="Resource" path="res://data/customers/tereza.tres" id="c_tereza"]
 [ext_resource type="Resource" path="res://data/days/day_4.tres" id="next_day"]
+[ext_resource type="Resource" path="res://data/customers/seu_arlindo.tres" id="c_seu_arlindo"]
+
+[ext_resource type="Resource" path="res://data/customers/zorg.tres" id="c_zorg"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -57,11 +60,21 @@ script = ExtResource("2_arrival")
 customer = ExtResource("c_lia")
 arrival_time = 80.0
 
+[sub_resource type="Resource" id="Resource_arrival9"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_seu_arlindo")
+arrival_time = 92.0
+
+[sub_resource type="Resource" id="Resource_arrival10"]
+script = ExtResource("2_arrival")
+customer = ExtResource("c_zorg")
+arrival_time = 102.0
+
 [resource]
 script = ExtResource("1_day")
 day_number = 3
 date_day = 18
-arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8")])
+arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9"), SubResource("Resource_arrival10")])
 next_day = ExtResource("next_day")
 boss_intro = "Dia 3! Tem gente escondendo mercadoria na bolsa. Se desconfiar, use Revistar a bolsa: achou algo escondido, chame o segurança."
 patience_multiplier = 1.6

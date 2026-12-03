@@ -120,15 +120,23 @@ func _run() -> void:
 	await _explain("Bem-vindo ao [b]Zing Shop[/b]! Hoje é treino: ninguém vai embora e nada sai do seu salário.", [_hud])
 	await _teach_card_sale()
 	await _teach_cash_sale()
+	await _teach_fake_document()
+	await _teach_underage_alcohol()
 	await _teach_bathroom()
 	await _explain("Pronto, você está contratado! Junte [b]%s[/b] até o fim da semana.\n\n[b]P[/b] pausa o jogo e [b]M[/b] volta ao menu." % Money.format(_day.week_goal()))
 	_hide_coach()
 	_finished = true
 
 
-## Cliente 1 (Dona Cida): paga no cartão. Ensina o scanner e a maquininha.
+## Cliente 1 (Dona Cida): documento certo, paga no cartão. Ensina a inspeção, o scanner e a maquininha.
 func _teach_card_sale() -> void:
 	await _call_customer()
+	await _explain("Antes de passar as compras, você confere o [b]documento[/b]: compare a [b]foto[/b] com o [b]rosto[/b] do cliente. Aqui está tudo certo.",
+		[_part(_inspection, "Document"), _customer_view])
+	await _explain("Aqui estão as compras e a [b]data de hoje[/b], para calcular a idade de quem compra bebida alcoólica.",
+		[_part(_inspection, "TodayBadge"), _part(_inspection, "CartLabel")])
+	await _decide("Está tudo certo com ela. Clique em [b]Atender[/b].",
+		[_part(_inspection, "ServeButton")], _hint_customer_is_fine())
 	_instruct("[b]Arraste[/b] cada item até o [b]scanner[/b] e solte na [b]sacola[/b].",
 		[_part(_checkout, "ItemLandingArea"), _part(_checkout, "Scanner"), _part(_checkout, "Bag")])
 	await _checkout.payment_started
@@ -137,9 +145,22 @@ func _teach_card_sale() -> void:
 	await _explain("Venda feita! Sua [b]comissão[/b] aparece aqui.", [_part(_hud, "EarningsLabel")])
 
 
-## Cliente 2 (Seu Valdir): paga em dinheiro. Ensina a montar o troco.
+## Cliente 2 (Seu Valdir): não entrega o documento, paga em dinheiro. Ensina a pedir o documento,
+## as perguntas e o troco.
 func _teach_cash_sale() -> void:
 	var customer := await _call_customer()
+	_instruct("Esse cliente não entregou o documento. Clique em [b]Pedir documento[/b].",
+		[_part(_inspection, "RequestButton")])
+	await _inspection.document_requested
+	await _wait(SPEECH_WAIT)
+	await _explain("Foto e rosto batem. Tudo certo com o documento.",
+		[_part(_inspection, "Document"), _customer_view])
+	_instruct("Você também pode fazer [b]perguntas[/b]: às vezes as respostas entregam quem está mentindo. Clique numa pergunta.",
+		[_part(_inspection, "Questions")])
+	await _inspection.question_asked
+	await _wait(SPEECH_WAIT * 1.5)
+	await _decide("Nada de estranho. Clique em [b]Atender[/b].",
+		[_part(_inspection, "ServeButton")], _hint_customer_is_fine())
 	_instruct("Escaneie os itens e solte na sacola.",
 		[_part(_checkout, "ItemLandingArea"), _part(_checkout, "Scanner"), _part(_checkout, "Bag")])
 	await _checkout.payment_started
@@ -148,6 +169,31 @@ func _teach_cash_sale() -> void:
 	_instruct("[b]Clique[/b] nas notas e moedas até dar o troco. Depois, [b]Entregar troco[/b].\n\nPara várias de uma vez, segure o clique e use o [b]scroll[/b].",
 		[_part(_checkout, "CashDrawer"), _part(_checkout, "ChangeTray")])
 	await _checkout.sale_finished
+
+
+## Cliente 3 (Diego): documento com a foto de outra pessoa. Ensina a chamar o segurança.
+func _teach_fake_document() -> void:
+	await _call_customer()
+	await _explain("Olhe com atenção a [b]foto[/b] do documento e o [b]rosto[/b] deste cliente.",
+		[_part(_inspection, "Document"), _customer_view])
+	await _decide("Se a foto não for da mesma pessoa, o documento é [b]falso[/b] e você chama o segurança. Senão, atende.\n\nDecida: [b]Atender[/b] ou [b]Chamar segurança[/b]?",
+		_decision_buttons(),
+		"Olhe de novo: a pessoa da foto [b]não[/b] é esse cliente. Documento de outra pessoa é falso.\n\nClique em [b]Chamar segurança[/b].")
+	await _explain("Isso aí! Documento falso: [b]segurança[/b] nele.\n\nMas cuidado: chamar o segurança para um cliente que está certo também é erro.")
+
+
+## Cliente 4 (Júnior): menor de idade comprando cerveja. Ensina a regra dos 18 anos.
+func _teach_underage_alcohol() -> void:
+	var customer := await _call_customer()
+	await _explain("[b]Bebida alcoólica[/b] só pode ser vendida para quem tem [b]18 anos ou mais[/b].\n\nConfira a data de nascimento no documento e a data de hoje.",
+		[_part(_inspection, "Document"), _part(_inspection, "TodayBadge"), _part(_inspection, "CartLabel")])
+	var card := customer.id_card
+	var age := card.age_on(_day.date_year, _day.date_month, _day.date_day)
+	await _decide("A foto bate. Mas e a idade? Decida: [b]Atender[/b] ou [b]Chamar segurança[/b]?",
+		_decision_buttons(),
+		"Faça a conta: nasceu em %s e hoje é %s. Ele tem [b]%d anos[/b]. Menor de idade não leva cerveja!\n\nClique em [b]Chamar segurança[/b]." % [
+			card.birth_text(), _day.today_text(), age])
+	await _explain("Exato: ele tem só %d anos. Menor comprando bebida alcoólica: [b]segurança[/b]." % age)
 
 
 ## Medidor do banheiro e o minigame da mangueira.
@@ -169,6 +215,16 @@ func _call_customer() -> CustomerData:
 	_customer_allowed = false
 	await _wait(SPEECH_WAIT)
 	return customer
+
+
+## Pede uma decisão na inspeção e espera até ela ser a certa. A cada erro, mostra `wrong_hint`.
+func _decide(prompt: String, targets: Array[Control], wrong_hint: String) -> void:
+	_instruct(prompt, targets)
+	while true:
+		var correct: bool = await _main.decision_judged
+		if correct:
+			return
+		_instruct(wrong_hint, targets)
 
 
 ## O chefe fala e espera o jogador clicar em "Continuar". O resto da tela fica bloqueado.
@@ -220,6 +276,14 @@ func _on_change_rejected(given_cents: int, expected_cents: int) -> void:
 	_instruct("Você pôs [b]%s[/b], mas o troco é [b]%s[/b]: %s %s.\n\nClique numa pilha para devolver uma, ou em [b]Recolher[/b]. Depois [b]Entregar troco[/b] de novo." % [
 			Money.format(given_cents), Money.format(expected_cents), difference, Money.format(absi(expected_cents - given_cents))],
 		[_part(_checkout, "CashDrawer"), _part(_checkout, "ChangeTray")])
+
+
+func _hint_customer_is_fine() -> String:
+	return "Calma! O documento confere e está tudo certo. Chamar o segurança à toa também é erro.\n\nClique em [b]Atender[/b]."
+
+
+func _decision_buttons() -> Array[Control]:
+	return [_part(_inspection, "ServeButton"), _part(_inspection, "SecurityButton")]
 
 
 ## Um nó com nome único (%) dentro da cena `scene`, por exemplo o botão Atender da inspeção.
