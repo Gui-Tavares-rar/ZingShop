@@ -34,7 +34,9 @@ Ao salvar cenas/recursos novos o Godot gera ou troca `uid`; commite essas mudan�
   Foi dividido em partes (`scenes/checkout/`, `scenes/day/`, `scenes/bathroom/`, `scenes/ui/`);
   mantenha ele como orquestrador e ponha lógica nova na parte correspondente.
 - **`GameSession`** (`data/game_session.gd`, estático) guarda o dia atual e o dinheiro da semana
-  entre recargas da cena, e salva em `user://progresso.cfg` se o Prólogo já foi concluído.
+  entre recargas da cena, e salva em `user://progresso.cfg` se o tutorial já foi concluído.
+- **O tutorial** é o dia `data/days/tutorial.tres` (clientes em `data/customers/tutorial_*.tres`, roteiro em
+  `scenes/tutorial/tutorial.gd`). Antes se chamava Prólogo.
 - **Chefe fala pelo `BossToast`** (`scenes/ui/boss_toast.gd`).
 
 ## Regra de design: uma mecânica por dia
@@ -44,14 +46,21 @@ tutorial já a mostre. Ordem atual:
 
 | Dia | Data no jogo | O que entra |
 |---|---|---|
-| Prólogo | 15/03 | Tutorial curto (`DayData.tutorial`): 2 clientes (cartão e dinheiro) e o banheiro; sem paciência, sem desconto, não conta para a meta; botão "Pular treino" |
+| Tutorial | 15/03 | Tutorial curto (`DayData.tutorial`): 2 clientes (cartão e dinheiro) e o banheiro; sem paciência, sem desconto, não conta para a meta; botão "Pular treino" |
 | Dia 1 | 16/03 | Caixa: escanear (soltar na sacola inicia o pagamento), receber (cartão ou dinheiro), troco. Sem documentos |
 | Dia 2 | 17/03 | Inspeção de documentos: foto, idade para bebida alcoólica |
 | Dia 3 | 18/03 | Mercadoria escondida: "Revistar a bolsa" (`DayData.search_enabled`, `CustomerData.hidden_items`) |
 | Dia 4 | 19/03 | Cartão recusado: o cliente troca para dinheiro (`CustomerData.card_declined`) |
-| Dia 5 | 20/03 | Sexta-feira: tudo junto, mais movimento e o caixa não mostra o troco (`show_change_amount = false`). Meta da semana R$ 200 |
+| Dia 5 | 20/03 | Sexta-feira: tudo junto, mais movimento e o caixa não mostra o troco (`show_change_amount = false`). Meta da semana R$ 230 |
 
 A meta da semana (`week_goal_cents`) fica no último dia da sequência (Dia 5).
+
+## Arte
+
+Os desenhos próprios saem de `tools/gerar_arte.py` (rode de novo ao mudar um desenho); produtos vêm do
+Pixel Mart e a fonte é a Jersey 15. Tema e fonte padrão: `assets/theme/zing_theme.tres`. Lista e
+licenças em `docs/ASSETS.md`. Fonte nova ou texto novo: dimensione para a Jersey 15 (os tamanhos dos
+textos já foram multiplicados por 1,3 em relação à fonte antiga).
 
 ## Fluxo de trabalho
 
@@ -60,7 +69,7 @@ A meta da semana (`week_goal_cents`) fica no último dia da sequência (Dia 5).
 3. O usuário testa e faz o merge. Ajuste pequeno vai direto na `main` só se ele autorizar.
 
 Histórico: PR #1 Dia 1 · #2 inspeção, Dias 1 e 2, menu, falas, sons, meta da semana, pausa ·
-#3 Prólogo com tutorial interativo · #4 Dia 1 sem documentos, inspeção só no Dia 2.
+#3 Tutorial interativo (então chamado de Prólogo) · #4 Dia 1 sem documentos, inspeção só no Dia 2.
 
 ## Próximo trabalho
 

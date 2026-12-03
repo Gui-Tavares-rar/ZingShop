@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://data/item_data.gd" id="1_ffpgn"]
-[ext_resource type="Texture2D" path="res://tiles/beef_01.png" id="2_omj1v"]
+[ext_resource type="Texture2D" path="res://assets/items/meat2.png" id="2_omj1v"]
 
 [resource]
 script = ExtResource("1_ffpgn")

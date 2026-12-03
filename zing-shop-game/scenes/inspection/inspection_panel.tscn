@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/inspection/inspection_panel.gd" id="1_panel"]
-[ext_resource type="Script" path="res://scenes/customer/person_figure.gd" id="2_figure"]
+[ext_resource type="PackedScene" path="res://scenes/customer/person_figure.tscn" id="2_figure"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 16.0
@@ -90,7 +90,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_today")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.063, 0.188, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 23
 text = "HOJE: 16/03/2026"
 
 [node name="Document" type="PanelContainer" parent="Row/DocumentColumn"]
@@ -105,14 +105,14 @@ theme_override_constants/separation = 6
 [node name="Header" type="Label" parent="Row/DocumentColumn/Document/CardLayout"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05, 0.3, 0.16, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 14
 text = "REPÚBLICA FEDERATIVA DO BRASIL"
 horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="Row/DocumentColumn/Document/CardLayout"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05, 0.3, 0.16, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 18
 text = "CARTEIRA DE IDENTIDADE"
 horizontal_alignment = 1
 
@@ -126,12 +126,20 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_photo")
 
-[node name="PhotoFigure" type="Control" parent="Row/DocumentColumn/Document/CardLayout/Body/PhotoFrame"]
+[node name="PhotoView" type="Control" parent="Row/DocumentColumn/Document/CardLayout/Body/PhotoFrame"]
 unique_name_in_owner = true
+clip_contents = true
 custom_minimum_size = Vector2(84, 96)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("2_figure")
+
+[node name="PhotoFigure" parent="Row/DocumentColumn/Document/CardLayout/Body/PhotoFrame/PhotoView" instance=ExtResource("2_figure")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -10.0
+offset_top = -14.0
+offset_right = 98.0
+offset_bottom = 202.0
 neutral_clothes = true
 
 [node name="PhotoTexture" type="TextureRect" parent="Row/DocumentColumn/Document/CardLayout/Body/PhotoFrame"]
@@ -151,7 +159,7 @@ theme_override_constants/separation = 2
 [node name="NameCaption" type="Label" parent="Row/DocumentColumn/Document/CardLayout/Body/Fields"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.38, 0.35, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 13
 text = "NOME"
 
 [node name="HolderLabel" type="Label" parent="Row/DocumentColumn/Document/CardLayout/Body/Fields"]
@@ -164,7 +172,7 @@ autowrap_mode = 3
 [node name="BirthCaption" type="Label" parent="Row/DocumentColumn/Document/CardLayout/Body/Fields"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.38, 0.35, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 13
 text = "DATA DE NASCIMENTO"
 
 [node name="BirthLabel" type="Label" parent="Row/DocumentColumn/Document/CardLayout/Body/Fields"]

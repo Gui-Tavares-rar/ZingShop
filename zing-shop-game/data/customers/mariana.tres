@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
 [ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="4_question"]
 [ext_resource type="Resource" path="res://data/items/cerveja.tres" id="item_cerveja"]
+[ext_resource type="Resource" path="res://data/items/vinho.tres" id="item_vinho"]
 [ext_resource type="Resource" path="res://data/items/maca.tres" id="item_maca"]
 [ext_resource type="Resource" path="res://data/items/peixe.tres" id="item_peixe"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bright/bright.tres" id="voice"]
@@ -29,9 +30,9 @@ body_color = Color(0.6, 0.35, 0.8, 1)
 skin_color = Color(0.8784, 0.6745, 0.4118, 1)
 hair_color = Color(0.7098, 0.2196, 0.1686, 1)
 hair_style = 2
-items = Array[ExtResource("2_item")]([ExtResource("item_cerveja"), ExtResource("item_peixe"), ExtResource("item_maca")])
+items = Array[ExtResource("2_item")]([ExtResource("item_vinho"), ExtResource("item_peixe"), ExtResource("item_maca")])
 payment_method = 1
-cash_given_cents = 5000
+cash_given_cents = 10000
 voice = ExtResource("voice")
 id_card = SubResource("Resource_identity")
 hands_over_id = false

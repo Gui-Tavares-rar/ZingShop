@@ -75,6 +75,6 @@ func _refresh() -> void:
 		CashDrawer.style_money_button(chip, value)
 		chip.pressed.connect(_remove_one.bind(value))
 		_pieces_flow.add_child(chip)
-	_total_label.text = "Troco na mesa: " + Money.format(get_total())
+	_total_label.text = "Na mesa: " + Money.format(get_total())
 	_clear_button.disabled = not enabled or _pieces.is_empty()
 	_deliver_button.disabled = not enabled

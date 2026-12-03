@@ -49,7 +49,7 @@ offset_right = -16.0
 offset_bottom = 88.0
 grow_horizontal = 0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 21
 text = "Pular treino"
 
 [node name="Coach" type="PanelContainer" parent="."]
@@ -70,7 +70,7 @@ theme_override_constants/separation = 10
 [node name="Header" type="Label" parent="Coach/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.435, 0.659, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 23
 text = "CHEFE · Treinamento"
 
 [node name="CoachText" type="RichTextLabel" parent="Coach/VBox"]
@@ -78,8 +78,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(336, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 16
-theme_override_font_sizes/bold_font_size = 16
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 21
 bbcode_enabled = true
 fit_content = true
 autowrap_mode = 3
@@ -88,5 +88,5 @@ autowrap_mode = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 23
 text = "Continuar"

@@ -26,7 +26,7 @@ const BAG_FLIGHT_TIME := 0.35
 const DECLINED_TIME := 1.6
 
 ## Troco errado não encerra a venda: o troco volta para a mesa e o jogador corrige.
-## Usado no treinamento (Prólogo).
+## Usado no treinamento (tutorial).
 var retry_wrong_change := false
 
 var _state := State.IDLE

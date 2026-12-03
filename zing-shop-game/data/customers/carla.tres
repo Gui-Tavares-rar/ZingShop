@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://data/items/carne.tres" id="item_carne"]
 [ext_resource type="Resource" path="res://data/items/peixe.tres" id="item_peixe"]
 [ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
-[ext_resource type="Resource" path="res://data/items/cenoura.tres" id="item_cenoura"]
+[ext_resource type="Resource" path="res://data/items/banana.tres" id="item_banana"]
 [ext_resource type="Resource" path="res://data/items/maca.tres" id="item_maca"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bright/bright.tres" id="voice"]
 
@@ -18,7 +18,7 @@ body_color = Color(0.8980392, 0.28235295, 0.3019608, 1)
 skin_color = Color(0.8784, 0.6745, 0.4118, 1)
 hair_color = Color(0.3529, 0.2196, 0.1451, 1)
 hair_style = 2
-items = Array[ExtResource("2_item")]([ExtResource("item_carne"), ExtResource("item_peixe"), ExtResource("item_ovos"), ExtResource("item_cenoura"), ExtResource("item_maca")])
+items = Array[ExtResource("2_item")]([ExtResource("item_carne"), ExtResource("item_peixe"), ExtResource("item_ovos"), ExtResource("item_banana"), ExtResource("item_maca")])
 payment_method = 1
 cash_given_cents = 10000
 voice = ExtResource("voice")

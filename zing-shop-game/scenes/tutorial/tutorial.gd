@@ -1,14 +1,14 @@
 class_name Tutorial
 extends Control
 
-## Treinamento guiado do Prólogo: curto e jogado. O chefe pede uma ação por vez, destacando a parte
+## Treinamento guiado do tutorial: curto e jogado. O chefe pede uma ação por vez, destacando a parte
 ## da tela, e só segue quando o jogador faz o que foi pedido. O botão "Pular treino" encerra tudo.
 ##
 ## O roteiro inteiro está em _run(), na ordem em que acontece. Há dois tipos de passo:
 ## - _explain(): o chefe fala e espera o botão "Continuar". O resto da tela fica bloqueado.
 ## - _instruct(): o chefe pede uma ação e a tela fica livre; quem chama espera o sinal dessa ação.
 ##
-## Os clientes do Prólogo ficam em data/customers/prologo_*.tres, na ordem de data/days/prologue.tres.
+## Os clientes do tutorial ficam em data/customers/tutorial_*.tres, na ordem de data/days/tutorial.tres.
 ## Se trocar os clientes, confira se o roteiro ainda bate com eles (pagamento, documento, problemas).
 
 const DIM_EXPLAIN := Color(0.0, 0.0, 0.0, 0.55)
@@ -217,7 +217,7 @@ func _wait(seconds: float) -> void:
 ## Troco errado no treino: o checkout não fecha a venda e o chefe explica.
 func _on_change_rejected(given_cents: int, expected_cents: int) -> void:
 	var difference := "faltam" if given_cents < expected_cents else "sobram"
-	_instruct("Você pôs [b]%s[/b], mas o troco é [b]%s[/b]: %s %s.\n\nClique numa pilha para devolver uma, ou em [b]Recolher tudo[/b]. Depois [b]Entregar troco[/b] de novo." % [
+	_instruct("Você pôs [b]%s[/b], mas o troco é [b]%s[/b]: %s %s.\n\nClique numa pilha para devolver uma, ou em [b]Recolher[/b]. Depois [b]Entregar troco[/b] de novo." % [
 			Money.format(given_cents), Money.format(expected_cents), difference, Money.format(absi(expected_cents - given_cents))],
 		[_part(_checkout, "CashDrawer"), _part(_checkout, "ChangeTray")])
 

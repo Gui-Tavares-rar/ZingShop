@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
 [ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
 [ext_resource type="Resource" path="res://data/items/maca.tres" id="item_maca"]
-[ext_resource type="Resource" path="res://data/items/cenoura.tres" id="item_cenoura"]
+[ext_resource type="Resource" path="res://data/items/banana.tres" id="item_banana"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/calm/calm.tres" id="voice"]
 
 [resource]
@@ -15,7 +15,7 @@ body_color = Color(1, 0.43529412, 0.65882355, 1)
 skin_color = Color(0.949, 0.7686, 0.6275, 1)
 hair_color = Color(0.7216, 0.7216, 0.7529, 1)
 hair_style = 3
-items = Array[ExtResource("2_item")]([ExtResource("item_maca"), ExtResource("item_maca"), ExtResource("item_cenoura")])
+items = Array[ExtResource("2_item")]([ExtResource("item_maca"), ExtResource("item_maca"), ExtResource("item_banana")])
 payment_method = 1
 cash_given_cents = 1000
 haste = 0

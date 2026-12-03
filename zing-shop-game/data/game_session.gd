@@ -2,19 +2,21 @@ class_name GameSession
 extends RefCounted
 
 ## Guarda em que dia da semana o jogador está, para a cena do dia poder ser recarregada.
-## Também lembra, entre uma vez e outra que o jogo é aberto, se o Prólogo já foi concluído.
+## Também lembra, entre uma vez e outra que o jogo é aberto, se o tutorial já foi concluído.
 
 const SAVE_PATH := "user://progresso.cfg"
 const SAVE_SECTION := "progresso"
-const SAVE_PROLOGUE_KEY := "prologo_concluido"
+const SAVE_TUTORIAL_KEY := "tutorial_concluido"
+## Nome antigo da chave (quando o tutorial se chamava Prólogo): quem já tinha concluído continua valendo.
+const SAVE_OLD_TUTORIAL_KEY := "prologo_concluido"
 ## Erros de troco seguidos que ativam a dica.
 const WRONG_CHANGE_BEFORE_HINT := 3
 
 static var _current_day: DayData
 ## Dinheiro ganho nos dias já terminados desta semana.
 static var banked_cents := 0
-## O próximo jogo começa direto no dia depois do Prólogo. O menu liga isso antes de começar.
-static var skip_prologue := false
+## O próximo jogo começa direto no dia depois do tutorial. O menu liga isso antes de começar.
+static var skip_tutorial := false
 ## O jogador já viu a explicação completa do cartão da faxina nesta partida.
 static var bathroom_intro_seen := false
 ## Quantos erros de troco em dinheiro seguidos o jogador tem. Atravessa os dias da semana.
@@ -24,11 +26,11 @@ static var change_hint_pending := false
 
 
 ## Chamada pela cena do dia ao abrir: devolve o dia que deve ser jogado.
-## Na primeira vez usa o dia configurado na cena (o Prólogo), ou o seguinte se for para pular.
+## Na primeira vez usa o dia configurado na cena (o tutorial), ou o seguinte se for para pular.
 static func start(configured_day: DayData) -> DayData:
 	if _current_day == null:
 		_current_day = configured_day
-		if skip_prologue and configured_day.tutorial and configured_day.next_day:
+		if skip_tutorial and configured_day.tutorial and configured_day.next_day:
 			_current_day = configured_day.next_day
 	return _current_day
 
@@ -62,22 +64,22 @@ static func take_change_hint() -> bool:
 static func reset() -> void:
 	banked_cents = 0
 	_current_day = null
-	skip_prologue = false
+	skip_tutorial = false
 	bathroom_intro_seen = false
 	consecutive_wrong_change = 0
 	change_hint_pending = false
 
 
-## O jogador já terminou o Prólogo alguma vez (fica salvo no computador).
-static func is_prologue_done() -> bool:
+## O jogador já terminou o tutorial alguma vez (fica salvo no computador).
+static func is_tutorial_done() -> bool:
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) != OK:
 		return false
-	return config.get_value(SAVE_SECTION, SAVE_PROLOGUE_KEY, false)
+	return config.get_value(SAVE_SECTION, SAVE_TUTORIAL_KEY, config.get_value(SAVE_SECTION, SAVE_OLD_TUTORIAL_KEY, false))
 
 
-static func mark_prologue_done() -> void:
+static func mark_tutorial_done() -> void:
 	var config := ConfigFile.new()
 	config.load(SAVE_PATH)
-	config.set_value(SAVE_SECTION, SAVE_PROLOGUE_KEY, true)
+	config.set_value(SAVE_SECTION, SAVE_TUTORIAL_KEY, true)
 	config.save(SAVE_PATH)

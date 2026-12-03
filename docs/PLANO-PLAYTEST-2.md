@@ -1,13 +1,13 @@
 # Plano do playtest 2 (dezembro/2026)
 
-Feedback de 12 testadores sobre a build com Prólogo, Dia 1 e Dia 2. Parte dele já foi atendida
+Feedback de 12 testadores sobre a build com Tutorial, Dia 1 e Dia 2. Parte dele já foi atendida
 pelo plano anterior (`docs/PLANO-PLAYTEST.md`, 4 PRs mesclados); este plano cobre o que sobrou.
 
 ## O que apontaram
 
 | Tema | Quem | Situação |
 |---|---|---|
-| Tutorial longo, só texto, deveria ser jogado; erro de digitação | Laura, Pedro, Carlos, Giovanni, Ingrid, Vicente, Gabriel S. | Em aberto: o Prólogo tem ~38 passos de texto para 4 clientes |
+| Tutorial longo, só texto, deveria ser jogado; erro de digitação | Laura, Pedro, Carlos, Giovanni, Ingrid, Vicente, Gabriel S. | Em aberto: o tutorial tem ~38 passos de texto para 4 clientes |
 | Cobrar e troco pouco intuitivos; conta de troco chata | Maria Eduarda, Pedro, Giovanni, Ingrid, Thiago, Gabriel S., Vicente | Parcial: PR #8 (clique põe 1, "TROCO ?", dica) e PR #10 (sem botão Cobrar) |
 | Avisos e visuais pouco destacados; barra do banheiro discreta | Laura, Carlos, Thiago | Quase feito (PR #6); falta a barra do banheiro |
 | Tempo é a maior dificuldade; bônus de tempo | João, Vicente, Gabriel | Parcial: pressa variada (PR #9), tempos sem calibrar |
@@ -20,7 +20,7 @@ pelo plano anterior (`docs/PLANO-PLAYTEST.md`, 4 PRs mesclados); este plano cobr
 | Texto passa rápido demais para ler | Gabriel S. | Em aberto |
 | Scanner indiferente / itens reescaneáveis | Ingrid, Thiago | Em aberto, falta entender o que quiseram dizer |
 | Esquecer a maquininha de cartão | Thiago | Em aberto |
-| Não terminou o jogo | João | Em aberto: só existem Prólogo, Dia 1 e Dia 2 |
+| Não terminou o jogo | João | Em aberto: só existem Tutorial, Dia 1 e Dia 2 |
 
 Elogios para manter: som, mecânica do scanner e limpeza (Giovanni); não achou repetitivo (Vicente).
 
@@ -33,7 +33,7 @@ Marque `[x]` quando o PR for mesclado.
 - Barra do banheiro grande, com borda e cor que sobe de verde para vermelho.
 - Data de hoje em destaque no painel de inspeção.
 - Foto do documento por rosto (pele e cabelo próprios de cada cliente), sem a cor da roupa.
-- Cartão "Dia N" ao começar cada dia (menos no Prólogo), com a fila parada enquanto aparece.
+- Cartão "Dia N" ao começar cada dia (menos no Tutorial), com a fila parada enquanto aparece.
 - Leitura mais lenta: recados do chefe ficam mais tempo e a fala dos clientes é digitada mais devagar.
 
 ### [x] 2. `feat/cobrar-troco-2` (feito no PR #12)
@@ -44,10 +44,10 @@ Marque `[x]` quando o PR for mesclado.
 
 ### [x] 3. `feat/tutorial-curto` (feito no PR #12)
 
-- Prólogo com menos clientes e menos texto: ação primeiro, uma frase por passo, destaque no que
+- Tutorial com menos clientes e menos texto: ação primeiro, uma frase por passo, destaque no que
   clicar. Botão para pular.
 - Revisar a ortografia de todo o texto do tutorial.
-- Combinar com quem fez o Prólogo (PR #3) o que cortar.
+- Combinar com quem fez o Tutorial (PR #3) o que cortar.
 
 ### [x] 4. `feat/perguntas-falas` (feito no PR #12)
 
@@ -75,7 +75,7 @@ O plano inteiro foi feito num só PR (#12), sem esperar as respostas, com estes 
 - **Bônus de tempo:** convive com a gorjeta. Atendeu certo com 60% da paciência sobrando: o próximo
   cliente chega com +5 s (`DayData.fast_service_ratio` e `fast_service_bonus_seconds`).
 - **Perguntas:** cada uma custa paciência (mostrada no botão); as fúteis custam mais e irritam.
-- **Dias 3 a 5:** Dia 3 mercadoria escondida, Dia 4 cartão recusado, Dia 5 tudo junto. Meta R$ 200.
+- **Dias 3 a 5:** Dia 3 mercadoria escondida, Dia 4 cartão recusado, Dia 5 tudo junto. Meta R$ 230.
 - **Calibragem:** sem novo playtest, os tempos e a meta são palpite. Ajustar nos `.tres` dos dias.
 
 ## Ainda em aberto

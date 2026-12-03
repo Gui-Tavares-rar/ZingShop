@@ -8,7 +8,7 @@ signal payment_approved
 signal payment_declined
 
 const PROCESSING_TIME := 1.2
-const TITLE := "MAQUININHA\n\n"
+const TITLE := ""
 
 const PULSE_COLOR := Color(1.5, 1.5, 0.7)
 const PULSE_TIME := 0.5
