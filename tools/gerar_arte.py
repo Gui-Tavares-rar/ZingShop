@@ -327,6 +327,17 @@ def make_face(mood):
             put(img, x, y, dark)
         for x, y in ((14, 22), (19, 22), (20, 21)):
             put(img, x, y, (255, 150, 150, 255))
+    elif mood == "nervous":
+        # Olhos arregalados espiando para o lado, sobrancelhas preocupadas e boca tremida.
+        for ex in (12, 22):
+            put(img, ex, 15, (255, 255, 255, 255))
+            put(img, ex + 1, 15, (255, 255, 255, 255))
+            put(img, ex + 1, 16, (255, 255, 255, 255))
+            put(img, ex, 16, dark)
+        for x, y in ((10, 13), (11, 12), (12, 12), (23, 12), (24, 12), (25, 13)):
+            put(img, x, y, dark)
+        for x, y in ((14, 22), (15, 23), (16, 22), (17, 23), (18, 22), (19, 23), (20, 22)):
+            put(img, x, y, dark)
     elif mood == "angry":
         for i in range(4):
             put(img, 11 + i, 12 + i // 2 + 0, dark)
@@ -337,6 +348,21 @@ def make_face(mood):
         for x in range(14, 21):
             put(img, x, 22, dark)
     return img
+
+
+# --- Gota de suor (aparece na testa de quem está nervoso) ---------------------------------------
+
+def make_sweat():
+    img = canvas(W, H)
+    # Gota grande na testa, à direita, e uma menor do outro lado.
+    big = [(28, 7), (27, 8), (28, 8), (29, 8), (27, 9), (28, 9), (29, 9), (26, 10), (27, 10), (28, 10), (29, 10), (30, 10),
+           (26, 11), (27, 11), (28, 11), (29, 11), (30, 11), (27, 12), (28, 12), (29, 12)]
+    small = [(6, 13), (5, 14), (6, 14), (7, 14), (5, 15), (6, 15), (7, 15), (6, 16)]
+    for x, y in big + small:
+        put(img, x, y, (96, 190, 255, 255))
+    for x, y in ((27, 10), (27, 11), (5, 15)):
+        put(img, x, y, (235, 250, 255, 255))
+    return outline_pass(img)
 
 
 # --- Lata de cerveja (recolorida da lata amarela do Pixel Mart) -------------------------------
@@ -435,10 +461,11 @@ def main():
     save(make_card_machine(), ROOT / "checkout" / "card_machine.png")
     save(make_scanner_frame(), ROOT / "checkout" / "scanner_frame.png")
     save(make_head(), ROOT / "characters" / "head.png")
+    save(make_sweat(), ROOT / "characters" / "sweat.png")
     save(make_body(), ROOT / "characters" / "body.png")
     for style in ("short", "long", "bun", "antenna"):
         save(make_hair(style), ROOT / "characters" / f"hair_{style}.png")
-    for mood in ("neutral", "happy", "angry"):
+    for mood in ("neutral", "happy", "angry", "nervous"):
         save(make_face(mood), ROOT / "characters" / f"face_{mood}.png")
     beer = make_beer_can()
     if beer is not None:

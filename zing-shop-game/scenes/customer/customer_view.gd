@@ -62,7 +62,8 @@ func present(customer: CustomerData) -> void:
 	_figure.skin_color = customer.skin_color
 	_figure.hair_color = customer.hair_color
 	_figure.hair_style = customer.hair_style
-	_figure.mood = PersonFigure.Mood.NEUTRAL
+	_figure.nervous = customer.shows_nervousness()
+	_figure.mood = PersonFigure.Mood.NERVOUS if _figure.nervous else PersonFigure.Mood.NEUTRAL
 	_speech.hide()
 	set_patience(1.0)
 	show()

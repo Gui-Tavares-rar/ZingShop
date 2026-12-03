@@ -49,7 +49,7 @@ tutorial já a mostre. Ordem atual:
 | Tutorial | 15/03 | Tutorial curto (`DayData.tutorial`): 2 clientes (cartão e dinheiro) e o banheiro; sem paciência, sem desconto, não conta para a meta; botão "Pular treino" |
 | Dia 1 | 16/03 | Caixa: escanear (soltar na sacola inicia o pagamento), receber (cartão ou dinheiro), troco. Sem documentos |
 | Dia 2 | 17/03 | Inspeção de documentos: foto, idade para bebida alcoólica. Humor: Humberto (alienígena disfarçado, deve ser barrado) e Dona Neide (não para de pôr itens) |
-| Dia 3 | 18/03 | Mercadoria escondida: "Revistar a bolsa" (`DayData.search_enabled`, `CustomerData.hidden_items`). Humor: Zorg na forma real (pede desculpas, não é barrado) e Seu Arlindo |
+| Dia 3 | 18/03 | Mercadoria escondida: "Revistar a bolsa" (`DayData.search_enabled`, `CustomerData.hidden_items`). Quem esconde algo aparece nervoso (treme, transpira, gagueja; `CustomerData.shows_nervousness()`), o sinal para revistar. Humor: Zorg na forma real (pede desculpas, não é barrado) e Seu Arlindo |
 | Dia 4 | 19/03 | Cartão recusado: o cliente troca para dinheiro (`CustomerData.card_declined`) |
 | Dia 5 | 20/03 | Sexta-feira: tudo junto, mais movimento e o caixa não mostra o troco (`show_change_amount = false`). Meta da semana R$ 230 |
 

@@ -19,7 +19,7 @@ birth_year = 1992
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
 prompt = "Isso é tudo que vai levar?"
-answer = "Isso, só isso. Anda logo."
+answer = "I-isso, só isso. Anda logo, vai... Por que a pergunta?"
 
 [sub_resource type="Resource" id="Resource_q1"]
 script = ExtResource("4_question")
@@ -31,8 +31,8 @@ annoying = true
 [resource]
 script = ExtResource("1_customer")
 display_name = "Marcos"
-greeting = "E aí, só essas aí e já vou."
-greeting_variants = Array[String](["Fala, chefe! Rapidinho, hein."])
+greeting = "E-e aí... só essas aí e já vou, hein. Sem pressão."
+greeting_variants = Array[String](["F-fala, chefe... rapidinho, tá? Muito rapidinho.", "Ahn, passa aí. Não precisa... olhar mais nada."])
 body_color = Color(0.3, 0.55, 0.9, 1)
 skin_color = Color(0.7765, 0.5255, 0.2588, 1)
 hair_color = Color(0.1098, 0.06275, 0.1882, 1)
