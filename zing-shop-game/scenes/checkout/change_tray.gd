@@ -19,6 +19,7 @@ var _pieces: Dictionary[int, int] = {}
 @onready var _pieces_flow: HFlowContainer = %Pieces
 @onready var _clear_button: Button = %ClearButton
 @onready var _deliver_button: Button = %DeliverButton
+@onready var _coin_sound: AudioStreamPlayer = %CoinSound
 
 
 func _ready() -> void:
@@ -28,6 +29,8 @@ func _ready() -> void:
 
 
 func add_money(value_cents: int, quantity: int) -> void:
+	if Money.is_coin(value_cents):
+		_coin_sound.play()
 	_pieces[value_cents] = _pieces.get(value_cents, 0) + quantity
 	_refresh()
 

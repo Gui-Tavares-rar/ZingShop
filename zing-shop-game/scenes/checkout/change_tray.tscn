@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/checkout/change_tray.gd" id="1_tray"]
+[ext_resource type="AudioStream" path="res://assets/sounds/coin_drop.wav" id="2_coin"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tray"]
 content_margin_left = 10.0
@@ -104,3 +105,7 @@ text = "Entregar troco"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_coin")
