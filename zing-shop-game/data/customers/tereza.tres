@@ -19,18 +19,18 @@ birth_year = 1980
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
 prompt = "Tem mais alguma coisa na bolsa?"
-answer = "Na bolsa? Só minha carteira, pode confiar."
+answer = "Na bolsa? N-nada! Só... a carteira. Pode confiar, juro..."
 
 [sub_resource type="Resource" id="Resource_q1"]
 script = ExtResource("4_question")
 prompt = "Qual o seu nome?"
-answer = "Tereza Gomes, como está no documento."
+answer = "T-Tereza Gomes. Como... como tá no documento."
 
 [resource]
 script = ExtResource("1_customer")
 display_name = "Tereza"
-greeting = "Oi! Só vim buscar umas coisinhas."
-greeting_variants = Array[String](["Boa tarde! Vai ser rápido."])
+greeting = "O-oi... eu só... só vim buscar umas coisinhas, tá?"
+greeting_variants = Array[String](["Ahn... b-boa tarde. Pode passar rápido, por favor?", "É... é só isso mesmo. Não precisa olhar muito."])
 body_color = Color(0.9, 0.5, 0.7, 1)
 skin_color = Color(0.8784, 0.6745, 0.4118, 1)
 hair_color = Color(0.3529, 0.2196, 0.1451, 1)

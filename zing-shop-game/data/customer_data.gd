@@ -55,6 +55,9 @@ enum Problem { FAKE_ID, HIDDEN_ITEM, ALIEN }
 ## Itens que o cliente esconde na bolsa e não pôs no carrinho. O jogador só descobre ao revistar
 ## (DayData.search_enabled). Quem esconde algo deve ter HIDDEN_ITEM em `problems`.
 @export var hidden_items: Array[ItemData] = []
+## Mostra nervosismo (treme, transpira, gagueja): é o sinal de que vale revistar a bolsa. Quem esconde
+## itens (`hidden_items`) sempre mostra; ligue isto para fazer uma isca inocente parecer suspeita.
+@export var nervous: bool = false
 ## Fala quando é levado pelo segurança (sem isso, usa as falas genéricas do dialogues.tres).
 @export var removed_lines: Array[String] = []
 ## Comentário do chefe quando o jogador barra este cliente com razão (idem).
@@ -87,6 +90,11 @@ func has_violation(active_rules: Array[Problem]) -> bool:
 		if problem == Problem.ALIEN or problem in active_rules:
 			return true
 	return false
+
+
+## O cliente aparece nervoso (treme e transpira)? Sim se esconde itens ou se `nervous` estiver ligado.
+func shows_nervousness() -> bool:
+	return nervous or not hidden_items.is_empty()
 
 
 ## Saudação sorteada entre `greeting` e as variações.

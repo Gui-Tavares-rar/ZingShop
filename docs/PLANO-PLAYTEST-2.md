@@ -37,6 +37,10 @@ Elogios para manter: som, mecânica do scanner, física dos itens e limpeza (Gio
 - **Ajuda do troco (tecla T):** opcional e desligada por padrão; fica salva em `user://progresso.cfg`.
 - **Tutorial:** curto, com as lições de inspeção (documento falso e menor comprando cerveja) de volta.
 - **Tempo, bônus, gorjeta e meta (R$ 230):** são palpite; calibrar no fim, com novo playtest.
+- **Sinal para revistar a bolsa (Dia 3):** quem esconde algo aparece nervoso: rosto de olhos arregalados
+  espiando para o lado, treme, transpira (gota de suor) e fala gaguejando ("O-oi... só... só isso
+  mesmo"). Quem não esconde nada não treme nem transpira. O Paulo é a isca: só fala meio ansioso e é
+  inocente. O aviso do chefe do Dia 3 explica os sinais.
 - **Dias 3 a 5** foram feitos, mas o usuário ainda não os testou: o foco agora é o core dos Dias 1 e 2.
 
 ## Humor (clientes absurdos)
