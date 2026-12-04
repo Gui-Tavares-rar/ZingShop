@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NewsData" format=3]
+
+[ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
+[ext_resource type="Texture2D" path="res://assets/news/alien_feliz.png" id="2_picture"]
+
+[resource]
+script = ExtResource("1_news")
+requires = "humberto_barrado"
+kind = 2
+headline = "ALIENS SÃO DO BEM, CONFIRMA GOVERNO"
+body = "O \"Humberto\" barrado ontem no ZingShop era só um turista. Eles são pacíficos e querem se enturmar. Os documentos seguem o calendário deles: mês 13 existe lá! Atenda-os como qualquer cliente."
+picture = ExtResource("2_picture")
+side_note = "Onda de furtos: lojistas pedem atenção a clientes nervosos, suando e com a bolsa cheia."

@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
 [ext_resource type="AudioStream" uid="uid://lv5262lc1f3b" path="res://assets/music/poppy_shop.ogg" id="music"]
 [ext_resource type="Resource" uid="uid://bghk6gs7pj3jx" path="res://data/days/day_2.tres" id="next_day"]
+[ext_resource type="Script" path="res://data/news_data.gd" id="news_script"]
+[ext_resource type="Resource" path="res://data/news/dia_1.tres" id="news_dia_1"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -36,6 +38,7 @@ arrival_time = 52.0
 
 [resource]
 script = ExtResource("1_day")
+news = Array[ExtResource("news_script")]([ExtResource("news_dia_1")])
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4")])
 next_day = ExtResource("next_day")
 music = ExtResource("music")

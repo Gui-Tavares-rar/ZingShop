@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NewsData" format=3]
+
+[ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
+[ext_resource type="Texture2D" path="res://assets/news/movimento.png" id="2_picture"]
+
+[resource]
+script = ExtResource("1_news")
+headline = "SEXTA DE CASA CHEIA NO ZINGSHOP"
+body = "Com o salário na conta, o bairro inteiro vai às compras. E o sistema do caixa entrou em manutenção: hoje o troco é na ponta do lápis."
+picture = ExtResource("2_picture")
+side_note = "Abre o primeiro restaurante alien do bairro. Prato do dia: pilhas ao molho de pato."

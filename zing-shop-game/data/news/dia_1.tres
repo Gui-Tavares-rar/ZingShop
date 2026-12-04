@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NewsData" format=3]
+
+[ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
+[ext_resource type="Texture2D" path="res://assets/news/loja.png" id="2_picture"]
+
+[resource]
+script = ExtResource("1_news")
+headline = "ZINGSHOP SE DESTACA NO BAIRRO"
+body = "O novo mercado da cidade vem chamando atenção pela agilidade no caixa e pela variedade de produtos. \"Aqui ninguém espera\", garante o gerente."
+picture = ExtResource("2_picture")
+side_note = "Previsão do tempo: sol o dia todo, ótimo para fazer compras."

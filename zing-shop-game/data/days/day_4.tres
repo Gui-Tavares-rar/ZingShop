@@ -14,6 +14,10 @@
 [ext_resource type="Resource" uid="uid://becs7fovpnwlf" path="res://data/customers/valeria.tres" id="c_valeria"]
 [ext_resource type="AudioStream" uid="uid://bbfavoarlkq4y" path="res://assets/music/jazzy_shop.ogg" id="music"]
 [ext_resource type="Resource" uid="uid://dsl4x8a7ookj" path="res://data/days/day_5.tres" id="next_day"]
+[ext_resource type="Script" path="res://data/news_data.gd" id="news_script"]
+[ext_resource type="Resource" path="res://data/news/dia_4_zorg_barrado.tres" id="news_dia_4_zorg_barrado"]
+[ext_resource type="Resource" path="res://data/news/dia_4_zorg_atendido.tres" id="news_dia_4_zorg_atendido"]
+[ext_resource type="Resource" path="res://data/news/dia_4.tres" id="news_dia_4"]
 
 [sub_resource type="Resource" id="Resource_arrival0"]
 script = ExtResource("2_arrival")
@@ -66,6 +70,7 @@ arrival_time = 90.0
 
 [resource]
 script = ExtResource("1_day")
+news = Array[ExtResource("news_script")]([ExtResource("news_dia_4_zorg_barrado"), ExtResource("news_dia_4_zorg_atendido"), ExtResource("news_dia_4")])
 day_number = 4
 date_day = 19
 arrivals = Array[ExtResource("2_arrival")]([SubResource("Resource_arrival0"), SubResource("Resource_arrival1"), SubResource("Resource_arrival2"), SubResource("Resource_arrival3"), SubResource("Resource_arrival4"), SubResource("Resource_arrival5"), SubResource("Resource_arrival6"), SubResource("Resource_arrival7"), SubResource("Resource_arrival8"), SubResource("Resource_arrival9")])

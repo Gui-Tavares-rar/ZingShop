@@ -25,6 +25,9 @@ static var bathroom_intro_seen := false
 static var consecutive_wrong_change := 0
 ## Depois de WRONG_CHANGE_BEFORE_HINT erros seguidos, o próximo troco em dinheiro vem com dica.
 static var change_hint_pending := false
+## O que o jogador decidiu sobre clientes marcados (CustomerData.story_id), para o jornal comentar
+## nos dias seguintes. Ex.: {"humberto_barrado": true}.
+static var _story := {}
 
 
 ## Chamada pela cena do dia ao abrir: devolve o dia que deve ser jogado.
@@ -53,6 +56,17 @@ static func register_cash_change(correct: bool) -> void:
 	if consecutive_wrong_change >= WRONG_CHANGE_BEFORE_HINT:
 		consecutive_wrong_change = 0
 		change_hint_pending = true
+
+
+## Grava a decisão sobre um cliente marcado: "<story_id>_atendido" ou "<story_id>_barrado".
+static func record_story(story_id: String, served: bool) -> void:
+	if story_id.is_empty():
+		return
+	_story[story_id + ("_atendido" if served else "_barrado")] = true
+
+
+static func has_story(flag: String) -> bool:
+	return _story.has(flag)
 
 
 ## Pergunta (e gasta) a dica de troco pendente.
@@ -94,6 +108,7 @@ static func reset() -> void:
 	bathroom_intro_seen = false
 	consecutive_wrong_change = 0
 	change_hint_pending = false
+	_story.clear()
 
 
 ## O jogador já terminou o tutorial alguma vez (fica salvo no computador).

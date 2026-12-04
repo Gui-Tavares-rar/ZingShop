@@ -34,6 +34,7 @@ answer = "Tudo ótimo! Minha pele está dentro do prazo de validade."
 
 [resource]
 script = ExtResource("1_customer")
+story_id = "humberto"
 display_name = "Humberto"
 greeting = "Saudações, colega humano! Eu também tenho dois braços. Que coincidência, hein?"
 greeting_variants = Array[String](["Bom dia, boa tarde e boa noite, tudo ao mesmo tempo!", "Eu adoro a atividade humana de... comprar. Hehe.", "Olá, semelhante! Como vai a sua carcaça?"])

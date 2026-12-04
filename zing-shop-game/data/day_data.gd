@@ -22,6 +22,10 @@ extends Resource
 @export_multiline var boss_intro: String = ""
 ## Música de fundo do dia. Vazio deixa a que já estiver tocando.
 @export var music: AudioStream
+## Jornal da manhã, mostrado depois do cartão do dia (data/news/). Vale a primeira edição cuja
+## condição (`NewsData.requires`) já aconteceu; a última da lista deve ser sem condição.
+## Vazio não mostra jornal.
+@export var news: Array[NewsData] = []
 
 @export_group("Economia")
 ## Fração do valor de cada venda que vira comissão para o jogador.
@@ -121,6 +125,14 @@ func display_title() -> String:
 
 func today_text() -> String:
 	return "%02d/%02d/%d" % [date_day, date_month, date_year]
+
+
+## A edição do jornal de hoje, conforme o que o jogador fez nos dias anteriores. Null se não houver.
+func pick_news() -> NewsData:
+	for edition in news:
+		if edition != null and (edition.requires.is_empty() or GameSession.has_story(edition.requires)):
+			return edition
+	return null
 
 
 func customer_count() -> int:
