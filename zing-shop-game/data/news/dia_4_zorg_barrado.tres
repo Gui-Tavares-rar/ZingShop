@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_news")
 requires = "zorg_barrado"
-headline = "ZORG APRENDE DOMINÓ E PERDOA QUEM O BARROU"
-body = "\"Eu só queria me enturmar\", lamentou Zorg, barrado ontem num mercado do bairro. Depois do susto, foi jogar dominó na praça e já ganhou até apelido: Zorgão."
+headline = "LUGLIO APRENDE DOMINÓ E PERDOA QUEM O BARROU"
+body = "\"Eu só queria me enturmar\", lamentou Luglio, barrado ontem num mercado do bairro. Depois do susto, foi jogar dominó na praça e já ganhou até apelido: Luglião."
 picture = ExtResource("2_picture")
 side_note = "Instabilidade no sistema dos bancos deixa maquininhas fora do ar em parte da cidade."
 chat = ExtResource("3_chat")

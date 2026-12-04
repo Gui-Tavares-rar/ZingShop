@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_news")
 headline = "ALIEN APRENDE DOMINÓ NA PRAÇA"
-body = "Zorg, o visitante de outro planeta, já é figura conhecida no bairro. \"Ainda não entendi as regras, mas adoro o barulho das pedras\", contou."
+body = "Luglio, o visitante de outro planeta, já é figura conhecida no bairro. \"Ainda não entendi as regras, mas adoro o barulho das pedras\", contou."
 picture = ExtResource("2_picture")
 side_note = "Instabilidade no sistema dos bancos deixa maquininhas fora do ar em parte da cidade."
 chat = ExtResource("3_chat")

@@ -8,8 +8,8 @@
 script = ExtResource("1_news")
 requires = "zorg_atendido"
 kind = 2
-headline = "ZORG APRENDE DOMINÓ E JÁ É FIGURA DO BAIRRO"
-body = "Zorg diz que está adorando a Terra: \"Fui bem recebido até no mercado. No meu planeta o caixa tem seis braços, mas não é tão simpático.\" Sobre o dominó: \"Ainda não entendi as regras.\""
+headline = "LUGLIO APRENDE DOMINÓ E JÁ É FIGURA DO BAIRRO"
+body = "Luglio diz que está adorando a Terra: \"Fui bem recebido até no mercado. No meu planeta o caixa tem seis braços, mas não é tão simpático.\" Sobre o dominó: \"Ainda não entendi as regras.\""
 picture = ExtResource("2_picture")
 side_note = "Instabilidade no sistema dos bancos deixa maquininhas fora do ar em parte da cidade."
 chat = ExtResource("3_chat")

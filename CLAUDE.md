@@ -49,7 +49,7 @@ tutorial já a mostre. Ordem atual:
 | Tutorial | 15/03 | Tutorial curto (`DayData.tutorial`): 2 clientes (cartão e dinheiro) e o banheiro; sem paciência, sem desconto, não conta para a meta; botão "Pular treino" |
 | Dia 1 | 16/03 | Caixa: escanear (soltar na sacola inicia o pagamento), receber (cartão ou dinheiro), troco. Sem documentos |
 | Dia 2 | 17/03 | Inspeção de documentos: foto, idade para bebida alcoólica. Humor: Humberto (alienígena disfarçado, deve ser barrado) e Dona Neide (não para de pôr itens) |
-| Dia 3 | 18/03 | Mercadoria escondida: "Revistar a bolsa" (`DayData.search_enabled`, `CustomerData.hidden_items`). Quem esconde algo aparece nervoso (treme, transpira, gagueja; `CustomerData.shows_nervousness()`), o sinal para revistar. Humor: Zorg na forma real (pede desculpas, não é barrado) e Seu Arlindo |
+| Dia 3 | 18/03 | Mercadoria escondida: "Revistar a bolsa" (`DayData.search_enabled`, `CustomerData.hidden_items`). Quem esconde algo aparece nervoso (treme, transpira, gagueja; `CustomerData.shows_nervousness()`), o sinal para revistar. Humor: Luglio XLR9 Bijl (o alien na forma real) (pede desculpas, não é barrado) e Seu Arlindo |
 | Dia 4 | 19/03 | Cartão recusado: o cliente troca para dinheiro (`CustomerData.card_declined`) |
 | Dia 5 | 20/03 | Sexta-feira: tudo junto, mais movimento e o caixa não mostra o troco (`show_change_amount = false`). Meta da semana R$ 230 |
 
@@ -68,8 +68,8 @@ condição. A condição é uma marca gravada pela decisão na inspeção sobre 
 `"<story_id>_atendido"` ou `"<story_id>_barrado"` (`GameSession.record_story`, apagado no `reset`).
 
 História do alien: Dia 2 avisa da invasão (barrar o Humberto, `story_id = "humberto"`); Dia 3 diz que os aliens são do
-bem e que o calendário deles tem 13 meses (atender o Zorg, `story_id = "zorg"`) e comenta o que o jogador fez com o
-Humberto; Dia 4 fala do Zorg na praça; Dia 5 só cita o Zorg numa nota. O Dia 1 pode falar do ZingShop (inauguração). Do Dia 2 em
+bem e que o calendário deles tem 13 meses (atender o Luglio, `story_id = "zorg"`; o alien se chamava Zorg e os ids internos ficaram assim) e comenta o que o jogador fez com o
+Humberto; Dia 4 fala do Luglio na praça; Dia 5 só cita o Luglio numa nota. O Dia 1 pode falar do ZingShop (inauguração). Do Dia 2 em
 diante é um jornal de bairro de verdade (tempo, polícia, bancos, alien): **não fale do ZingShop** e **não dê instruções** ao jogador. As pistas da mecânica do dia saem
 como notícia comum (documentos falsificados, furtos no Centro, bancos instáveis); quem explica a regra é o chefe.
 
