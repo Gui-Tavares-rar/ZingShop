@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
 [ext_resource type="Texture2D" path="res://assets/news/alien_feliz.png" id="2_picture"]
-[ext_resource type="Resource" path="res://data/chats/zorg_na_praca.tres" id="3_chat"]
+[ext_resource type="Resource" path="res://data/chats/luglio_na_praca.tres" id="3_chat"]
 
 [resource]
 script = ExtResource("1_news")

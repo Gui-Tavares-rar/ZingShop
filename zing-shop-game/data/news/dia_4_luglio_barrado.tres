@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
 [ext_resource type="Texture2D" path="res://assets/news/alien_triste.png" id="2_picture"]
-[ext_resource type="Resource" path="res://data/chats/zorg_na_praca.tres" id="3_chat"]
+[ext_resource type="Resource" path="res://data/chats/luglio_na_praca.tres" id="3_chat"]
 
 [resource]
 script = ExtResource("1_news")
-requires = "zorg_barrado"
+requires = "luglio_barrado"
 headline = "LUGLIO APRENDE DOMINÓ E PERDOA QUEM O BARROU"
 body = "\"Eu só queria me enturmar\", lamentou Luglio, barrado ontem num mercado do bairro. Depois do susto, foi jogar dominó na praça e já ganhou até apelido: Luglião."
 picture = ExtResource("2_picture")

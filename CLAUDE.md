@@ -68,7 +68,7 @@ condição. A condição é uma marca gravada pela decisão na inspeção sobre 
 `"<story_id>_atendido"` ou `"<story_id>_barrado"` (`GameSession.record_story`, apagado no `reset`).
 
 História do alien: Dia 2 avisa da invasão (barrar o Humberto, `story_id = "humberto"`); Dia 3 diz que os aliens são do
-bem e que o calendário deles tem 13 meses (atender o Luglio, `story_id = "zorg"`; o alien se chamava Zorg e os ids internos ficaram assim) e comenta o que o jogador fez com o
+bem e que o calendário deles tem 13 meses (atender o Luglio, `story_id = "luglio"`) e comenta o que o jogador fez com o
 Humberto; Dia 4 fala do Luglio na praça; Dia 5 só cita o Luglio numa nota. O Dia 1 pode falar do ZingShop (inauguração). Do Dia 2 em
 diante é um jornal de bairro de verdade (tempo, polícia, bancos, alien): **não fale do ZingShop** e **não dê instruções** ao jogador. As pistas da mecânica do dia saem
 como notícia comum (documentos falsificados, furtos no Centro, bancos instáveis); quem explica a regra é o chefe.

@@ -12,7 +12,7 @@
 [ext_resource type="Resource" uid="uid://8g3y2qy6yg1i" path="res://data/customers/seu_arlindo.tres" id="c_seu_arlindo"]
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="c_seu_jorge"]
 [ext_resource type="Resource" uid="uid://cygxj2w06drna" path="res://data/customers/tereza.tres" id="c_tereza"]
-[ext_resource type="Resource" uid="uid://bs656cm83wuoa" path="res://data/customers/zorg.tres" id="c_zorg"]
+[ext_resource type="Resource" uid="uid://bs656cm83wuoa" path="res://data/customers/luglio.tres" id="c_luglio"]
 [ext_resource type="AudioStream" uid="uid://cbpmmqjpiu2kj" path="res://assets/music/poppy_shop_cutoff.ogg" id="music"]
 [ext_resource type="Resource" uid="uid://cuouelok5twpf" path="res://data/days/day_4.tres" id="next_day"]
 [ext_resource type="Script" path="res://data/news_data.gd" id="news_script"]
@@ -71,7 +71,7 @@ arrival_time = 92.0
 
 [sub_resource type="Resource" id="Resource_arrival10"]
 script = ExtResource("2_arrival")
-customer = ExtResource("c_zorg")
+customer = ExtResource("c_luglio")
 arrival_time = 102.0
 
 [resource]
