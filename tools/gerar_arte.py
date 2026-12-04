@@ -470,7 +470,7 @@ def make_menu_sky():
 
 
 
-# --- Fotos do jornal (Folha do Bairro) -----------------------------------------------------------
+# --- Fotos do jornal (Folha do Chonga) -----------------------------------------------------------
 # Desenhadas em tons de cinza e passadas por um pontilhado ordenado, como foto impressa em jornal.
 
 NEWS_W, NEWS_H = 64, 44

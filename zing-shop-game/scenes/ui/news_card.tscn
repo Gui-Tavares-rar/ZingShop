@@ -65,7 +65,7 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.063, 0.188, 1)
 theme_override_font_sizes/font_size = 78
-text = "FOLHA DO BAIRRO"
+text = "FOLHA DO CHONGA"
 horizontal_alignment = 1
 
 [node name="TopRule" type="ColorRect" parent="Center/Paper/VBox"]

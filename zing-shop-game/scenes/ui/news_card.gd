@@ -1,7 +1,7 @@
 class_name NewsCard
 extends Control
 
-## Jornal da manhã ("Folha do Bairro"): aparece depois do cartão do dia, com a manchete de hoje
+## Jornal da manhã ("Folha do Chonga"): aparece depois do cartão do dia, com a manchete de hoje
 ## (DayData.pick_news). O jogo fica parado (fila e paciência dos clientes) enquanto ele está na tela.
 
 signal confirmed
