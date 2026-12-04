@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
 [ext_resource type="Texture2D" path="res://assets/news/alien_feliz.png" id="2_picture"]
+[ext_resource type="Resource" path="res://data/chats/aliens_do_bem.tres" id="3_chat"]
 
 [resource]
 script = ExtResource("1_news")
 requires = "humberto_atendido"
 kind = 2
-headline = "ALIEN COMPRA PILHAS \"PARA COMER\" NO ZINGSHOP"
-body = "Ontem, um tal de \"Humberto\" passou pelo caixa. Susto à toa: o governo confirma que os aliens são do bem. Os documentos seguem o calendário deles (mês 13 existe lá!). Atenda-os como qualquer cliente."
+headline = "ALIENS SÃO DO BEM, CONFIRMA GOVERNO"
+body = "Alarme falso: os visitantes são pacíficos e só querem fazer amigos. Um deles passou ontem por um mercado do bairro e saiu com pilhas \"para comer\". Em nota, o governo explica que os documentos deles seguem o calendário de lá, que tem 13 meses."
 picture = ExtResource("2_picture")
-side_note = "Onda de furtos: lojistas pedem atenção a clientes nervosos, suando e com a bolsa cheia."
+side_note = "Associação comercial registra aumento de furtos nas lojas do Centro."
+chat = ExtResource("3_chat")

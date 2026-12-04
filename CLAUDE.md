@@ -68,9 +68,21 @@ condição. A condição é uma marca gravada pela decisão na inspeção sobre 
 `"<story_id>_atendido"` ou `"<story_id>_barrado"` (`GameSession.record_story`, apagado no `reset`).
 
 História do alien: Dia 2 avisa da invasão (barrar o Humberto, `story_id = "humberto"`); Dia 3 diz que os aliens são do
-bem e que o mês 13 do documento existe no planeta deles (atender o Zorg, `story_id = "zorg"`) e comenta o que o
-jogador fez com o Humberto; Dias 4 e 5 comentam o Zorg. Dia sem novidade fala do próprio ZingShop. As notas do rodapé
-adiantam a mecânica do dia (documento falso, furto na bolsa, cartão recusado, troco sem ajuda).
+bem e que o calendário deles tem 13 meses (atender o Zorg, `story_id = "zorg"`) e comenta o que o jogador fez com o
+Humberto; Dia 4 fala do Zorg na praça; Dia 5 só cita o Zorg numa nota. O jornal é um jornal de bairro de verdade (esporte,
+tempo, polícia, bancos): **não fale do ZingShop** e **não dê instruções** ao jogador. As pistas da mecânica do dia saem
+como notícia comum (documentos falsificados, furtos no Centro, bancos instáveis); quem explica a regra é o chefe.
+
+## Conversas
+
+Painel **CONVERSAR** (`scenes/customer/talk_options.tscn`) ao lado do cliente, em todos os dias menos o Tutorial. Não é
+interrogatório (esse é o `Question` no painel de inspeção): é papo, e o cliente reage (`Chat.Reaction`): NEUTRAL, ANNOYED
+(fica bravo e perde paciência) ou PLEASED (sorri e pode dar gorjeta na hora, `tip_cents`). Regra: **conversa nunca vem do nada**.
+- **Da saudação:** `CustomerData.chats`. Todas as saudações do cliente devem abrir o mesmo assunto (churrasco, festa do filho...).
+- **Do jornal:** `NewsData.chat` aponta um `ChatTopic` (`data/chats/`): a fala do jogador ("E o Inter ontem, hein?") e a reação de
+  cada cliente (`TopicReaction`). Quem não tem reação própria usa a padrão: o apressado se irrita, os outros respondem sem
+  empolgação. Uma reação com `opener` faz o cliente chegar já falando do assunto (no lugar da saudação e das conversas dela).
+- Cliente apressado não tem conversa de saudação: só o assunto do dia, que o irrita (ou, nos que gostam, agrada).
 
 ## Música
 

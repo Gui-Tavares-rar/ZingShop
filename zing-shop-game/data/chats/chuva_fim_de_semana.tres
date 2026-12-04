@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="ChatTopic" format=3]
+
+[ext_resource type="Script" path="res://data/chat_topic.gd" id="topic_script"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
+[ext_resource type="Script" path="res://data/topic_reaction.gd" id="reaction_script"]
+[ext_resource type="Resource" path="res://data/customers/carla.tres" id="cust_carla"]
+[ext_resource type="Resource" path="res://data/customers/dona_neide.tres" id="cust_dona_neide"]
+[ext_resource type="Resource" path="res://data/customers/helena.tres" id="cust_helena"]
+[ext_resource type="Resource" path="res://data/customers/rogerio.tres" id="cust_rogerio"]
+[ext_resource type="Resource" path="res://data/customers/seu_arlindo.tres" id="cust_seu_arlindo"]
+[ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="cust_seu_jorge"]
+[ext_resource type="Resource" path="res://data/customers/valeria.tres" id="cust_valeria"]
+
+[sub_resource type="Resource" id="Resource_r0"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_rogerio")
+answer = "Chuva?! E o meu churrasco?! Isso é um absurdo!"
+reaction = 1
+cost_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_r1"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_seu_jorge")
+answer = "Chuva é bênção, rapaz! Minha horta tava precisando. Fica com a gorjeta."
+reaction = 2
+tip_cents = 100
+
+[sub_resource type="Resource" id="Resource_r2"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_carla")
+answer = "Ótimo! Tenho desculpa pra ficar em casa com o meu filho. Toma uma gorjeta."
+reaction = 2
+tip_cents = 50
+
+[sub_resource type="Resource" id="Resource_r3"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_helena")
+answer = "Meu gato adora dormir com barulho de chuva. É o domingo perfeito."
+reaction = 2
+
+[sub_resource type="Resource" id="Resource_r4"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_dona_neide")
+prompt = "A senhora trouxe guarda-chuva?"
+answer = "Trouxe até a sombrinha da minha neta! ...Mas só duas coisinhas, viu?"
+reaction = 2
+opener = "Boa tarde, meu bem! Viu que vai chover? Eu só levo duas coisinhas pra não molhar o cabelo."
+
+[sub_resource type="Resource" id="Resource_r5"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_seu_arlindo")
+answer = "Chuva? Então vou levar um guarda-chuva também. Ou três. Pra garantir."
+
+[sub_resource type="Resource" id="Resource_r6"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_valeria")
+answer = "Chuva, é? Vai ser um fim de semana de filme e pipoca lá em casa."
+reaction = 2
+
+[sub_resource type="Resource" id="Resource_hurried"]
+script = ExtResource("chat_script")
+answer = "Chuva?! Eu tô correndo, não tenho tempo nem pra me molhar!"
+reaction = 1
+cost_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_calm"]
+script = ExtResource("chat_script")
+answer = "Vi, sim. Dizem que vem forte. Vou guardar a roupa do varal."
+
+[resource]
+script = ExtResource("topic_script")
+prompt = "Vai chover no fim de semana, hein?"
+reactions = Array[ExtResource("reaction_script")]([SubResource("Resource_r0"), SubResource("Resource_r1"), SubResource("Resource_r2"), SubResource("Resource_r3"), SubResource("Resource_r4"), SubResource("Resource_r5"), SubResource("Resource_r6")])
+hurried_default = SubResource("Resource_hurried")
+calm_default = SubResource("Resource_calm")

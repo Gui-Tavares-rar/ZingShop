@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ChatTopic" format=3]
+
+[ext_resource type="Script" path="res://data/chat_topic.gd" id="topic_script"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
+[ext_resource type="Script" path="res://data/topic_reaction.gd" id="reaction_script"]
+[ext_resource type="Resource" path="res://data/customers/beto.tres" id="cust_beto"]
+[ext_resource type="Resource" path="res://data/customers/carla.tres" id="cust_carla"]
+[ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="cust_dona_marta"]
+[ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="cust_seu_jorge"]
+
+[sub_resource type="Resource" id="Resource_r0"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_seu_jorge")
+answer = "Três a zero, rapaz! Uma pra Deus ver! Toma aí, fica com a gorjeta."
+reaction = 2
+tip_cents = 100
+
+[sub_resource type="Resource" id="Resource_r1"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_beto")
+answer = "Três a zero, meu irmão! Tô atrasado, mas tô feliz demais. Fica com a gorjeta!"
+reaction = 2
+tip_cents = 50
+
+[sub_resource type="Resource" id="Resource_r2"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_carla")
+answer = "Nem me fala disso, tô de luto. Passa logo as minhas coisas."
+reaction = 1
+cost_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_r3"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_dona_marta")
+answer = "Futebol? Ai, querido, nem vi, não sou chegada. Mas o vizinho gritou a noite toda."
+cost_seconds = 4.0
+
+[sub_resource type="Resource" id="Resource_hurried"]
+script = ExtResource("chat_script")
+answer = "Futebol?! Agora?! Tô sem tempo pra isso!"
+reaction = 1
+cost_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_calm"]
+script = ExtResource("chat_script")
+answer = "Nem vi, não sou muito de futebol."
+cost_seconds = 3.0
+
+[resource]
+script = ExtResource("topic_script")
+prompt = "E o Inter ontem, hein?"
+reactions = Array[ExtResource("reaction_script")]([SubResource("Resource_r0"), SubResource("Resource_r1"), SubResource("Resource_r2"), SubResource("Resource_r3")])
+hurried_default = SubResource("Resource_hurried")
+calm_default = SubResource("Resource_calm")

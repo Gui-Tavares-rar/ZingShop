@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://djv3jiwu3vngt" path="res://data/customer_data.gd" id="1_customer"]
 [ext_resource type="Script" uid="uid://bl8c30rgmyhpw" path="res://data/item_data.gd" id="2_item"]
 [ext_resource type="Script" uid="uid://5tu8701p2uo4" path="res://data/identity_data.gd" id="3_identity"]
-[ext_resource type="Script" uid="uid://bwftx070fmjgb" path="res://data/question.gd" id="6_6faqk"]
 [ext_resource type="Resource" path="res://data/items/banana.tres" id="item_banana"]
 [ext_resource type="Resource" path="res://data/items/maca.tres" id="item_maca"]
 [ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bright/bright.tres" id="voice"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
 
 [sub_resource type="Resource" id="Resource_identity"]
 script = ExtResource("3_identity")
@@ -15,10 +15,17 @@ holder_name = "Pedro Souza"
 birth_day = 20
 birth_year = 2010
 
+[sub_resource type="Resource" id="Resource_chat0"]
+script = ExtResource("chat_script")
+prompt = "Sua mãe capricha na salada?"
+answer = "Muito! Mas ela não deixa eu provar antes, diz que é pra visita."
+reaction = 2
+
 [resource]
 script = ExtResource("1_customer")
 display_name = "Pedro"
-greeting = "Oi! Minha mãe mandou comprar umas frutas."
+greeting = "Oi! Minha mãe mandou comprar umas frutas pra fazer salada."
+greeting_variants = Array[String](["Boa tarde! É pra salada de frutas da minha mãe."])
 body_color = Color(0.4, 0.8, 0.5, 1)
 skin_color = Color(0.949, 0.7686, 0.6275, 1)
 hair_color = Color(0.3529, 0.2196, 0.1451, 1)
@@ -26,3 +33,4 @@ items = Array[ExtResource("2_item")]([ExtResource("item_maca"), ExtResource("ite
 voice = ExtResource("voice")
 voice_pitch = 1.4
 id_card = SubResource("Resource_identity")
+chats = Array[ExtResource("chat_script")]([SubResource("Resource_chat0")])

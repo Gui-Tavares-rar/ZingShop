@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
 [ext_resource type="Texture2D" path="res://assets/news/ovni.png" id="2_picture"]
+[ext_resource type="Resource" path="res://data/chats/alien_invasao.tres" id="3_chat"]
 
 [resource]
 script = ExtResource("1_news")
 kind = 1
 headline = "INVASÃO ALIENÍGENA EM CURSO!"
-body = "Seres de outro planeta andam disfarçados de gente. Como reconhecer: falam esquisito e compram coisas que não se comem... para comer. Viu um? Chame a segurança!"
+body = "Moradores juram ter visto seres de outro planeta disfarçados de gente pelo bairro. O disfarce é bom, mas falha na conversa: eles falam esquisito e levam para casa coisas que não se comem... para comer."
 picture = ExtResource("2_picture")
-side_note = "Polícia alerta para documentos com a foto de outra pessoa."
+side_note = "Polícia registra aumento de documentos falsificados na região."
+chat = ExtResource("3_chat")

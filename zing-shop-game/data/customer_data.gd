@@ -66,8 +66,11 @@ enum Problem { FAKE_ID, HIDDEN_ITEM, ALIEN }
 @export var removed_lines: Array[String] = []
 ## Comentário do chefe quando o jogador barra este cliente com razão (idem).
 @export var praise_lines: Array[String] = []
-## Perguntas que o jogador pode fazer a este cliente.
+## Perguntas que o jogador pode fazer a este cliente para investigá-lo (ficam no painel de inspeção).
 @export var questions: Array[Question] = []
+## Conversas que a saudação do cliente abre ("vim buscar a gelada pro churrasco" -> "vai ter muita gente?").
+## Aparecem em "CONVERSAR" desde o Dia 1. Todas as saudações do cliente devem levar ao assunto delas.
+@export var chats: Array[Chat] = []
 ## Problemas reais deste cliente. O jogador só descobre investigando.
 @export var problems: Array[Problem] = []
 ## Para o jornal dos dias seguintes: ao decidir sobre este cliente, grava "<story_id>_atendido" ou

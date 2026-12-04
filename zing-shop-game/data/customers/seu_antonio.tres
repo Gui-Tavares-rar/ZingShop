@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/items/ovos.tres" id="item_ovos"]
 [ext_resource type="Resource" path="res://data/items/vinho.tres" id="item_vinho"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/calm/calm.tres" id="voice"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
 
 [sub_resource type="Resource" id="Resource_identity"]
 script = ExtResource("3_identity")
@@ -22,11 +23,17 @@ script = ExtResource("4_question")
 prompt = "Tem mais alguma coisa para passar?"
 answer = "Só isso mesmo. Pode conferir à vontade."
 
+[sub_resource type="Resource" id="Resource_chat0"]
+script = ExtResource("chat_script")
+prompt = "Feijoada em dia de semana?"
+answer = "Aposentado faz feijoada quando quer, filha. Esse é o único luxo."
+reaction = 2
+
 [resource]
 script = ExtResource("1_customer")
 display_name = "Seu Antônio"
-greeting = "Boa tarde. Vou levar uma gelada pro almoço."
-greeting_variants = Array[String](["Boa tarde, filha. Tudo bem?", "Ô de casa! Vim buscar o almoço."])
+greeting = "Boa tarde. Hoje é feijoada lá em casa, e feijoada pede uma gelada."
+greeting_variants = Array[String](["Boa tarde, filha. Feijoada hoje, e feijoada sem gelada não é feijoada.", "Ô de casa! Vim buscar a gelada da feijoada."])
 body_color = Color(0.55, 0.45, 0.35, 1)
 skin_color = Color(0.9098, 0.7216, 0.5412, 1)
 hair_color = Color(0.7529, 0.7529, 0.7843, 1)
@@ -38,3 +45,4 @@ voice = ExtResource("voice")
 voice_pitch = 0.7
 id_card = SubResource("Resource_identity")
 questions = Array[ExtResource("4_question")]([SubResource("Resource_q0")])
+chats = Array[ExtResource("chat_script")]([SubResource("Resource_chat0")])

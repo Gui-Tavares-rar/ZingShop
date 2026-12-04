@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/items/peixe.tres" id="item_peixe"]
 [ext_resource type="Resource" path="res://data/items/vinho.tres" id="item_vinho"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bright/bright.tres" id="voice"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
 
 [sub_resource type="Resource" id="Resource_identity"]
 script = ExtResource("3_identity")
@@ -21,10 +22,18 @@ script = ExtResource("4_question")
 prompt = "Tem mais alguma coisa para passar?"
 answer = "Só isso, obrigada."
 
+[sub_resource type="Resource" id="Resource_chat0"]
+script = ExtResource("chat_script")
+prompt = "Parabéns! Foi de primeira?"
+answer = "Na terceira! Mas a gente não conta essa parte. Fica com uma gorjeta."
+reaction = 2
+tip_cents = 50
+
 [resource]
 script = ExtResource("1_customer")
 display_name = "Mariana"
-greeting = "Boa tarde! Só uma cervejinha e uma fruta."
+greeting = "Boa tarde! Só uma cervejinha e uma fruta pra comemorar: passei na prova de direção!"
+greeting_variants = Array[String](["Oi! Cervejinha e fruta, hoje eu comemoro: tirei a carteira de motorista!"])
 body_color = Color(0.6, 0.35, 0.8, 1)
 skin_color = Color(0.8784, 0.6745, 0.4118, 1)
 hair_color = Color(0.7098, 0.2196, 0.1686, 1)
@@ -36,3 +45,4 @@ voice = ExtResource("voice")
 id_card = SubResource("Resource_identity")
 hands_over_id = false
 questions = Array[ExtResource("4_question")]([SubResource("Resource_q0")])
+chats = Array[ExtResource("chat_script")]([SubResource("Resource_chat0")])
