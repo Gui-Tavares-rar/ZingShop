@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
 prompt = "O seu cachorro faz pedido?"
-answer = "Faz! Late uma vez pra carne, duas pra ovos. Só não entendo quando ele late pra sobremesa."
+answer = "Faz! Late uma vez pra carne, duas pra ovos."
 reaction = 2
 
 [resource]

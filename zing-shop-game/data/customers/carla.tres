@@ -12,14 +12,14 @@
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Peixe com banana, é o cardápio da festa?"
-answer = "É o tema: Fundo do Mar Tropical. O dinossauro é o convidado de honra."
+prompt = "Teu filho come peixe?"
+answer = "Não, é pelo tema da festa, fundo do mar. Ele só vai comer o bolo"
 reaction = 2
 
 [resource]
 script = ExtResource("1_customer")
 display_name = "Carla"
-greeting = "Boa tarde! Vim fazer as compras da festa do meu filho."
+greeting = "Boa tarde! Vim fazer mais compras da festa do meu filho."
 greeting_variants = Array[String](["Oi! Tô com a festa do meu filho pra preparar e falta tudo.", "Boa tarde! É pra festinha do meu filho, tô com mil coisas na cabeça."])
 body_color = Color(0.8980392, 0.28235295, 0.3019608, 1)
 skin_color = Color(0.8784, 0.6745, 0.4118, 1)

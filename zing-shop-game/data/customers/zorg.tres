@@ -18,7 +18,7 @@ birth_year = 3026
 
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
-prompt = "Você não era aquele cliente estranho?"
+prompt = "Você não era aquele cara estranho de ontem?"
 answer = "Eu? Jamais! ...Tá bom, fui eu. Foi mal."
 
 [sub_resource type="Resource" id="Resource_q1"]

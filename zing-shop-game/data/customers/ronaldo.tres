@@ -20,12 +20,12 @@ birth_year = 1969
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
 prompt = "Mais alguma coisa pro jogo?"
-answer = "Só isso. O resto o cunhado leva, que ele nunca leva nada."
+answer = "To levando um chinelo pra arremessar no bernabei"
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Peixe e vinho pro jogo?"
-answer = "Vinho pra comemorar, peixe pra dar sorte e a cerveja pra culpar o árbitro. Fica com uma gorjeta."
+prompt = "Vinho pro jogo?"
+answer = "Vinho é quase vermelho, aqui é Inter!"
 reaction = 2
 tip_cents = 50
 

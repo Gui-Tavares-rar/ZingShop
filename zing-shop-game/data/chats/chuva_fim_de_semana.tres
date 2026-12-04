@@ -35,28 +35,28 @@ tip_cents = 100
 [sub_resource type="Resource" id="Resource_r2"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_carla")
-answer = "Ótimo! Desculpa pra ficar em casa com meu filho. Só o dinossauro vai reclamar. Toma uma gorjeta."
+answer = "Ótimo! Desculpa pra ficar em casa com meu filho."
 reaction = 2
 tip_cents = 50
 
 [sub_resource type="Resource" id="Resource_r3"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_helena")
-answer = "O Sargento adora chuva. Fica na janela fiscalizando as nuvens, uma por uma."
+answer = "O meu gato adora chuva. Fica na janela fiscalizando as nuvens, uma por uma."
 reaction = 2
 
 [sub_resource type="Resource" id="Resource_r4"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_dona_neide")
 prompt = "A senhora trouxe guarda-chuva?"
-answer = "Trouxe três! Um pra mim, um pro papagaio e um de reserva pro meu cabelo."
+answer = "Trouxe três! Um pra mim, um pro papagaio e um de reserva."
 reaction = 2
-opener = "Boa tarde, meu bem! Viu que vai chover? Eu só levo duas coisinhas pra não molhar o cabelo."
+opener = "Boa tarde, meu bem! Viu que vai chover?"
 
 [sub_resource type="Resource" id="Resource_r5"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_seu_arlindo")
-answer = "Chuva? Então vou levar um guarda-chuva também. Ou três. Pra garantir."
+answer = "Chuva? Então vou levar um guarda-chuva também. Ou três, porque sempre quebra essas coisa."
 
 [sub_resource type="Resource" id="Resource_r6"]
 script = ExtResource("reaction_script")
@@ -88,13 +88,13 @@ cost_seconds = 5.0
 [sub_resource type="Resource" id="Resource_r10"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_mariana")
-answer = "Vou dirigir na chuva pela primeira vez! O peixe já tá tremendo no banco de trás."
+answer = "Vou dirigir na chuva pela primeira vez!"
 reaction = 2
 
 [sub_resource type="Resource" id="Resource_r11"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_otavio")
-answer = "Chuva? Então a reunião é por vídeo. Cadê meu pijama de reunião?"
+answer = "Chuva? Então a reunião é por vídeo. Vou ficar só de cueca."
 reaction = 1
 cost_seconds = 5.0
 
@@ -118,7 +118,7 @@ cost_seconds = 5.0
 
 [sub_resource type="Resource" id="Resource_calm"]
 script = ExtResource("chat_script")
-answer = "Vi, sim. Vou guardar a roupa do varal. E o varal também, por garantia."
+answer = "Vi, sim. Vai logo que tenho que guardar a roupa do varal."
 
 [resource]
 script = ExtResource("topic_script")

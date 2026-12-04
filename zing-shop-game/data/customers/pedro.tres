@@ -18,14 +18,14 @@ birth_year = 2010
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
 prompt = "Por que ovos na salada de frutas?"
-answer = "Minha mãe diz que é pra dar firmeza. A salada já desmaiou duas vezes."
+answer = "Minha mãe diz que é pra dar firmeza."
 reaction = 2
 
 [resource]
 script = ExtResource("1_customer")
 display_name = "Pedro"
 greeting = "Oi! Minha mãe mandou comprar as coisas da salada de frutas."
-greeting_variants = Array[String](["Boa tarde! É pra salada de frutas da minha mãe. Ela é muito criativa.", "Oi! Tô comprando a salada de frutas da minha mãe, e a lista é... diferente."])
+greeting_variants = Array[String](["Boa tarde! É pra salada de frutas da minha mãe. Ela é muito criativa.", "Oi! Tô comprando a salada de frutas da minha mãe."])
 body_color = Color(0.4, 0.8, 0.5, 1)
 skin_color = Color(0.949, 0.7686, 0.6275, 1)
 hair_color = Color(0.3529, 0.2196, 0.1451, 1)

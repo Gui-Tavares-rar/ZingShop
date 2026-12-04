@@ -18,20 +18,20 @@ birth_year = 2008
 
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
-prompt = "É seu aniversário? Parabéns?"
+prompt = "É seu aniversário? Parabéns!"
 answer = "Obrigado! Fiz 18 hoje, viu pelo documento né."
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
 prompt = "Maçã no churrasco?"
-answer = "É pro espetinho! O pessoal diz que é pecado. Eu digo que é sobremesa."
+answer = "É tipo abacaxi com canela, fica muito bom."
 reaction = 2
 
 [resource]
 script = ExtResource("1_customer")
 display_name = "Fernanda"
-greeting = "Oi! Vim buscar umas geladas pro churrasco."
-greeting_variants = Array[String](["Boa tarde! Churrasco hoje lá em casa, falta só a gelada.", "Oi! Meu pai tá acendendo a churrasqueira e me mandou buscar a bebida."])
+greeting = "Oi! Vim buscar umas cervejas pro churrasco."
+greeting_variants = Array[String](["Boa tarde! Churrasco hoje lá em casa, falta só a ceva.", "Oi! Meu pai tá acendendo a churrasqueira e me mandou buscar a bebida."])
 body_color = Color(0.9, 0.4, 0.5, 1)
 skin_color = Color(0.7765, 0.5255, 0.2588, 1)
 hair_color = Color(0.1098, 0.06275, 0.1882, 1)

@@ -23,12 +23,12 @@ answer = "É que tô atrasado pra buscar minha filha na escola."
 [sub_resource type="Resource" id="Resource_q1"]
 script = ExtResource("4_question")
 prompt = "O que tem na bolsa?"
-answer = "Só o lanche dela e a mochila. Pode olhar!"
+answer = "Só o lanche dela. Pode olhar!"
 
 [resource]
 script = ExtResource("1_customer")
 display_name = "Paulo"
-greeting = "Hum... boa tarde. (olha para os lados)"
+greeting = "Hum... boa ta-tarde."
 greeting_variants = Array[String](["Boa tarde. Vim rapidinho."])
 body_color = Color(0.6, 0.6, 0.7, 1)
 skin_color = Color(0.949, 0.7686, 0.6275, 1)

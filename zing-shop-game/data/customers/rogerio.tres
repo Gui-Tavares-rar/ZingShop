@@ -21,17 +21,17 @@ photo_of = ExtResource("5_photo")
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
 prompt = "Pode confirmar seu nome completo?"
-answer = "Rogério Almeida. Por quê? Tá tudo certo, pode olhar!"
+answer = "Rogério Almeida. Por quê? Tá tudo certo?"
 
 [sub_resource type="Resource" id="Resource_q1"]
 script = ExtResource("4_question")
 prompt = "Esse documento é seu mesmo?"
-answer = "Claro que é! Anda logo, tô com pressa."
+answer = "Deve ser, sei lá."
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
 prompt = "Churrasco de quê? Quem faz aniversário?"
-answer = "Um amigo. Meu. O Fulano. Ele faz... a idade dele."
+answer = "Um amigo. Não sei direito."
 cost_seconds = 3.0
 
 [resource]
