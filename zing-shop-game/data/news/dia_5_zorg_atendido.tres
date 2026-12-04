@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="NewsData" format=3]
 
 [ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
-[ext_resource type="Texture2D" path="res://assets/news/movimento.png" id="2_picture"]
+[ext_resource type="Texture2D" path="res://assets/news/chuva.png" id="2_picture"]
+[ext_resource type="Resource" path="res://data/chats/chuva_fim_de_semana.tres" id="3_chat"]
 
 [resource]
 script = ExtResource("1_news")
 requires = "zorg_atendido"
-headline = "SEXTA DE CASA CHEIA NO ZINGSHOP"
-body = "Com o salário na conta, o bairro inteiro vai às compras. E o sistema do caixa entrou em manutenção: hoje o troco é na ponta do lápis."
+headline = "FIM DE SEMANA DE CHUVA FORTE NA REGIÃO"
+body = "A previsão é de chuva de sexta a domingo, com risco de alagamento em pontos baixos. A Defesa Civil pede cuidado nas ruas e atenção aos bueiros."
 picture = ExtResource("2_picture")
-side_note = "Zorg indica o ZingShop à família, que chega de disco voador no domingo."
+side_note = "Família do Zorg chega de disco voador no domingo. A praça será liberada para o pouso."
+chat = ExtResource("3_chat")

@@ -23,8 +23,8 @@ answer = "S-só isso, querido... nada além disso, juro."
 
 [sub_resource type="Resource" id="Resource_q1"]
 script = ExtResource("4_question")
-prompt = "Bela bolsa, onde comprou?"
-answer = "Ganhei da minha tia, nem... nem sei. Não mexe, tá?"
+prompt = "Quer ajuda com a bolsa?"
+answer = "N-não! Não mexe, tá? Eu... eu mesma seguro."
 cost_seconds = 6.0
 annoying = true
 

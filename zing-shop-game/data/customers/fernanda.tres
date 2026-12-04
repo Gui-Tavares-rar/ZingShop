@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/items/cerveja.tres" id="item_cerveja"]
 [ext_resource type="Resource" path="res://data/items/maca.tres" id="item_maca"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/bright/bright.tres" id="voice"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
 
 [sub_resource type="Resource" id="Resource_identity"]
 script = ExtResource("3_identity")
@@ -20,10 +21,17 @@ script = ExtResource("4_question")
 prompt = "É seu aniversário? Parabéns?"
 answer = "Obrigado! Fiz 18 hoje, viu pelo documento né."
 
+[sub_resource type="Resource" id="Resource_chat0"]
+script = ExtResource("chat_script")
+prompt = "Churrasco pra quantas pessoas?"
+answer = "Uns vinte! Meu pai assa, eu só trago a bebida e levo a fama."
+reaction = 2
+
 [resource]
 script = ExtResource("1_customer")
 display_name = "Fernanda"
 greeting = "Oi! Vim buscar umas geladas pro churrasco."
+greeting_variants = Array[String](["Boa tarde! Churrasco hoje lá em casa, falta só a gelada.", "Oi! Meu pai tá acendendo a churrasqueira e me mandou buscar a bebida."])
 body_color = Color(0.9, 0.4, 0.5, 1)
 skin_color = Color(0.7765, 0.5255, 0.2588, 1)
 hair_color = Color(0.1098, 0.06275, 0.1882, 1)
@@ -33,3 +41,4 @@ voice = ExtResource("voice")
 voice_pitch = 1.25
 id_card = SubResource("Resource_identity")
 questions = Array[ExtResource("4_question")]([SubResource("Resource_q0")])
+chats = Array[ExtResource("chat_script")]([SubResource("Resource_chat0")])

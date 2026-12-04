@@ -5,12 +5,20 @@
 [ext_resource type="Resource" path="res://data/items/maca.tres" id="item_maca"]
 [ext_resource type="Resource" path="res://data/items/banana.tres" id="item_banana"]
 [ext_resource type="Resource" path="res://addons/dialogue_blips/voices/calm/calm.tres" id="voice"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
+
+[sub_resource type="Resource" id="Resource_chat0"]
+script = ExtResource("chat_script")
+prompt = "Quantos netos a senhora tem?"
+answer = "Cinco! E sopa só nunca basta, viu? Toma, fica com uma gorjetinha."
+reaction = 2
+tip_cents = 50
 
 [resource]
 script = ExtResource("1_customer")
 display_name = "Dona Marta"
-greeting = "Boa tarde, querido!"
-greeting_variants = Array[String](["Boa tarde, meu bem!", "Oi, querido, tudo bem?"])
+greeting = "Boa tarde, querido! Hoje vou fazer sopa pros meus netos."
+greeting_variants = Array[String](["Boa tarde, meu bem! Preciso de uns legumes pra sopa dos netos.", "Oi, querido! Os netos vêm almoçar hoje e comem por dez."])
 body_color = Color(1, 0.43529412, 0.65882355, 1)
 skin_color = Color(0.949, 0.7686, 0.6275, 1)
 hair_color = Color(0.7216, 0.7216, 0.7529, 1)
@@ -21,3 +29,4 @@ cash_given_cents = 1000
 haste = 0
 voice = ExtResource("voice")
 voice_pitch = 1.15
+chats = Array[ExtResource("chat_script")]([SubResource("Resource_chat0")])

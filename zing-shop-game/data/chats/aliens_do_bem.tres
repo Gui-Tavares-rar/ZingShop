@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="ChatTopic" format=3]
+
+[ext_resource type="Script" path="res://data/chat_topic.gd" id="topic_script"]
+[ext_resource type="Script" path="res://data/chat.gd" id="chat_script"]
+[ext_resource type="Script" path="res://data/topic_reaction.gd" id="reaction_script"]
+[ext_resource type="Resource" path="res://data/customers/bruno.tres" id="cust_bruno"]
+[ext_resource type="Resource" path="res://data/customers/carla.tres" id="cust_carla"]
+[ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="cust_dona_marta"]
+[ext_resource type="Resource" path="res://data/customers/paulo.tres" id="cust_paulo"]
+[ext_resource type="Resource" path="res://data/customers/sandra.tres" id="cust_sandra"]
+[ext_resource type="Resource" path="res://data/customers/seu_arlindo.tres" id="cust_seu_arlindo"]
+[ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="cust_seu_jorge"]
+[ext_resource type="Resource" path="res://data/customers/tereza.tres" id="cust_tereza"]
+[ext_resource type="Resource" path="res://data/customers/zorg.tres" id="cust_zorg"]
+
+[sub_resource type="Resource" id="Resource_r0"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_carla")
+prompt = "Então agora pode devolver o feijão."
+answer = "Nada disso! Feijão nunca é demais. Toma, fica com a gorjeta."
+reaction = 2
+tip_cents = 50
+opener = "Boa tarde! Viu que os aliens são do bem? Eu tava com tanto medo que já tinha feito estoque de feijão."
+
+[sub_resource type="Resource" id="Resource_r1"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_zorg")
+prompt = "Saiu no jornal que vocês são do bem."
+answer = "Saiu?! Que lindo! Vou recortar e colar na geladeira. Na minha, que é uma pedra."
+reaction = 2
+tip_cents = 100
+
+[sub_resource type="Resource" id="Resource_r2"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_dona_marta")
+answer = "Do bem? Eu sempre disse que ninguém é ruim de verdade, querido. Fica com uma gorjetinha."
+reaction = 2
+tip_cents = 50
+
+[sub_resource type="Resource" id="Resource_r3"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_seu_jorge")
+answer = "Do bem, é? Então bota mais um prato na mesa do domingo!"
+reaction = 2
+
+[sub_resource type="Resource" id="Resource_r4"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_bruno")
+answer = "Que maneiro! Queria ser amigo de um."
+reaction = 2
+
+[sub_resource type="Resource" id="Resource_r5"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_seu_arlindo")
+answer = "Do bem? Será que um deles carrega minhas sacolas? Tem um monte de braço, deve ajudar."
+reaction = 2
+
+[sub_resource type="Resource" id="Resource_r6"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_paulo")
+answer = "Ainda bem. A minha filha tava com medo de dormir. Tá. Pode passar."
+
+[sub_resource type="Resource" id="Resource_r7"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_sandra")
+answer = "D-do bem? Que bom. Podemos... podemos passar logo?"
+cost_seconds = 3.0
+
+[sub_resource type="Resource" id="Resource_r8"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_tereza")
+answer = "Ah... que b-bom. É. Tá. Ahn... posso ir logo?"
+cost_seconds = 3.0
+
+[sub_resource type="Resource" id="Resource_hurried"]
+script = ExtResource("chat_script")
+answer = "Alien, do bem, tanto faz! Anda logo, tô com pressa!"
+reaction = 1
+cost_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_calm"]
+script = ExtResource("chat_script")
+answer = "Li, sim. Que alívio, né? Quase mudei de cidade."
+
+[resource]
+script = ExtResource("topic_script")
+prompt = "Soube que os aliens são do bem?"
+reactions = Array[ExtResource("reaction_script")]([SubResource("Resource_r0"), SubResource("Resource_r1"), SubResource("Resource_r2"), SubResource("Resource_r3"), SubResource("Resource_r4"), SubResource("Resource_r5"), SubResource("Resource_r6"), SubResource("Resource_r7"), SubResource("Resource_r8")])
+hurried_default = SubResource("Resource_hurried")
+calm_default = SubResource("Resource_calm")

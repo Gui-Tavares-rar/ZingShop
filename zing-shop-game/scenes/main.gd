@@ -40,12 +40,15 @@ var _bonus_seconds := 0.0
 ## Erro de decisão ao atender (aviso e motivo), cobrado só quando o atendimento termina.
 var _pending_mistake := {}
 var _bathroom_meter := 0.0
+## O assunto de hoje, vindo da edição do jornal (ChatTopic). Null se o dia não tiver jornal ou assunto.
+var _topic: ChatTopic
 
 @onready var _hud: Hud = %HUD
 @onready var _queue_view: QueueView = %QueueRow
 @onready var _customer_view: CustomerView = %CustomerView
 @onready var _checkout: Checkout = %Checkout
 @onready var _inspection: InspectionPanel = %InspectionPanel
+@onready var _talk: TalkOptions = %TalkOptions
 @onready var _bathroom: Bathroom = %Bathroom
 @onready var _bathroom_intro: BathroomIntro = %BathroomIntro
 @onready var _boss: BossToast = %BossToast
@@ -64,6 +67,7 @@ func _ready() -> void:
 	_queue = CustomerQueue.new(day.arrivals)
 	_queue.changed.connect(func() -> void: _queue_view.show_customers(_queue.waiting))
 	_inspection.question_asked.connect(_on_question_asked)
+	_talk.chosen.connect(_on_chat_chosen)
 	_inspection.serve_chosen.connect(_on_serve_chosen)
 	_inspection.security_called.connect(_on_security_called)
 	_inspection.document_requested.connect(_on_document_requested)
@@ -102,6 +106,7 @@ func _show_news() -> void:
 	if edition == null:
 		_announce_day()
 	else:
+		_topic = edition.chat
 		_news_card.present(edition, day.date_year, day.date_month, day.date_day)
 
 
@@ -172,7 +177,10 @@ func _call_next_customer() -> void:
 	_complained = false
 	_customer_view.present(_current)
 	_customer_view.set_patience(1.0)
-	_customer_view.say(_current.pick_greeting())
+	var opener := _topic.opener_for(_current) if _topic != null else ""
+	_customer_view.say(opener if not opener.is_empty() else _current.pick_greeting())
+	if not day.tutorial:
+		_talk.present(_chats_for(_current))
 	if _bonus_seconds > 0.0:
 		_customer_view.show_bonus_time(_bonus_seconds)
 		_bonus_seconds = 0.0
@@ -187,6 +195,34 @@ func _call_next_customer() -> void:
 func _start_serving() -> void:
 	_checkout.serve(_current, _customer_view.get_hands_global_position())
 	_state = State.SERVING
+
+
+## As conversas que o cliente abre: as da saudação dele e a do assunto do dia (se o jornal trouxe um).
+## Quem já chega falando do assunto do dia não usou a saudação, então as conversas dela ficam de fora.
+func _chats_for(customer: CustomerData) -> Array[Chat]:
+	var chats: Array[Chat] = []
+	if _topic == null or _topic.opener_for(customer).is_empty():
+		chats.append_array(customer.chats)
+	if _topic != null:
+		var topic_chat := _topic.chat_for(customer)
+		if topic_chat != null:
+			chats.append(topic_chat)
+	return chats
+
+
+## O cliente responde e reage: o desagradado fica bravo e perde paciência, o agradado sorri e pode dar gorjeta.
+func _on_chat_chosen(chat: Chat) -> void:
+	_customer_view.say(chat.answer)
+	_patience_left = maxf(_patience_left - chat.cost_seconds, 0.0)
+	match chat.reaction:
+		Chat.Reaction.ANNOYED:
+			_customer_view.set_mood(PersonFigure.Mood.ANGRY)
+		Chat.Reaction.PLEASED:
+			if not _current.shows_nervousness():
+				_customer_view.set_mood(PersonFigure.Mood.HAPPY)
+			if chat.tip_cents > 0:
+				_results.add_tip(chat.tip_cents)
+				_hud.show_bonus(chat.tip_cents)
 
 
 ## A resposta custa paciência; pergunta fútil ainda irrita o cliente.
@@ -384,6 +420,7 @@ func _customer_gives_up() -> void:
 
 
 func _dismiss_customer_later() -> void:
+	_talk.clear()
 	_state = State.CUSTOMER_LEAVING
 	_refresh_hud()
 	get_tree().create_timer(CUSTOMER_EXIT_DELAY, false).timeout.connect(_dismiss_customer)

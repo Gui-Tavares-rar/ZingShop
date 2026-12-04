@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgrtb51tv2vmd"
-path="res://.godot/imported/movimento.png-9c4ad93a65551fe3cf8bcc9ef7656ae1.ctex"
+uid="uid://b01d8qbhcp7uy"
+path="res://.godot/imported/futebol.png-c26c0c0a1155b2e5cb1610c9f06a3fb2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/news/movimento.png"
-dest_files=["res://.godot/imported/movimento.png-9c4ad93a65551fe3cf8bcc9ef7656ae1.ctex"]
+source_file="res://assets/news/futebol.png"
+dest_files=["res://.godot/imported/futebol.png-c26c0c0a1155b2e5cb1610c9f06a3fb2.ctex"]
 
 [params]
 
