@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://sb8wohkirxjc" path="res://data/customers/mariana.tres" id="c_mariana"]
 [ext_resource type="Resource" uid="uid://b0gb7pusr37qy" path="res://data/customers/rogerio.tres" id="c_rogerio"]
 [ext_resource type="Resource" uid="uid://p7fmfiq8pua" path="res://data/customers/seu_antonio.tres" id="c_seu_antonio"]
-[ext_resource type="Resource" uid="uid://c8oyg7bly1kh4" path="res://data/customers/zorg_disfarcado.tres" id="c_zorg_disfarcado"]
+[ext_resource type="Resource" uid="uid://c8oyg7bly1kh4" path="res://data/customers/humberto.tres" id="c_humberto"]
 [ext_resource type="AudioStream" uid="uid://veunotsu7as6" path="res://assets/music/quircky_shop.ogg" id="music"]
 [ext_resource type="Resource" uid="uid://43u0svg25qfr" path="res://data/days/day_3.tres" id="next_day"]
 [ext_resource type="Script" path="res://data/news_data.gd" id="news_script"]
@@ -46,7 +46,7 @@ arrival_time = 50.0
 
 [sub_resource type="Resource" id="Resource_arrival6"]
 script = ExtResource("2_arrival")
-customer = ExtResource("c_zorg_disfarcado")
+customer = ExtResource("c_humberto")
 arrival_time = 62.0
 
 [sub_resource type="Resource" id="Resource_arrival7"]

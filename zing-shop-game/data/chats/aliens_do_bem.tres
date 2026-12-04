@@ -13,7 +13,7 @@
 [ext_resource type="Resource" path="res://data/customers/seu_arlindo.tres" id="cust_seu_arlindo"]
 [ext_resource type="Resource" path="res://data/customers/seu_jorge.tres" id="cust_seu_jorge"]
 [ext_resource type="Resource" path="res://data/customers/tereza.tres" id="cust_tereza"]
-[ext_resource type="Resource" path="res://data/customers/zorg.tres" id="cust_zorg"]
+[ext_resource type="Resource" path="res://data/customers/luglio.tres" id="cust_luglio"]
 
 [sub_resource type="Resource" id="Resource_r0"]
 script = ExtResource("reaction_script")
@@ -26,7 +26,7 @@ opener = "Boa tarde! Viu que os aliens são do bem? Eu tava com tanto medo que j
 
 [sub_resource type="Resource" id="Resource_r1"]
 script = ExtResource("reaction_script")
-customer = ExtResource("cust_zorg")
+customer = ExtResource("cust_luglio")
 prompt = "Saiu no jornal que vocês são do bem."
 answer = "Saiu?! Que bom que gostaram de mim!"
 reaction = 2

@@ -94,7 +94,7 @@ answer = "Ouvi falar. Dizem que ele joga mal e come as peças."
 
 [resource]
 script = ExtResource("topic_script")
-prompt = "Viu o Zorg jogando dominó na praça?"
+prompt = "Viu o Luglio jogando dominó na praça?"
 reactions = Array[ExtResource("reaction_script")]([SubResource("Resource_r0"), SubResource("Resource_r1"), SubResource("Resource_r2"), SubResource("Resource_r3"), SubResource("Resource_r4"), SubResource("Resource_r5"), SubResource("Resource_r6"), SubResource("Resource_r7"), SubResource("Resource_r8"), SubResource("Resource_r9")])
 hurried_default = SubResource("Resource_hurried")
 calm_default = SubResource("Resource_calm")

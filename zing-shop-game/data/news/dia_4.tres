@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" path="res://data/news_data.gd" id="1_news"]
 [ext_resource type="Texture2D" path="res://assets/news/alien_feliz.png" id="2_picture"]
-[ext_resource type="Resource" path="res://data/chats/zorg_na_praca.tres" id="3_chat"]
+[ext_resource type="Resource" path="res://data/chats/luglio_na_praca.tres" id="3_chat"]
 
 [resource]
 script = ExtResource("1_news")
 headline = "ALIEN APRENDE DOMINÓ NA PRAÇA"
-body = "Zorg, o visitante de outro planeta, já é figura conhecida no bairro. \"Ainda não entendi as regras, mas adoro o barulho das pedras\", contou."
+body = "Luglio, o visitante de outro planeta, já é figura conhecida no bairro. \"Ainda não entendi as regras, mas adoro o barulho das pedras\", contou."
 picture = ExtResource("2_picture")
 side_note = "Instabilidade no sistema dos bancos deixa maquininhas fora do ar em parte da cidade."
 chat = ExtResource("3_chat")

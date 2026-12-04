@@ -618,7 +618,7 @@ def make_news_ufo():
 
 
 def make_news_alien(happy=True):
-    """O Zorg sorrindo e acenando (boa notícia) ou triste, com uma lágrima (foi barrado)."""
+    """O Luglio sorrindo e acenando (boa notícia) ou triste, com uma lágrima (foi barrado)."""
     img = gray_canvas(NEWS_W, NEWS_H, 214)
     for y in (8, 20, 32):                                               # prateleiras ao fundo
         grect(img, 0, y, 63, y, 186)

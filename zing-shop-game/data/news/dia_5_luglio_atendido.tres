@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("1_news")
-requires = "zorg_atendido"
+requires = "luglio_atendido"
 headline = "FIM DE SEMANA DE CHUVA FORTE NA REGIÃO"
 body = "A previsão é de chuva de sexta a domingo, com risco de alagamento em pontos baixos. A Defesa Civil pede cuidado nas ruas e atenção aos bueiros."
 picture = ExtResource("2_picture")
-side_note = "Família do Zorg chega de disco voador no domingo. A praça será liberada para o pouso."
+side_note = "Família do Luglio chega de disco voador no domingo. A praça será liberada para o pouso."
 chat = ExtResource("3_chat")
