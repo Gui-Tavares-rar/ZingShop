@@ -183,7 +183,7 @@ func _call_next_customer() -> void:
 		_bonus_seconds = 0.0
 	if day.inspection_enabled:
 		_inspection.open(_current, day.today_text(), day.search_cost_seconds if day.search_enabled else 0.0,
-				[] if day.tutorial else _chats_for(_current))
+				_chats_for(_current))
 		_state = State.INSPECTING
 	else:
 		_start_serving()
@@ -200,6 +200,8 @@ func _start_serving() -> void:
 ## assunto do dia não usou a saudação, então as conversas dela ficam de fora.
 func _chats_for(customer: CustomerData) -> Array[Chat]:
 	var chats: Array[Chat] = []
+	if day.tutorial:
+		return chats
 	if _topic != null:
 		var topic_chat := _topic.chat_for(customer)
 		if topic_chat != null:
