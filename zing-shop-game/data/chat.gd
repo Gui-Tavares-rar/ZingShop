@@ -1,7 +1,7 @@
 class_name Chat
 extends Resource
 
-## Uma conversa que o jogador puxa com o cliente (botão em "CONVERSAR"): o que o jogador diz, o que o
+## Uma conversa que o jogador puxa com o cliente (botão em "PERGUNTAR", junto com as perguntas): o que o jogador diz, o que o
 ## cliente responde e como ele reage. Não é interrogatório: para investigar o cliente existe `Question`.
 ## Conversa boa nasce da fala do cliente (a saudação abre o assunto) ou da manchete do dia (ChatTopic).
 
