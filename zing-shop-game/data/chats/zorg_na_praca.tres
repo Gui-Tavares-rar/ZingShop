@@ -5,6 +5,9 @@
 [ext_resource type="Script" path="res://data/topic_reaction.gd" id="reaction_script"]
 [ext_resource type="Resource" path="res://data/customers/dona_marta.tres" id="cust_dona_marta"]
 [ext_resource type="Resource" path="res://data/customers/helena.tres" id="cust_helena"]
+[ext_resource type="Resource" path="res://data/customers/lia.tres" id="cust_lia"]
+[ext_resource type="Resource" path="res://data/customers/marcos.tres" id="cust_marcos"]
+[ext_resource type="Resource" path="res://data/customers/otavio.tres" id="cust_otavio"]
 [ext_resource type="Resource" path="res://data/customers/pedro.tres" id="cust_pedro"]
 [ext_resource type="Resource" path="res://data/customers/rogerio.tres" id="cust_rogerio"]
 [ext_resource type="Resource" path="res://data/customers/ronaldo.tres" id="cust_ronaldo"]
@@ -23,7 +26,7 @@ opener = "Ô de casa! Fui ver o tal alien jogando dominó na praça. O coitado p
 [sub_resource type="Resource" id="Resource_r1"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_dona_marta")
-answer = "Ai, que simpático! Vou levar um bolo pra ele. Fica com uma gorjetinha."
+answer = "Ai, que simpático! Vou levar bolo pra ele. Se ele comer o prato junto, a louça é por conta da casa."
 reaction = 2
 tip_cents = 50
 
@@ -48,7 +51,7 @@ reaction = 2
 [sub_resource type="Resource" id="Resource_r5"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_ronaldo")
-answer = "Dominó? Eu sou homem de futebol, meu amigo. Só isso eu entendo."
+answer = "Dominó? Eu sou homem de futebol. Alien que sabe chutar eu aceito."
 cost_seconds = 3.0
 
 [sub_resource type="Resource" id="Resource_r6"]
@@ -58,6 +61,27 @@ answer = "Não sei, não vi, e não me interessa! Anda logo."
 reaction = 1
 cost_seconds = 4.0
 
+[sub_resource type="Resource" id="Resource_r7"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_lia")
+answer = "Dominó?! O único jogo que eu jogo é quem sai primeiro da fila!"
+reaction = 1
+cost_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_r8"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_marcos")
+answer = "D-dominó? Não vi nada, não sei de nada, só quero ir embora."
+reaction = 1
+cost_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_r9"]
+script = ExtResource("reaction_script")
+customer = ExtResource("cust_otavio")
+answer = "O único dominó que me interessa é o das tarefas atrasadas. Passa logo, tenho reunião."
+reaction = 1
+cost_seconds = 5.0
+
 [sub_resource type="Resource" id="Resource_hurried"]
 script = ExtResource("chat_script")
 answer = "Dominó?! Tô sem tempo nem pra respirar, imagina pra isso!"
@@ -66,11 +90,11 @@ cost_seconds = 5.0
 
 [sub_resource type="Resource" id="Resource_calm"]
 script = ExtResource("chat_script")
-answer = "Ouvi falar. Dizem que ele joga mal, mas é simpático."
+answer = "Ouvi falar. Dizem que ele joga mal, mas mastiga as peças com muita educação."
 
 [resource]
 script = ExtResource("topic_script")
 prompt = "Viu o Zorg jogando dominó na praça?"
-reactions = Array[ExtResource("reaction_script")]([SubResource("Resource_r0"), SubResource("Resource_r1"), SubResource("Resource_r2"), SubResource("Resource_r3"), SubResource("Resource_r4"), SubResource("Resource_r5"), SubResource("Resource_r6")])
+reactions = Array[ExtResource("reaction_script")]([SubResource("Resource_r0"), SubResource("Resource_r1"), SubResource("Resource_r2"), SubResource("Resource_r3"), SubResource("Resource_r4"), SubResource("Resource_r5"), SubResource("Resource_r6"), SubResource("Resource_r7"), SubResource("Resource_r8"), SubResource("Resource_r9")])
 hurried_default = SubResource("Resource_hurried")
 calm_default = SubResource("Resource_calm")

@@ -16,7 +16,7 @@ birth_year = 2009
 
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
-prompt = "Quantos anos você tem?"
+prompt = "É maior de idade, né?"
 answer = "Tenho 18, já! Pode passar logo."
 
 [resource]
