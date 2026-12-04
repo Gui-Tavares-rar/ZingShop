@@ -17,7 +17,7 @@ birth_year = 1970
 
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
-prompt = "Qual o seu nome?"
+prompt = "Nome do cliente, por favor?"
 answer = "Otávio Reis, anda logo!"
 
 [resource]

@@ -23,7 +23,7 @@ answer = "Na bolsa? N-nada! Só... a carteira. Pode confiar, juro..."
 
 [sub_resource type="Resource" id="Resource_q1"]
 script = ExtResource("4_question")
-prompt = "Qual o seu nome?"
+prompt = "Como é o seu nome, moça?"
 answer = "T-Tereza Gomes. Como... como tá no documento."
 
 [resource]

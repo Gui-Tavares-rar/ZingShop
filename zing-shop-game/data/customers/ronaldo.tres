@@ -19,8 +19,8 @@ birth_year = 1969
 
 [sub_resource type="Resource" id="Resource_q0"]
 script = ExtResource("4_question")
-prompt = "Tem mais alguma coisa para passar?"
-answer = "Só isso mesmo."
+prompt = "Mais alguma coisa pro jogo?"
+answer = "Só isso. O resto o cunhado leva, que ele nunca leva nada."
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
