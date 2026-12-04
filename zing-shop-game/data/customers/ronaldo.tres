@@ -24,8 +24,8 @@ answer = "Só isso mesmo."
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Pra quem o senhor torce?"
-answer = "Pro Inter, claro! Pergunta boba, hein. Toma, fica com uma gorjeta."
+prompt = "Peixe e vinho pro jogo?"
+answer = "Vinho pra comemorar, peixe pra dar sorte e a cerveja pra culpar o árbitro. Fica com uma gorjeta."
 reaction = 2
 tip_cents = 50
 

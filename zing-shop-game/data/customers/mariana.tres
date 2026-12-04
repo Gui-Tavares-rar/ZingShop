@@ -24,16 +24,16 @@ answer = "Só isso, obrigada."
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Parabéns! Foi de primeira?"
-answer = "Na terceira! Mas a gente não conta essa parte. Fica com uma gorjeta."
+prompt = "Parabéns! O peixe vai de passageiro?"
+answer = "Vai! Já pediu o banco da frente e a janela aberta. Fica com uma gorjeta."
 reaction = 2
 tip_cents = 50
 
 [resource]
 script = ExtResource("1_customer")
 display_name = "Mariana"
-greeting = "Boa tarde! Só uma cervejinha e uma fruta pra comemorar: passei na prova de direção!"
-greeting_variants = Array[String](["Oi! Cervejinha e fruta, hoje eu comemoro: tirei a carteira de motorista!"])
+greeting = "Boa tarde! Peixe, vinho e uma maçã pra comemorar: passei na prova de direção!"
+greeting_variants = Array[String](["Oi! Peixe, vinho e maçã: hoje eu comemoro, tirei a carteira de motorista!"])
 body_color = Color(0.6, 0.35, 0.8, 1)
 skin_color = Color(0.8784, 0.6745, 0.4118, 1)
 hair_color = Color(0.7098, 0.2196, 0.1686, 1)

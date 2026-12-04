@@ -17,8 +17,8 @@ birth_year = 1983
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Parabéns à sua mãe! Vai ter bolo?"
-answer = "Vai, e ela já avisou que não quer vela: dá trabalho pra soprar! Fica com uma gorjeta."
+prompt = "Peixe com maçã no jantar de 70 anos?"
+answer = "É a receita da vovó: peixe recheado de maçã. Ninguém pede bis, mas todo mundo lembra. Fica com uma gorjeta."
 reaction = 2
 tip_cents = 50
 

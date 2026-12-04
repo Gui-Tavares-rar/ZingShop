@@ -9,8 +9,8 @@
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Quantos netos a senhora tem?"
-answer = "Cinco! E sopa só nunca basta, viu? Toma, fica com uma gorjetinha."
+prompt = "Banana e maçã na sopa dos netos?"
+answer = "Os legumes fugiram de casa, querido. Eu improviso. Fica com uma gorjetinha."
 reaction = 2
 tip_cents = 50
 

@@ -12,8 +12,8 @@
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Que festa? É aniversário dele?"
-answer = "É! Sete aninhos. Já pediu bolo de chocolate e um dinossauro de verdade."
+prompt = "Peixe com banana, é o cardápio da festa?"
+answer = "É o tema: Fundo do Mar Tropical. O dinossauro é o convidado de honra."
 reaction = 2
 
 [resource]

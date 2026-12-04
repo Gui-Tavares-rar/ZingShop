@@ -23,7 +23,7 @@ opener = "Ô de casa! Fui ver o tal alien jogando dominó na praça. O coitado p
 [sub_resource type="Resource" id="Resource_r1"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_dona_marta")
-answer = "Ai, que simpático! Vou levar um bolo pra ele. Fica com uma gorjetinha."
+answer = "Ai, que simpático! Vou levar bolo pra ele. Se ele comer o prato junto, a louça é por conta da casa."
 reaction = 2
 tip_cents = 50
 
@@ -48,7 +48,7 @@ reaction = 2
 [sub_resource type="Resource" id="Resource_r5"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_ronaldo")
-answer = "Dominó? Eu sou homem de futebol, meu amigo. Só isso eu entendo."
+answer = "Dominó? Eu sou homem de futebol. Alien que sabe chutar eu aceito."
 cost_seconds = 3.0
 
 [sub_resource type="Resource" id="Resource_r6"]
@@ -66,7 +66,7 @@ cost_seconds = 5.0
 
 [sub_resource type="Resource" id="Resource_calm"]
 script = ExtResource("chat_script")
-answer = "Ouvi falar. Dizem que ele joga mal, mas é simpático."
+answer = "Ouvi falar. Dizem que ele joga mal, mas mastiga as peças com muita educação."
 
 [resource]
 script = ExtResource("topic_script")

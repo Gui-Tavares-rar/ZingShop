@@ -15,7 +15,7 @@
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_dona_neide")
 prompt = "Fique tranquila, a gente tá de olho."
-answer = "Ai, que alívio, meu bem! Fica com uma gorjetinha. ...Por enquanto."
+answer = "Ai, que alívio, meu bem! Já avisei meu papagaio pra não falar com estranho. Fica com uma gorjetinha. ...Por enquanto."
 reaction = 2
 tip_cents = 50
 opener = "Boa tarde, meu bem! Ai, viu a invasão dos alienígenas no jornal? Vou levar só duas coisinhas e já me tranco em casa."
@@ -47,14 +47,14 @@ opener = "Saudações, colega humano! Eu também li sobre os... aliens. Terríve
 [sub_resource type="Resource" id="Resource_r4"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_fernanda")
-answer = "Eu amo teoria da conspiração! O churrasco vai ter debate sobre isso. Fica com a gorjeta!"
+answer = "Eu amo teoria da conspiração! No churrasco vamos debater se alien come picanha. Fica com a gorjeta!"
 reaction = 2
 tip_cents = 50
 
 [sub_resource type="Resource" id="Resource_r5"]
 script = ExtResource("reaction_script")
 customer = ExtResource("cust_rogerio")
-answer = "Ahn? Alien? Não sei de nada, não. Anda logo, vai."
+answer = "Alien? Não sei de nada! E o meu amigo, que ninguém conhece, também não. Anda logo."
 reaction = 1
 cost_seconds = 4.0
 
@@ -72,7 +72,7 @@ cost_seconds = 5.0
 
 [sub_resource type="Resource" id="Resource_calm"]
 script = ExtResource("chat_script")
-answer = "Li, sim. Nunca se sabe, né? Vou ficar de olho."
+answer = "Li, sim. Dizem que eles roubam meia. Eu já perco meia sozinho, então nem sei."
 
 [resource]
 script = ExtResource("topic_script")

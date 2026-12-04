@@ -23,8 +23,8 @@ answer = "Obrigado! Fiz 18 hoje, viu pelo documento né."
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Churrasco pra quantas pessoas?"
-answer = "Uns vinte! Meu pai assa, eu só trago a bebida e levo a fama."
+prompt = "Maçã no churrasco?"
+answer = "É pro espetinho! O pessoal diz que é pecado. Eu digo que é sobremesa."
 reaction = 2
 
 [resource]
