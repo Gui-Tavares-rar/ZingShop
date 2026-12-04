@@ -6,12 +6,18 @@ extends PanelContainer
 
 ## O jogador fez uma pergunta; a resposta deve ser dita pelo cliente.
 signal question_asked(question: Question)
+## O jogador puxou uma conversa (ver Chat); a resposta e a reação são do cliente.
+signal chat_asked(chat: Chat)
 signal serve_chosen
 signal security_called
 ## O jogador pediu o documento a um cliente que não o entregou.
 signal document_requested
 ## O jogador revistou a bolsa do cliente.
 signal bag_searched
+
+## No máximo isto de opções em "PERGUNTAR" (perguntas de investigação e conversas juntas). As perguntas
+## entram primeiro; as conversas ocupam as vagas que sobrarem.
+const MAX_OPTIONS := 3
 
 var _customer: CustomerData
 
@@ -40,7 +46,7 @@ func _ready() -> void:
 
 
 ## `search_cost_seconds` > 0 liga o botão "Revistar a bolsa". O custo em paciência é descontado sem aviso.
-func open(customer: CustomerData, today: String, search_cost_seconds := 0.0) -> void:
+func open(customer: CustomerData, today: String, search_cost_seconds := 0.0, chats: Array[Chat] = []) -> void:
 	_customer = customer
 	_bag_title.visible = search_cost_seconds > 0.0
 	_bag_label.visible = search_cost_seconds > 0.0
@@ -57,13 +63,28 @@ func open(customer: CustomerData, today: String, search_cost_seconds := 0.0) -> 
 		_show_document(customer)
 	for button in _questions.get_children():
 		button.queue_free()
+	var slots := MAX_OPTIONS
 	for question in customer.questions:
-		var button := Button.new()
-		button.text = question.prompt
-		button.focus_mode = Control.FOCUS_NONE
-		button.pressed.connect(_on_question_pressed.bind(question, button))
-		_questions.add_child(button)
+		if slots <= 0:
+			break
+		slots -= 1
+		_add_option(question.prompt).pressed.connect(_on_question_pressed.bind(question))
+	for chat in chats:
+		if slots <= 0:
+			break
+		slots -= 1
+		_add_option(chat.prompt).pressed.connect(_on_chat_pressed.bind(chat))
 	show()
+
+
+func _add_option(text: String) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.focus_mode = Control.FOCUS_NONE
+	# Cada opção só pode ser usada uma vez.
+	button.pressed.connect(button.set_disabled.bind(true))
+	_questions.add_child(button)
+	return button
 
 
 func close() -> void:
@@ -122,6 +143,9 @@ func _on_search_pressed() -> void:
 
 
 ## Cada pergunta só pode ser feita uma vez.
-func _on_question_pressed(question: Question, button: Button) -> void:
-	button.disabled = true
+func _on_question_pressed(question: Question) -> void:
 	question_asked.emit(question)
+
+
+func _on_chat_pressed(chat: Chat) -> void:
+	chat_asked.emit(chat)

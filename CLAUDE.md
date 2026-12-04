@@ -75,9 +75,11 @@ como notícia comum (documentos falsificados, furtos no Centro, bancos instávei
 
 ## Conversas
 
-Painel **CONVERSAR** (`scenes/customer/talk_options.tscn`) ao lado do cliente, a partir do Dia 2 (`DayData.inspection_enabled`; o Dia 1 e o Tutorial ficam sem). Não é
-interrogatório (esse é o `Question` no painel de inspeção): é papo, e o cliente reage (`Chat.Reaction`): NEUTRAL, ANNOYED
-(fica bravo e perde paciência) ou PLEASED (sorri e pode dar gorjeta na hora, `tip_cents`). Regra: **conversa nunca vem do nada**.
+As conversas ficam na coluna **PERGUNTAR** do painel de inspeção (`InspectionPanel`), junto com as perguntas, a partir do Dia 2
+(o Dia 1 e o Tutorial ficam sem). **No máximo 3 opções** (`InspectionPanel.MAX_OPTIONS`): as perguntas de investigação (`Question`)
+entram primeiro e as conversas ocupam as vagas que sobrarem, o assunto do dia antes das da saudação. Conversa não é interrogatório:
+o cliente reage (`Chat.Reaction`): NEUTRAL, ANNOYED (fica bravo e perde paciência) ou PLEASED (sorri e pode dar gorjeta na hora,
+`tip_cents`). Regra: **conversa nunca vem do nada**.
 - **Da saudação:** `CustomerData.chats`. Todas as saudações do cliente devem abrir o mesmo assunto (churrasco, festa do filho...).
 - **Do jornal:** `NewsData.chat` aponta um `ChatTopic` (`data/chats/`): a fala do jogador ("E o Inter ontem, hein?") e a reação de
   cada cliente (`TopicReaction`). Quem não tem reação própria usa a padrão: o apressado se irrita, os outros respondem sem

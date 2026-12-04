@@ -48,7 +48,6 @@ var _topic: ChatTopic
 @onready var _customer_view: CustomerView = %CustomerView
 @onready var _checkout: Checkout = %Checkout
 @onready var _inspection: InspectionPanel = %InspectionPanel
-@onready var _talk: TalkOptions = %TalkOptions
 @onready var _bathroom: Bathroom = %Bathroom
 @onready var _bathroom_intro: BathroomIntro = %BathroomIntro
 @onready var _boss: BossToast = %BossToast
@@ -67,7 +66,7 @@ func _ready() -> void:
 	_queue = CustomerQueue.new(day.arrivals)
 	_queue.changed.connect(func() -> void: _queue_view.show_customers(_queue.waiting))
 	_inspection.question_asked.connect(_on_question_asked)
-	_talk.chosen.connect(_on_chat_chosen)
+	_inspection.chat_asked.connect(_on_chat_chosen)
 	_inspection.serve_chosen.connect(_on_serve_chosen)
 	_inspection.security_called.connect(_on_security_called)
 	_inspection.document_requested.connect(_on_document_requested)
@@ -179,13 +178,12 @@ func _call_next_customer() -> void:
 	_customer_view.set_patience(1.0)
 	var opener := _topic.opener_for(_current) if _topic != null else ""
 	_customer_view.say(opener if not opener.is_empty() else _current.pick_greeting())
-	if day.inspection_enabled and not day.tutorial:
-		_talk.present(_chats_for(_current))
 	if _bonus_seconds > 0.0:
 		_customer_view.show_bonus_time(_bonus_seconds)
 		_bonus_seconds = 0.0
 	if day.inspection_enabled:
-		_inspection.open(_current, day.today_text(), day.search_cost_seconds if day.search_enabled else 0.0)
+		_inspection.open(_current, day.today_text(), day.search_cost_seconds if day.search_enabled else 0.0,
+				[] if day.tutorial else _chats_for(_current))
 		_state = State.INSPECTING
 	else:
 		_start_serving()
@@ -197,16 +195,17 @@ func _start_serving() -> void:
 	_state = State.SERVING
 
 
-## As conversas que o cliente abre: as da saudação dele e a do assunto do dia (se o jornal trouxe um).
-## Quem já chega falando do assunto do dia não usou a saudação, então as conversas dela ficam de fora.
+## As conversas que o cliente abre, na ordem em que entram no painel (cabem poucas, ver InspectionPanel.MAX_OPTIONS):
+## primeiro o assunto do dia (se o jornal trouxe um), depois as da saudação dele. Quem já chega falando do
+## assunto do dia não usou a saudação, então as conversas dela ficam de fora.
 func _chats_for(customer: CustomerData) -> Array[Chat]:
 	var chats: Array[Chat] = []
-	if _topic == null or _topic.opener_for(customer).is_empty():
-		chats.append_array(customer.chats)
 	if _topic != null:
 		var topic_chat := _topic.chat_for(customer)
 		if topic_chat != null:
 			chats.append(topic_chat)
+	if _topic == null or _topic.opener_for(customer).is_empty():
+		chats.append_array(customer.chats)
 	return chats
 
 
@@ -420,7 +419,6 @@ func _customer_gives_up() -> void:
 
 
 func _dismiss_customer_later() -> void:
-	_talk.clear()
 	_state = State.CUSTOMER_LEAVING
 	_refresh_hud()
 	get_tree().create_timer(CUSTOMER_EXIT_DELAY, false).timeout.connect(_dismiss_customer)

@@ -69,7 +69,7 @@ enum Problem { FAKE_ID, HIDDEN_ITEM, ALIEN }
 ## Perguntas que o jogador pode fazer a este cliente para investigá-lo (ficam no painel de inspeção).
 @export var questions: Array[Question] = []
 ## Conversas que a saudação do cliente abre ("vim buscar a gelada pro churrasco" -> "vai ter muita gente?").
-## Aparecem em "CONVERSAR" desde o Dia 1. Todas as saudações do cliente devem levar ao assunto delas.
+## Aparecem em "PERGUNTAR" a partir do Dia 2, junto com as perguntas (no máximo 3 opções no total). Todas as saudações do cliente devem levar ao assunto delas.
 @export var chats: Array[Chat] = []
 ## Problemas reais deste cliente. O jogador só descobre investigando.
 @export var problems: Array[Problem] = []
