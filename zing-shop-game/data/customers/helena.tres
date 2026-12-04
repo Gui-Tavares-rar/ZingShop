@@ -17,8 +17,8 @@ birth_year = 1995
 
 [sub_resource type="Resource" id="Resource_chat0"]
 script = ExtResource("chat_script")
-prompt = "Seu gato é bravo?"
-answer = "Ele manda em mim. Se chama Sargento e ai de quem esquecer a ração."
+prompt = "Gato que come banana com ovos?"
+answer = "O Sargento é diferente. Fiscaliza a dieta e ainda reclama do tempero."
 reaction = 2
 
 [resource]
