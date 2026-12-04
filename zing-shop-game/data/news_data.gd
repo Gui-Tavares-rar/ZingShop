@@ -1,7 +1,7 @@
 class_name NewsData
 extends Resource
 
-## Uma edição do jornal da manhã ("Folha do Bairro"), mostrada depois do cartão do dia.
+## Uma edição do jornal da manhã ("Folha do Chonga"), mostrada depois do cartão do dia.
 ## Cada dia lista as suas edições em DayData.news; vale a primeira cuja condição foi cumprida.
 ## As edições ficam em data/news/.
 

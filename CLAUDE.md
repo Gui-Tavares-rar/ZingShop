@@ -61,7 +61,7 @@ Teclas no jogo: **P** pausa, **M** volta ao menu, **T** liga e desliga a ajuda d
 
 ## Jornal da manhã
 
-Depois do cartão "Dia N" aparece a **Folha do Bairro** (`scenes/ui/news_card.tscn`); a fila espera até o jogador
+Depois do cartão "Dia N" aparece a **Folha do Chonga** (`scenes/ui/news_card.tscn`); a fila espera até o jogador
 clicar em "Abrir o caixa", e só então o chefe dá o recado. Cada dia lista edições em `DayData.news` (arquivos em
 `data/news/`, classe `NewsData`): vale a primeira cuja condição `requires` já aconteceu, e a última da lista fica sem
 condição. A condição é uma marca gravada pela decisão na inspeção sobre um cliente com `CustomerData.story_id`:
