@@ -77,7 +77,7 @@ salva em `zing-shop-game/assets/`. Sem autor externo nem licença para creditar.
 | Clientes em camadas (corpo, cabeça, rosto por humor, cabelo): desenhadas em tons de cinza, o jogo pinta com as cores de cada cliente | `assets/characters/` |
 | Céu do menu (lua, nuvens, estrelas e prateleiras em silhueta), no estilo da apresentação | `assets/ui/menu_sky.png` |
 | Lata de cerveja (recolorida do Pixel Mart) | `assets/items/beer_can.png` |
-| Fotos do jornal (Gre-Nal, disco voador, alien feliz e triste, chuva), em cinza pontilhado como foto impressa | `assets/news/` |
+| Fotos do jornal (fachada, disco voador, alien feliz e triste, chuva), em cinza pontilhado como foto impressa | `assets/news/` |
 
 ## Fonte
 

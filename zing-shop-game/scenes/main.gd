@@ -179,7 +179,7 @@ func _call_next_customer() -> void:
 	_customer_view.set_patience(1.0)
 	var opener := _topic.opener_for(_current) if _topic != null else ""
 	_customer_view.say(opener if not opener.is_empty() else _current.pick_greeting())
-	if not day.tutorial:
+	if day.inspection_enabled and not day.tutorial:
 		_talk.present(_chats_for(_current))
 	if _bonus_seconds > 0.0:
 		_customer_view.show_bonus_time(_bonus_seconds)

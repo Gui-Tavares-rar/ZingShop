@@ -484,8 +484,6 @@ TINY_FONT = {
     "S": ("111", "100", "111", "001", "111"), "H": ("101", "101", "111", "101", "101"),
     "O": ("111", "101", "101", "101", "111"), "P": ("111", "101", "111", "100", "100"),
     " ": ("000", "000", "000", "000", "000"),
-    "0": ("111", "101", "101", "101", "111"), "3": ("111", "001", "111", "001", "111"),
-    "X": ("101", "101", "010", "101", "101"),
 }
 
 
@@ -528,37 +526,36 @@ def print_photo(img):
     return out
 
 
-def make_news_football():
-    """Gramado do Gre-Nal: arquibancada, placar 3 X 0, gol com rede e a bola entrando."""
+def make_news_store(crowd=False):
+    """Fachada do ZingShop. Com `crowd`, uma fila de gente na frente (sexta-feira de movimento)."""
     img = gray_canvas(NEWS_W, NEWS_H, 205)
-    rng = random.Random(11)
-    grect(img, 0, 0, 63, 13, 52)                                        # arquibancada
-    for _ in range(90):                                                 # torcida: pontinhos claros e escuros
-        x, y = rng.randrange(NEWS_W), rng.randrange(1, 13)
-        img[y, x] = rng.choice((30, 150, 200, 235))
-    grect(img, 20, 2, 44, 8, 22)                                        # placar
-    grect(img, 20, 2, 44, 2, 150)
-    tiny_text(img, "3 X 0", 25, 3, 240)
-    for x in range(64):                                                 # gramado em faixas
-        grect(img, x, 14, x, 43, 112 if (x // 6) % 2 == 0 else 128)
-    grect(img, 0, 14, 63, 14, 230)                                      # linha de fundo
-    grect(img, 38, 14, 38, 43, 230)                                     # linha da grande área
-    grect(img, 38, 43, 63, 43, 230)
-    gfill(img, lambda x, y: abs(((x - 20) ** 2 + (y - 36) ** 2) ** 0.5 - 8) < 0.7 and y <= 42, 230)   # círculo central
-    grect(img, 44, 17, 62, 34, 150)                                     # rede do gol
-    for x in range(44, 63, 3):
-        grect(img, x, 17, x, 34, 215)
-    for y in range(17, 35, 3):
-        grect(img, 44, y, 62, y, 215)
-    grect(img, 43, 16, 63, 17, 250)                                     # travessão e traves
-    grect(img, 43, 16, 44, 35, 250)
-    grect(img, 62, 16, 63, 35, 250)
-    bx, by = 34, 30                                                     # bola indo pro gol
-    for k in range(1, 5):                                               # rastro
-        img[by + k // 2, bx - 3 * k] = 190
-    gfill(img, lambda x, y: (x - bx) ** 2 + (y - by) ** 2 <= 9, 248)
-    gfill(img, lambda x, y: (x - bx) ** 2 + (y - by) ** 2 <= 1.5 and (x + y) % 2 == 0, 30)
-    img[by - 2, bx + 1] = 30; img[by + 2, bx - 1] = 30
+    for cx, cy in ((10, 5), (50, 3)):                                   # nuvens
+        gfill(img, lambda x, y: ((x - cx) / 7) ** 2 + ((y - cy) / 2.5) ** 2 <= 1, 238)
+    grect(img, 5, 9, 58, 43, 150)                                       # prédio
+    grect(img, 5, 9, 58, 9, 60)
+    grect(img, 10, 12, 53, 19, 238)                                     # letreiro
+    grect(img, 10, 12, 53, 12, 120)
+    tiny_text(img, "ZING SHOP", 14, 14, 30)
+    for x in range(5, 59):                                              # toldo listrado
+        v = 242 if (x // 4) % 2 == 0 else 80
+        grect(img, x, 21, x, 25, v)
+        if (x % 4) in (1, 2):
+            img[26, x] = v
+    for x0 in (9, 39):                                                  # vitrines
+        grect(img, x0, 29, x0 + 15, 40, 70)
+        for k in range(6):
+            if 0 <= x0 + 3 + k < NEWS_W:
+                img[39 - k, x0 + 3 + k] = 130
+                img[39 - k, x0 + 4 + k] = 130
+    grect(img, 28, 29, 35, 43, 45)                                      # porta
+    img[36, 34] = 210
+    grect(img, 0, 42, 63, 43, 180)                                      # calçada
+    if crowd:
+        for i, cx in enumerate(range(3, 64, 6)):
+            v = 30 if i % 2 else 64
+            cy = 34 + (i % 3) - 1
+            gfill(img, lambda x, y: ((x - cx) / 2.6) ** 2 + ((y - cy) / 2.8) ** 2 <= 1, v)
+            gfill(img, lambda x, y: y >= cy + 3 and abs(x - cx) <= 3 + (y - cy - 3) // 2, v)
     return print_photo(img)
 
 
@@ -686,7 +683,7 @@ def main():
     if beer is not None:
         save(beer, ROOT / "items" / "beer_can.png")
     save(make_menu_sky(), ROOT / "ui" / "menu_sky.png")
-    save(make_news_football(), ROOT / "news" / "futebol.png")
+    save(make_news_store(), ROOT / "news" / "loja.png")
     save(make_news_rain(), ROOT / "news" / "chuva.png")
     save(make_news_ufo(), ROOT / "news" / "ovni.png")
     save(make_news_alien(happy=True), ROOT / "news" / "alien_feliz.png")

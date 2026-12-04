@@ -2,7 +2,7 @@ class_name TalkOptions
 extends PanelContainer
 
 ## "CONVERSAR": as conversas que o jogador pode puxar com o cliente do caixa (ver Chat). Fica ao lado
-## do cliente enquanto ele é atendido, em todos os dias. Cada conversa só pode ser puxada uma vez.
+## do cliente enquanto ele é atendido, a partir do Dia 2 (junto com a inspeção). Cada conversa só pode ser puxada uma vez.
 
 ## O jogador puxou uma conversa; quem responde é o cliente.
 signal chosen(chat: Chat)

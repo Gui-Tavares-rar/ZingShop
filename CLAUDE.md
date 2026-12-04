@@ -69,13 +69,13 @@ condição. A condição é uma marca gravada pela decisão na inspeção sobre 
 
 História do alien: Dia 2 avisa da invasão (barrar o Humberto, `story_id = "humberto"`); Dia 3 diz que os aliens são do
 bem e que o calendário deles tem 13 meses (atender o Zorg, `story_id = "zorg"`) e comenta o que o jogador fez com o
-Humberto; Dia 4 fala do Zorg na praça; Dia 5 só cita o Zorg numa nota. O jornal é um jornal de bairro de verdade (esporte,
-tempo, polícia, bancos): **não fale do ZingShop** e **não dê instruções** ao jogador. As pistas da mecânica do dia saem
+Humberto; Dia 4 fala do Zorg na praça; Dia 5 só cita o Zorg numa nota. O Dia 1 pode falar do ZingShop (inauguração). Do Dia 2 em
+diante é um jornal de bairro de verdade (tempo, polícia, bancos, alien): **não fale do ZingShop** e **não dê instruções** ao jogador. As pistas da mecânica do dia saem
 como notícia comum (documentos falsificados, furtos no Centro, bancos instáveis); quem explica a regra é o chefe.
 
 ## Conversas
 
-Painel **CONVERSAR** (`scenes/customer/talk_options.tscn`) ao lado do cliente, em todos os dias menos o Tutorial. Não é
+Painel **CONVERSAR** (`scenes/customer/talk_options.tscn`) ao lado do cliente, a partir do Dia 2 (`DayData.inspection_enabled`; o Dia 1 e o Tutorial ficam sem). Não é
 interrogatório (esse é o `Question` no painel de inspeção): é papo, e o cliente reage (`Chat.Reaction`): NEUTRAL, ANNOYED
 (fica bravo e perde paciência) ou PLEASED (sorri e pode dar gorjeta na hora, `tip_cents`). Regra: **conversa nunca vem do nada**.
 - **Da saudação:** `CustomerData.chats`. Todas as saudações do cliente devem abrir o mesmo assunto (churrasco, festa do filho...).
